@@ -309,7 +309,7 @@ const canvas=$('#c');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){$('#loading').textContent='WebGL ist in diesem Browser nicht verfügbar.';throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 RectAreaLightUniformsLib.init();
 const scene=new THREE.Scene();
@@ -653,12 +653,12 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function hit(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
   const objs=[floor,...Object.values(groups)];return ray.intersectObjects(objs,true)[0];}
-let drag=null,lastTap={t:0,x:0,y:0};
+let drag=null,lastTap={t:0,x:0,y:0},lastMove=0;
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};canvas.classList.add('drag');hideHint();});
 canvas.addEventListener('pointermove',e=>{
   if(!drag){if(cmode)return;const h=hit(e);canvas.classList.toggle('pick',!!(h&&h.object.userData.cat));return;}
   if(topView)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-  cam.yaw+=dx*.0045;cam.pitch=THREE.MathUtils.clamp(cam.pitch+dy*.0045,-1.25,1.25);tween=null;});
+  cam.yaw+=dx*.0058;cam.pitch=THREE.MathUtils.clamp(cam.pitch+dy*.0058,-1.25,1.25);tween=null;lastMove=performance.now();});
 canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(!drag)return;
   const moved=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy),quick=performance.now()-drag.t<350;drag=null;
   if(moved>6||!quick)return;if(cmode){openCBox(target3D(e),e);return;}const now=performance.now();
@@ -788,8 +788,10 @@ let frameN=0;const clock=new THREE.Clock();const fwd=new THREE.Vector3(),right=n
 function loop(){const raw=clock.getDelta(),dt=Math.min(raw,.05);
   if(tween){tween.t+=Math.min(raw,.25)/tween.dur;const k=ease(Math.min(1,tween.t));cam.pos.lerpVectors(tween.from.pos,tween.to.pos,k);cam.yaw=THREE.MathUtils.lerp(tween.from.yaw,tween.to.yaw,k);cam.pitch=THREE.MathUtils.lerp(tween.from.pitch,tween.to.pitch,k);if(tween.t>=1)tween=null;}
   if(!topView){const mv=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),st=(keys.d?1:0)-(keys.a?1:0),turn=(keys.arrowleft?1:0)-(keys.arrowright?1:0);
-    if(mv||st||turn){cam.yaw+=turn*dt*1.4;fwd.set(-Math.sin(cam.yaw),0,-Math.cos(cam.yaw));right.set(-fwd.z,0,fwd.x);cam.pos.addScaledVector(fwd,mv*dt*1.4).addScaledVector(right,st*dt*1.4);clampRoom(cam.pos);tween=null;hideHint();}}
+    if(mv||st||turn){cam.yaw+=turn*dt*1.4;fwd.set(-Math.sin(cam.yaw),0,-Math.cos(cam.yaw));right.set(-fwd.z,0,fwd.x);cam.pos.addScaledVector(fwd,mv*dt*1.4).addScaledVector(right,st*dt*1.4);clampRoom(cam.pos);tween=null;hideHint();lastMove=performance.now();}}
   camera.position.copy(cam.pos);camera.rotation.set(cam.pitch,cam.yaw,0);skyDome.position.copy(camera.position);skyU.time.value+=dt;if((++frameN%5)===0)updatePins();
+  /* while the view moves only the camera changes: keep shadows frozen and skip AO, restore both once it settles */
+  const moving=!!tween||performance.now()-lastMove<220;if(gtao)gtao.enabled=!moving;if(!moving)renderer.shadowMap.needsUpdate=true;
   draw();requestAnimationFrame(loop);}
 cubeCam.update(renderer,scene);
 requestAnimationFrame(()=>{loop();$('#loading').classList.add('gone');});
