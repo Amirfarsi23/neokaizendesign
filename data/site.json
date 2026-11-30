@@ -20,7 +20,7 @@
     },
     {
       "label": "Tools",
-      "href": "tools/eicha-kuchl/",
+      "href": "#tools",
       "tool": true
     },
     {
@@ -111,5 +111,15 @@
     "video": "assets/video/kaizenmanager.mp4",
     "poster": "assets/video/kaizenmanager.jpg",
     "poster_webp": "assets/video/kaizenmanager.webp"
+  },
+  "badplaner": {
+    "name": "Badplaner 3D",
+    "href": "tools/badplaner/",
+    "kicker": "Werkzeug",
+    "headline": "Das Bad begehen, bevor es gefliest ist",
+    "body": "Ein Badezimmer im Browser, in dem man herumläuft: Waschtisch, WC, Spiegel, Armaturen, Dusche und Wanne per Klick tauschen, Fliesen für jede Wand wählen und sehen, wie das Licht morgens oder abends durchs Dachfenster fällt. Am Ende steht die Auswahl mit Flächen und Preisen auf einer Liste.",
+    "scope": "Eingebunden werden echte Herstellermodelle aus IFC, FBX oder OBJ. Die Demo zeigt ein Dachgeschossbad; Grundriss, Produkte und Preise lassen sich für jeden Händler oder Bauträger anpassen.",
+    "note": "Der Badplaner ist eine Demo; Produkte und Preise sind Beispiele.",
+    "cta": "Badplaner öffnen"
   }
 }
