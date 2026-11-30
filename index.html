@@ -41,9 +41,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1793791912">
-<link rel="stylesheet" href="assets/css/scroll.css?v=1793791912">
-<link rel="stylesheet" href="assets/css/pieces.css?v=1793791912">
+<link rel="stylesheet" href="assets/css/style.css?v=1796049686">
+<link rel="stylesheet" href="assets/css/scroll.css?v=1796049686">
+<link rel="stylesheet" href="assets/css/pieces.css?v=1796049686">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
 <script type="importmap">
 {
@@ -68,7 +68,7 @@
   <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
   </button>
-  <ul id="navmenu">    <li><a href="projekte/">Projekte</a></li>    <li><a href="#videos">Videos</a></li>    <li><a href="#services">Leistungen</a></li>    <li><a href="tools/eicha-kuchl/" class="is-tool">Tools</a></li>    <li><a href="#about">Über uns</a></li>    <li><a href="#contact">Kontakt</a></li>  </ul>
+  <ul id="navmenu">    <li><a href="projekte/">Projekte</a></li>    <li><a href="#videos">Videos</a></li>    <li><a href="#services">Leistungen</a></li>    <li><a href="#tools" class="is-tool">Tools</a></li>    <li><a href="#about">Über uns</a></li>    <li><a href="#contact">Kontakt</a></li>  </ul>
 </nav>
 
 
@@ -134,7 +134,7 @@ loading="lazy">
     <div class="room-invite reveal">
       <a class="room-preview" href="projekte/" aria-label="Projekte im Raum ansehen">
         <img class="room-preview-poster"
-             src="images/Projects/2/c03%20kitchen%20.jpg?v=1793791912"
+             src="images/Projects/2/c03%20kitchen%20.jpg?v=1796049686"
              alt="" loading="lazy" decoding="async">
         <span class="room-preview-stage"></span>
         <span class="room-preview-tag">Vorschau</span>
@@ -207,10 +207,10 @@ loading="lazy">
   <figure class="mgr-video">
     <video
       class="mgr-player"
-      poster="assets/video/kaizenmanager.jpg?v=1793791912"
+      poster="assets/video/kaizenmanager.jpg?v=1796049686"
       autoplay muted loop playsinline preload="metadata"
       aria-label="KaizenManager: Aufnahme der Oberfläche">
-      <source src="assets/video/kaizenmanager.mp4?v=1793791912" type="video/mp4">
+      <source src="assets/video/kaizenmanager.mp4?v=1796049686" type="video/mp4">
     </video>
     <button class="mgr-toggle" type="button" aria-label="Aufnahme abspielen">
       <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
@@ -260,6 +260,34 @@ loading="lazy">
         <li><span>Kante klicken</span><small>Die Tür schwingt darum auf</small></li>
         <li><span>Material und Licht</span><small>Holz, Stein, Stoff, Spots</small></li>
         <li><span>Link verschicken</span><small>Rechner · VR · AR am Handy</small></li>
+      </ul>
+
+    </div>
+
+    <div class="tool-panel tool-panel--next reveal">
+
+      <div class="tool-copy">
+        <p class="section-label">Werkzeug</p>
+        <h2 class="tool-name">
+          <span class="wm-light">Badplaner</span> <span class="wm-structure">3D</span>
+        </h2>
+        <hr class="rule-brand tool-rule">
+
+        <p class="tool-lead">Das Bad begehen, bevor es gefliest ist</p>
+        <p class="tool-body">Ein Badezimmer im Browser, in dem man herumläuft: Waschtisch, WC, Spiegel, Armaturen, Dusche und Wanne per Klick tauschen, Fliesen für jede Wand wählen und sehen, wie das Licht morgens oder abends durchs Dachfenster fällt. Am Ende steht die Auswahl mit Flächen und Preisen auf einer Liste.</p>
+        <p class="tool-scope">Eingebunden werden echte Herstellermodelle aus IFC, FBX oder OBJ. Die Demo zeigt ein Dachgeschossbad; Grundriss, Produkte und Preise lassen sich für jeden Händler oder Bauträger anpassen.</p>
+
+        <div class="tool-actions">
+          <a class="tool-cta" href="tools/badplaner/">Badplaner öffnen</a>
+        </div>
+        <p class="tool-scope tool-demo-note">Der Badplaner ist eine Demo; Produkte und Preise sind Beispiele.</p>
+      </div>
+
+      <ul class="tool-steps">
+        <li><span>Raum begehen</span><small>Ziehen zum Umschauen, Doppelklick zum Laufen</small></li>
+        <li><span>Produkte tauschen</span><small>Waschtisch · WC · Spiegel · Armaturen</small></li>
+        <li><span>Fliesen und Licht</span><small>Jede Wand einzeln, Sonnenstand nach Uhrzeit</small></li>
+        <li><span>Auswahl und Preis</span><small>Flächen, Artikel und Summe auf einen Blick</small></li>
       </ul>
 
     </div>
@@ -361,13 +389,13 @@ window.NKD_PREVIEW = {"base": "", "covers": [{"caption": "Innenarchitektur", "sr
   const io = new IntersectionObserver((entries) => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
-    import('./assets/js/room-preview.js?v=1793791912').catch(() => {});
+    import('./assets/js/room-preview.js?v=1796049686').catch(() => {});
   }, { rootMargin: '200px' });
   io.observe(stage);
 })();
 </script>
-<script src="assets/js/scroll.js?v=1793791912"></script>
-<script src="assets/js/pieces.js?v=1793791912"></script>
-<script src="assets/js/main.js?v=1793791912"></script>
+<script src="assets/js/scroll.js?v=1796049686"></script>
+<script src="assets/js/pieces.js?v=1796049686"></script>
+<script src="assets/js/main.js?v=1796049686"></script>
 </body>
 </html>
