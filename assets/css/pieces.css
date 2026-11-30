@@ -231,6 +231,8 @@ a, button, input, textarea, select, .hamburger {
   color: var(--muted); line-height: 1.7; margin: 0 0 1rem; max-width: 62ch;
 }
 .tool-scope { color: #8e9ab3; }
+.tool-panel--next { margin-top: clamp(3rem, 7vw, 5.5rem); padding-top: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); }
+.tool-demo-note { margin-top: 1rem; font-size: .9rem; }
 
 .tool-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
 
