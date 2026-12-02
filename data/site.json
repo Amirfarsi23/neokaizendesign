@@ -121,5 +121,16 @@
     "scope": "Eingebunden werden echte Herstellermodelle aus IFC, FBX oder OBJ. Die Demo zeigt ein Dachgeschossbad; Grundriss, Produkte und Preise lassen sich für jeden Händler oder Bauträger anpassen.",
     "note": "Der Badplaner ist eine Demo; Produkte und Preise sind Beispiele.",
     "cta": "Badplaner öffnen"
+  },
+  "gartenplaner": {
+    "name": "Gartenplaner 3D",
+    "href": "tools/gartenplaner/",
+    "kicker": "Werkzeug · für Garten- und Landschaftsplaner",
+    "headline": "Den Garten erleben, bevor der erste Spaten sticht",
+    "body": "Ein Garten mit Wintergarten, Terrasse, Pool und Feuerstelle im Browser: echtes Sonnenlicht für Ort, Datum und Uhrzeit, Außenbeleuchtung, die bei Dämmerung angeht, ziehende Wolken und feste Blickpunkte, von denen aus sich Ihre Kunden umsehen.",
+    "scope": "Wir liefern nicht nur Renderings und 3D-Modelle, sondern auch Konfiguratoren wie diesen – für Ihre Kunden oder für Ihre Produkte. So präsentieren Sie Entwürfe und Sortiment so, wie sie später wirklich aussehen.",
+    "addon": "Als Zusatzleistung bringen wir denselben Garten und denselben Konfigurator auch in Virtual oder Mixed Reality – nicht nur ins Web.",
+    "note": "Der Gartenplaner ist eine Demo; Produkte und Materialien sind Beispiele.",
+    "cta": "Gartenplaner öffnen"
   }
 }
