@@ -1,3 +1,6 @@
+# NOTE: GitHub Pages ignores this file (and _headers). The short addresses
+# /demo, /demo1, /demo2 and /vr are real forwarding pages in their folders.
+# Kept for a later move to Cloudflare or Netlify.
 # Keep already-printed QR codes and shared links working after a file rename.
 # 200 = serve the new file at the old address, no extra copy of the bytes.
 /tools/eicha-kuchl/models/kitchen.glb     /tools/eicha-kuchl/models/20231109-collection-3-kitchen.glb     200

@@ -40,11 +40,12 @@
 }
 
 /* --- Bühne --- */
-.scroller { height: var(--story-len); position: relative; }
+/* capped in px: a very tall window (or a full-page screenshot) must not stretch the story to 100 000+ px */
+.scroller { height: min(var(--story-len), 12000px); position: relative; }
 .stage {
   position: sticky; top: 0; width: 100%;
-  height: 100vh;      /* Fallback */
-  height: 100svh;     /* Handy: ohne Adressleisten-Sprung */
+  height: min(100vh, 1600px);      /* Fallback */
+  height: min(100svh, 1600px);     /* Handy: ohne Adressleisten-Sprung */
   overflow: hidden; background: #000;
 }
 #viewA { position: absolute; inset: 0; will-change: transform; }
@@ -56,12 +57,14 @@
    fades in over it, so it is the only one that is visible by default */
 #viewA .ly:first-child { opacity: 1; }
 
-#lens   { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+/* Brillenrand: ein Loch mit weicher Innenkante, der Rest schwarz. Ein
+   einziger statischer Schatten statt SVG-Maske mit Weichzeichner — wird
+   einmal gezeichnet, danach ändert sich nur noch die Deckkraft. */
+#lens   { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; will-change: opacity; }
+#hole   { position: absolute; border-radius: 30%; box-shadow: inset 0 0 var(--soft, 60px) calc(var(--soft, 60px) * .25) #000, 0 0 0 300vmax #000; }
 #lensbl {
-  position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  backdrop-filter: blur(7px);
-  -webkit-mask-image: radial-gradient(ellipse 52% 62% at 50% 50%, rgba(0,0,0,0) 62%, #000 100%);
-          mask-image: radial-gradient(ellipse 52% 62% at 50% 50%, rgba(0,0,0,0) 62%, #000 100%);
+  position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity;
+  background: radial-gradient(ellipse 52% 62% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%);
 }
 #black { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
 
@@ -133,7 +136,7 @@
 #nav-toggle { display: none; }
 
 @media (max-width: 700px) {
-  .scroller { height: var(--story-len-m); }
+  .scroller { height: min(var(--story-len-m), 9000px); }
   /* Fest eingestellt lief der Schriftzug auf einem 375px-Gerät rechts aus
      dem Bild. Mitwachsend passt er auf jedes Telefon — und bleibt lesbar,
      statt wegretuschiert zu werden. */

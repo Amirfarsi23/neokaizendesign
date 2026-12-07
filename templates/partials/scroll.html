@@ -2,24 +2,17 @@
   <div class="stage" id="stage">
 
     <div id="viewA">
-      {%- for f in scroll.frames %}
-      <img class="ly" id="f-{{ f.key }}" src="assets/img/scroll/{{ f.file }}" alt=""
-           {% if loop.index0 > 2 %}loading="lazy"{% endif %}>
+      {#- Only the first two frames load with the page. The rest carry their
+          addresses in data-* and scroll.js fills them in just before the
+          story reaches them — they are stacked in view, so loading="lazy"
+          would fetch all of them at once. #}
+      {%- for f in scroll.frames %}{% set b = f.file[:-4] %}
+      <img class="ly" id="f-{{ f.key }}" alt="" sizes="100vw"
+           {% if loop.index0 < 2 %}src="assets/img/scroll/{{ f.file }}" srcset="assets/img/scroll/{{ b }}-900.webp 900w, assets/img/scroll/{{ b }}.webp 1800w"{% if loop.first %} fetchpriority="high"{% endif %}{% else %}data-src="assets/img/scroll/{{ f.file }}" data-srcset="assets/img/scroll/{{ b }}-900.webp 900w, assets/img/scroll/{{ b }}.webp 1800w"{% endif %}>
       {%- endfor %}
 
       <div id="lensbl"></div>
-      <svg id="lens" viewBox="0 0 1600 900" aria-hidden="true">
-        <defs>
-          <filter id="soft"><feGaussianBlur id="softblur" stdDeviation="22"/></filter>
-          <mask id="goggle">
-            <rect id="mask-bg" width="1600" height="900" fill="#fff"/>
-            <g filter="url(#soft)">
-              <rect id="hole" x="150" y="85" width="1300" height="730" rx="310" ry="310" fill="#000"/>
-            </g>
-          </mask>
-        </defs>
-        <rect id="lens-bg" width="1600" height="900" fill="#000" mask="url(#goggle)"/>
-      </svg>
+      <div id="lens" aria-hidden="true"><div id="hole"></div></div>
     </div>
 
     <div id="black"></div>

@@ -1,18 +1,17 @@
 {# KaizenManager — Plattform-Abschnitt innerhalb der Leistungen.
    Die Aufnahme ist stumm, ohne Tonspur und 28 Sekunden lang: sie läuft
-   wie ein GIF. autoplay steht bewusst im Markup — der Browser startet
-   eine stumme Schleife selbst und zuverlässiger als jedes Skript.
-   main.js hält sie nur an, solange niemand hinsieht, und legt den Knopf
-   darüber, falls der Browser das Starten verweigert. #}
+   wie ein GIF. Die 1,2 MB werden erst geladen, wenn der Abschnitt ins
+   Bild kommt (main.js setzt dann die Quelle und startet sie); bis dahin
+   steht das Standbild. main.js hält sie an, solange niemand hinsieht. #}
 <div class="mgr-panel reveal">
 
   <figure class="mgr-video">
     <video
       class="mgr-player"
       poster="{{ site.manager.poster }}?v={{ asset_v }}"
-      autoplay muted loop playsinline preload="metadata"
+      muted loop playsinline preload="none"
+      data-src="{{ site.manager.video }}?v={{ asset_v }}"
       aria-label="KaizenManager: Aufnahme der Oberfläche">
-      <source src="{{ site.manager.video }}?v={{ asset_v }}" type="video/mp4">
     </video>
     {# Liegt über der ganzen Aufnahme, ist aber nur zu sehen, wenn sie
        steht. So kommt auch ohne Maus jemand an den Start heran. #}

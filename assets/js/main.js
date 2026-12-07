@@ -192,14 +192,19 @@ if (contactForm) {
      wer sie sehen will, tippt sie an. */
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wanted = !REDUCED;
-  if (REDUCED) { video.autoplay = false; video.pause(); }
+  /* the file is only fetched once the section is (nearly) in view */
+  function ensureSrc() {
+    if (!video.dataset.src) return;
+    video.src = video.dataset.src; delete video.dataset.src;
+    video.preload = 'auto'; video.load();
+  }
 
   function mark() {
     const stopped = video.paused;
     figure.classList.toggle('is-paused', stopped);
     button.setAttribute('aria-label', stopped ? 'Aufnahme abspielen' : 'Aufnahme anhalten');
   }
-  const start = () => video.play().then(mark, mark);
+  const start = () => { ensureSrc(); return video.play().then(mark, mark); };
 
   video.addEventListener('play', mark);
   video.addEventListener('pause', mark);
