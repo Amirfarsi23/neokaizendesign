@@ -258,7 +258,7 @@ const CATS=[
   {id:'l3',name:'3 Einbauspots',art:'DL-S3',price:240,p:{type:'spots'},col:'#fff3dc'}]},
  {id:'moebel',name:'Accessoires',v:[
   {id:'m1',name:'Minimal: ohne Deko',art:'AC-MIN',price:90,p:{lvl:1},col:'#d9d4cb'},
-  {id:'m2',name:'Wohnlich: Hocker, Flaschen',art:'AC-WOH',price:260,p:{lvl:2},col:'#7f9a6a'},
+  {id:'m2',name:'Wohnlich: Flaschen',art:'AC-WOH',price:260,p:{lvl:2},col:'#7f9a6a'},
   {id:'m3',name:'Spa: Kerzen, Holztablett, Handtücher',art:'AC-SPA',price:340,p:{lvl:3},col:'#b8946a'}]},
  {id:'pflanze',name:'Pflanze',v:[
   {id:'p0',name:'Keine Pflanze',art:'–',price:0,col:'#e9e6e0',p:{}},
@@ -587,15 +587,10 @@ const d=.48,w=p.w,zc=Z0+d/2;const body=p.wood?woodMat(p.wood,.6,1):M(p.col,.45);
    m.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.material=M(p.col,p.r,p.m,{envMapIntensity:.6});}});
    m.position.set(DOOR.x1-.07,1.03,Z1+.068);g.add(m);g.traverse(o=>{o.userData.cat='tuergriff';});}).catch(e=>{console.error(e);toast('Türgriff konnte nicht geladen werden: '+(e&&e.message||e));});return g;},
  moebel(p){const g=new THREE.Group();const lvl=p.lvl;
-  const towel=M('#e8e2d8',.95),towel2=M('#a8b3ad',.95);
+  const towel=M('#e8e2d8',.95);
   if(lvl>=2){
-   const wood=woodMat('#ffffff',.5,.17,Math.PI/2),SX=-1.5,SZ=.05;
-   g.add(mesh(new THREE.CylinderGeometry(.17,.165,.035,48),wood,SX,.4625,SZ));
-   for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;const leg=mesh(new THREE.CylinderGeometry(.016,.011,.46,14),wood,SX+Math.cos(a)*.105,.225,SZ+Math.sin(a)*.105);leg.rotation.set(Math.sin(a)*.12,0,-Math.cos(a)*.12);g.add(leg);}
-   const ring=mesh(new THREE.TorusGeometry(.128,.007,8,48),wood,SX,.17,SZ);ring.rotation.x=Math.PI/2;g.add(ring);
    [[1.72,-.3,'#e9e3d6',.18],[1.72,-.2,'#6f8a8a',.13],[1.74,-.38,'#d9b38c',.1]].forEach(([x,z,c,h])=>g.add(mesh(RB(.06,h,.06,.02),M(c,.3),x,KNEE+.025+h/2,z)));}
   if(lvl>=3){const cm=M('#f3eee4',.7);[[1.73,.15,.12],[1.73,.25,.08],[1.73,.34,.1]].forEach(([x,z,h])=>{g.add(cyl(.035,h,cm,x,KNEE+.025+h/2,z));g.add(cyl(.004,.012,glow(),x,KNEE+.025+h+.006,z,6));});
-   g.add(mesh(RB(.3,.12,.3,.05),towel2,-1.5,.54,.05),mesh(RB(.3,.1,.28,.05),towel,-1.5,.65,.05));
    const wp=variant('waschtisch').p;let tx,ty,tz;
    if(wp.model){tx=.25;ty=wp.y+.21;tz=Z0+.3;}else{tx=wp.basins===2?0:wp.w/2-.12;ty=.862;tz=Z0+.3;}
    g.add(mesh(RB(.2,.016,.12,.006),woodMat('#a08060',.55,.1),tx,ty+.008,tz));
