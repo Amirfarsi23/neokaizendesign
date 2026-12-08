@@ -1,0 +1,44 @@
+{# Geteilte Fußzeile für alle Seiten, die base.html verwenden.
+   Impressum und Datenschutz gehören nach §5 DDG auf jede öffentliche
+   Seite — sie stehen deshalb hier und nicht nur auf der Startseite.
+   Solange site.legal.ready false ist, tragen die beiden Zielseiten
+   noindex und einen sichtbaren Hinweis, dass Angaben fehlen. #}
+<footer class="site-footer">
+  <div class="foot-wrap">
+
+    <div class="foot-brand">
+      <span class="wordmark"><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span> <span class="wm-sub">Design</span></span>
+      <p class="foot-note">{{ site.footer.note }}</p>
+    </div>
+
+    <nav class="foot-col" aria-label="Leistungen">
+      <h2 class="foot-head">Leistungen</h2>
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="/{{ item.href }}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <div class="foot-col">
+      <h2 class="foot-head">Kontakt</h2>
+      <ul>
+        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        <li><span>{{ site.contact.location }}</span></li>
+        {% if site.contact.instagram %}
+        <li><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <nav class="foot-col" aria-label="Rechtliches">
+      <h2 class="foot-head">Rechtliches</h2>
+      <ul>
+        <li><a href="/{{ site.legal.impressum_href }}">Impressum</a></li>
+        <li><a href="/{{ site.legal.datenschutz_href }}">Datenschutz</a></li>
+      </ul>
+    </nav>
+
+  </div>
+  <p class="foot-base">© {{ year }} {{ site.company }}</p>
+</footer>

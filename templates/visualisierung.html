@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# Architektur & Visualisierung. Diese Seite steht neu vor dem
+   Projektraum: erst wird erklärt, was wir hier überhaupt machen, dann
+   führt ein Weg in die Projekte. Der Raum unter /projekte/ selbst ist
+   unverändert geblieben. #}
+<main id="page" class="page-service">
+
+<section class="service-hero">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Architektur &amp; Visualisierung</p>
+      <h2 class="service-head">Räume, Licht und Materialien sichtbar machen, bevor gebaut wird.</h2>
+      <p class="service-lead">Aus einem Grundriss, einem Entwurf oder einem bestehenden Modell machen
+        wir Bilder, mit denen sich arbeiten lässt: für den Verkauf, für einen Wettbewerb, für die
+        Genehmigung oder einfach, damit alle Beteiligten dasselbe vor Augen haben.</p>
+      <div class="tool-actions">
+        <a class="tool-cta" href="/{{ site.consult.href }}">{{ site.consult.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-body">
+  <div class="section-wrap">
+
+    <div class="aim-block reveal">
+      <h3 class="block-head">Was wir dafür machen</h3>
+      <ul class="aim-list">
+        <li>3D-Modellierung nach Ihrem Entwurf oder Ihren Plänen</li>
+        <li>Fotorealistische Innen- und Außenbilder</li>
+        <li>Animation und Kamerafahrt durch das Projekt</li>
+        <li>Material-, Licht- und Ausstattungsvarianten</li>
+      </ul>
+    </div>
+
+    <div class="prose-block reveal">
+      <h3 class="block-head">Wie das abläuft</h3>
+      <p>Wir brauchen zum Anfang nicht viel: eine Skizze, einen Grundriss, ein Revit- oder
+        SketchUp-Modell – was eben da ist. Daraus bauen wir das 3D-Modell auf, setzen Material
+        und Licht und stimmen mit Ihnen ab, aus welcher Perspektive der Raum gezeigt werden soll.</p>
+      <p>Für bewegte Darstellungen kommt eine Kamerafahrt dazu, für Entscheidungen zwischen
+        Varianten mehrere Fassungen desselben Bildes – gleicher Raum, anderer Boden, andere
+        Front, anderes Licht. Was am Ende geliefert wird, hängt davon ab, wofür Sie es brauchen;
+        das klären wir vorher, nicht hinterher.</p>
+    </div>
+
+    {# Der Weg in den Projektraum. Bewusst eine eigene, ruhige Tafel und
+       kein Bildergitter: die Arbeit steht im Raum, nicht in einer Liste. #}
+    <section class="proj-gate reveal" id="projekte">
+      <div class="proj-gate-media">
+        <picture>
+          <source srcset="/{{ site.room_preview | replace(' ', '%20') | replace('.jpg', '.webp') }}?v={{ asset_v }}" type="image/webp">
+          <img src="/{{ site.room_preview | replace(' ', '%20') }}?v={{ asset_v }}"
+               alt="Blick in den Projektraum mit einer fotorealistischen Küche"
+               loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="proj-gate-copy">
+        <p class="section-label">Projekte</p>
+        <h3 class="proj-gate-head"><a class="proj-gate-link" href="/projekte/">Ausgewählte Arbeiten</a></h3>
+        <p class="proj-gate-desc">Acht Projekte aus Innenarchitektur, Fassade, Garten und Büro –
+          nicht als Bilderliste, sondern als Raum, in dem die Tafeln um Sie herum hängen.
+          Am Rechner, am Handy, und mit einer Brille mittendrin.</p>
+        <span class="proj-gate-cta" aria-hidden="true">
+          Projekte im Raum ansehen
+          <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="9,6 15,12 9,18"/></svg>
+        </span>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+{% set c = site.consult.visualization %}{% include "partials/consult.html" %}
+
+</main>
+{% endblock %}

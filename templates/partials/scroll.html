@@ -8,7 +8,7 @@
           would fetch all of them at once. #}
       {%- for f in scroll.frames %}{% set b = f.file[:-4] %}
       <img class="ly" id="f-{{ f.key }}" alt="" sizes="100vw"
-           {% if loop.index0 < 2 %}src="assets/img/scroll/{{ f.file }}" srcset="assets/img/scroll/{{ b }}-900.webp 900w, assets/img/scroll/{{ b }}.webp 1800w"{% if loop.first %} fetchpriority="high"{% endif %}{% else %}data-src="assets/img/scroll/{{ f.file }}" data-srcset="assets/img/scroll/{{ b }}-900.webp 900w, assets/img/scroll/{{ b }}.webp 1800w"{% endif %}>
+           {% if loop.index0 < 2 %}src="/assets/img/scroll/{{ f.file }}" srcset="/assets/img/scroll/{{ b }}-900.webp 900w, /assets/img/scroll/{{ b }}.webp 1800w"{% if loop.first %} fetchpriority="high"{% endif %}{% else %}data-src="/assets/img/scroll/{{ f.file }}" data-srcset="/assets/img/scroll/{{ b }}-900.webp 900w, /assets/img/scroll/{{ b }}.webp 1800w"{% endif %}>
       {%- endfor %}
 
       <div id="lensbl"></div>

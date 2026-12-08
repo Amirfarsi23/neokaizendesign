@@ -2,28 +2,39 @@
 <html lang="{{ site.lang }}">
 <head>
 <meta charset="UTF-8">
+{# Muss vor dem Stylesheet laufen: .reveal startet unsichtbar und wird
+   von main.js eingeblendet. Ohne JavaScript bliebe die halbe Seite leer,
+   deshalb wird die Startposition erst gesetzt, wenn JavaScript da ist. #}
+<script>document.documentElement.className += ' js';</script>
 {# viewport-fit=cover lässt die Seite unter die Notch laufen; erst dadurch
    liefert env(safe-area-inset-*) überhaupt Werte. interactive-widget sorgt
    dafür, dass die Tastatur unter Android das Layout verkleinert statt es
    zu überdecken. #}
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>{{ site.title }}</title>
-<meta name="description" content="{{ site.description }}">
-<link rel="canonical" href="{{ site.url }}">
-<meta name="theme-color" content="#05060a">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.path }}">
+{% if page.noindex %}
+{# Solange die Pflichtangaben fehlen, darf die Seite nicht in den Index. #}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+<meta name="theme-color" content="#101817">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.company }}">
-<meta property="og:url" content="{{ site.url }}">
-<meta property="og:title" content="{{ site.title }}">
-<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.path }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
 <meta property="og:image" content="{{ site.url }}assets/img/brand/og-image.jpg">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ site.title }}">
-<meta name="twitter:description" content="{{ site.description }}">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
 <meta name="twitter:image" content="{{ site.url }}assets/img/brand/og-image.jpg">
 
+{% if page.path == '' %}
+{# Nur auf der Startseite, und nur mit Angaben, die wirklich belegt sind:
+   keine Bewertungen, keine Mitarbeiterzahl, keine erfundene Adresse. #}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,13 +53,15 @@
   "sameAs": [{{ site.contact.instagram|tojson }}, {{ site.contact.github|tojson }}]
 }
 </script>
+{% endif %}
 
-<link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v={{ asset_v }}">
-<link rel="stylesheet" href="assets/css/style.css?v={{ asset_v }}">
-<link rel="stylesheet" href="assets/css/scroll.css?v={{ asset_v }}">
-<link rel="stylesheet" href="assets/css/pieces.css?v={{ asset_v }}">
-<link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/assets/css/style.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/assets/css/scroll.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/assets/css/pieces.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/assets/css/shell.css?v={{ asset_v }}">
+<link rel="icon" type="image/png" href="/assets/img/brand/favicon.png">
 {% if preview %}
 {# Nur eine Landkarte für den Namen "three" — hier wird noch nichts geladen.
    Dieselbe Fassung wie in projekte/ und in Eicha Kuchl, damit der Browser
@@ -63,16 +76,20 @@
 </script>
 {% endif %}
 </head>
-<body>
+{# has-story heißt: auf dieser Seite fährt scroll.js den Schriftzug aus der
+   Bildmitte in die Leiste. Überall sonst steht die Leiste einfach da. #}
+<body class="{{ 'has-story' if story else 'has-bar' }}">
 
 <a href="#page" class="skip-link">Zum Inhalt springen</a>
-<h1 class="visually-hidden">{{ site.title }}</h1>
-<div id="cursor-glow"></div>
+<h1 class="visually-hidden">{{ page.h1 | default(page.title) }}</h1>
+<div id="cursor-glow" aria-hidden="true"></div>
 <div id="topbar-bg"></div>
 <nav id="site-nav" aria-label="Hauptnavigation">
-  <a href="#top" id="brand">
-    <img src="assets/img/brand/logo-64.png" alt="" class="brand-mark">
-    <span class="wordmark"><span class="wm-light">NEO</span><span class="wm-structure">KAIZEN</span> <span class="wm-light">DESIGN</span></span>
+  {# "neo" ist bewusst klein, leicht und gedämpft: die Marke heißt
+     Kaizen Design, neo ist die Vorsilbe davor — nicht ihr lautester Teil. #}
+  <a href="/" id="brand" aria-label="{{ site.company }} — zur Startseite">
+    <img src="/assets/img/brand/logo-64.png" alt="" class="brand-mark" width="32" height="32">
+    <span class="wordmark"><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span> <span class="wm-sub">Design</span></span>
   </a>
   {# Nur am Telefon sichtbar. Der Knopf steht bewusst außerhalb von
      #navmenu: das Menü wird von scroll.js durch die Eingangssequenz
@@ -82,8 +99,8 @@
   </button>
   <ul id="navmenu">
     {%- for item in site.nav %}
-    {%- if item.href != '#videos' or videos %}
-    <li><a href="{{ item.href }}"{% if item.tool %} class="is-tool"{% endif %}>{{ item.label }}</a></li>
+    {%- if not item.foot_only %}
+    <li><a href="/{{ item.href }}"{% if item.cta %} class="nav-cta"{% endif %}{% if page.nav == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
     {%- endif %}
     {%- endfor %}
   </ul>
@@ -91,10 +108,14 @@
 
 {% block content %}{% endblock %}
 
+{% include "partials/footer.html" %}
+
+{% if story %}
 <script>
 window.NKD_FRAMES   = {{ scroll.frames|tojson }};
 window.NKD_CAPTIONS = {{ scroll.captions|tojson }};
 </script>
+{% endif %}
 <button id="to-top" aria-label="Nach oben">
   <svg viewBox="0 0 24 24"><polyline points="18,15 12,9 6,15"/></svg>
 </button>
@@ -111,14 +132,29 @@ window.NKD_PREVIEW = {{ preview|tojson }};
   const io = new IntersectionObserver((entries) => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
-    import('./assets/js/room-preview.js?v={{ asset_v }}').catch(() => {});
+    import('/assets/js/room-preview.js?v={{ asset_v }}').catch(() => {});
   }, { rootMargin: '200px' });
   io.observe(stage);
 })();
 </script>
 {% endif %}
-<script src="assets/js/scroll.js?v={{ asset_v }}"></script>
-<script src="assets/js/pieces.js?v={{ asset_v }}"></script>
-<script src="assets/js/main.js?v={{ asset_v }}"></script>
+{% if story %}
+<script src="/assets/js/scroll.js?v={{ asset_v }}"></script>
+{% endif %}
+{% if page.path == '' %}
+<script>
+/* Die Startseite hatte einmal alles auf einer Seite: #tools, #videos,
+   #contact. Diese Adressen stehen in QR-Codes, Mails und Lesezeichen.
+   Sie zeigen jetzt dorthin, wo der Inhalt wirklich liegt. */
+(function () {
+  const moved = { '#tools': '/software/', '#videos': '/xr/', '#contact': '/beratung/',
+                  '#projects': '/projekte/', '#services': '/software/' };
+  const to = moved[location.hash];
+  if (to) location.replace(to);
+})();
+</script>
+{% endif %}
+<script src="/assets/js/pieces.js?v={{ asset_v }}"></script>
+<script src="/assets/js/main.js?v={{ asset_v }}"></script>
 </body>
 </html>

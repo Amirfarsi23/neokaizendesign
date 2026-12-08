@@ -1,0 +1,118 @@
+{
+  "impressum": {
+    "heading": "Impressum",
+    "blocks": [
+      {
+        "h": "Angaben gemäß § 5 DDG",
+        "lines": [
+          "[ Vollständige Firmierung, wie sie im Register bzw. in der Gewerbeanmeldung steht ]",
+          "[ Straße und Hausnummer ]",
+          "[ PLZ und Ort ]",
+          "Deutschland"
+        ]
+      },
+      {
+        "h": "Vertreten durch",
+        "lines": [
+          "[ Vor- und Nachname der vertretungsberechtigten Person ]"
+        ]
+      },
+      {
+        "h": "Kontakt",
+        "lines": [
+          "E-Mail: info@neokaizendesign.com",
+          "[ Telefonnummer — nach § 5 DDG ist ein zweiter, unmittelbarer Kontaktweg neben der E-Mail erforderlich ]"
+        ]
+      },
+      {
+        "h": "Registereintrag",
+        "lines": [
+          "[ Registergericht und Registernummer — entfällt bei einem nicht eingetragenen Einzelunternehmen ]"
+        ]
+      },
+      {
+        "h": "Umsatzsteuer-Identifikationsnummer",
+        "lines": [
+          "[ USt-IdNr. nach § 27 a UStG — entfällt bei Kleinunternehmerregelung ]"
+        ]
+      },
+      {
+        "h": "Berufsbezeichnung und berufsrechtliche Regelungen",
+        "lines": [
+          "[ Nur auszufüllen, falls eine geschützte Berufsbezeichnung geführt wird, z. B. Ingenieur oder Architekt — dann mit zuständiger Kammer, verleihendem Staat und Fundstelle der Regelungen ]"
+        ]
+      },
+      {
+        "h": "Verantwortlich für den Inhalt",
+        "lines": [
+          "[ Name und Anschrift der verantwortlichen Person ]"
+        ]
+      },
+      {
+        "h": "Hinweis",
+        "lines": [
+          "Diese Seite wurde technisch vorbereitet, aber inhaltlich noch nicht ausgefüllt und nicht rechtlich geprüft. Die Angaben sind vor der Veröffentlichung durch den Inhaber zu ergänzen und zu prüfen."
+        ]
+      }
+    ]
+  },
+
+  "datenschutz": {
+    "heading": "Datenschutzerklärung",
+    "blocks": [
+      {
+        "h": "Verantwortlicher",
+        "lines": [
+          "[ Name, Anschrift und E-Mail-Adresse der verantwortlichen Stelle gemäß Art. 4 Nr. 7 DSGVO ]",
+          "[ Falls benannt: Kontaktdaten des Datenschutzbeauftragten ]"
+        ]
+      },
+      {
+        "h": "Hosting",
+        "lines": [
+          "Diese Website wird über GitHub Pages ausgeliefert (GitHub, Inc.). Beim Abruf werden dabei technisch bedingt Verbindungsdaten einschließlich der IP-Adresse verarbeitet.",
+          "[ Rechtsgrundlage, Speicherdauer und Angaben zur Übermittlung in die USA sind zu ergänzen und zu prüfen. ]"
+        ]
+      },
+      {
+        "h": "Schriften",
+        "lines": [
+          "Alle Schriftarten werden von unserem eigenen Server geladen. Es besteht keine Verbindung zu Google Fonts."
+        ]
+      },
+      {
+        "h": "Kontaktformular",
+        "lines": [
+          "Das Formular auf der Beratungsseite überträgt keine Daten an unseren Server. Die Eingaben werden im Browser zu einer E-Mail zusammengesetzt und im E-Mail-Programm des Besuchers geöffnet; der Versand erfolgt ausschließlich durch den Besucher selbst.",
+          "[ Angaben zur weiteren Verarbeitung der per E-Mail eingegangenen Anfragen — Zweck, Rechtsgrundlage, Speicherdauer — sind zu ergänzen. ]"
+        ]
+      },
+      {
+        "h": "Videos",
+        "lines": [
+          "Videos sind als Vorschaubild eingebunden und werden erst nach einem Klick von YouTube (Google Ireland Limited) geladen. Vor dem Klick besteht keine Verbindung zu YouTube.",
+          "[ Angaben zu Zweck, Rechtsgrundlage und Empfängern nach dem Klick sind zu ergänzen. ]"
+        ]
+      },
+      {
+        "h": "Interaktive Werkzeuge",
+        "lines": [
+          "Die Demonstratoren Eicha Kuchl, Badplaner 3D und Gartenplaner 3D laufen im Browser. Hochgeladene Modelle und Einstellungen verlassen das Gerät nicht, soweit nicht ausdrücklich ein Teilen-Link erzeugt wird.",
+          "[ Dies ist vor der Veröffentlichung für jedes Werkzeug einzeln zu prüfen und genau zu beschreiben. ]"
+        ]
+      },
+      {
+        "h": "Ihre Rechte",
+        "lines": [
+          "[ Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde — mit Nennung der zuständigen Aufsichtsbehörde. ]"
+        ]
+      },
+      {
+        "h": "Hinweis",
+        "lines": [
+          "Diese Seite wurde technisch vorbereitet, aber inhaltlich noch nicht ausgefüllt und nicht rechtlich geprüft. Der Text ist keine Rechtsberatung und vor der Veröffentlichung fachlich prüfen zu lassen."
+        ]
+      }
+    ]
+  }
+}

@@ -1,55 +1,159 @@
 {
   "lang": "de",
   "url": "https://neokaizendesign.com/",
-  "title": "NeoKaizen Design — Visualisierung, VR & AR",
-  "description": "3D-Design, 360°-Rundgänge, VR und AR für Bauträger, Innenarchitektur, Küchen- und Gartenplanung.",
-  "company": "NeoKaizen Design",
+  "company": "neoKaizen Design",
+  "title": "Software, XR & Visualisierung für Planung und Bau | neoKaizen Design",
+  "description": "Technologieberatung und individuelle digitale Lösungen für Architektur, Ingenieurwesen und Bau: Software, Revit-Plugins, immersive Anwendungen und Visualisierung.",
   "room_preview": "images/Projects/2/c03 kitchen .jpg",
   "nav": [
     {
-      "label": "Projekte",
-      "href": "projekte/"
+      "label": "Software & Plugins",
+      "href": "software/"
     },
     {
-      "label": "Videos",
-      "href": "#videos"
+      "label": "VR · AR · MR",
+      "href": "xr/"
     },
     {
-      "label": "Leistungen",
-      "href": "#services"
+      "label": "Architektur & Visualisierung",
+      "href": "visualisierung/"
     },
     {
-      "label": "Tools",
-      "href": "#tools",
-      "tool": true
+      "label": "Beratung",
+      "href": "beratung/",
+      "foot_only": true
     },
     {
       "label": "Über uns",
-      "href": "#about"
+      "href": "ueber-uns/"
     },
     {
       "label": "Kontakt",
-      "href": "#contact"
+      "href": "kontakt/",
+      "cta": true
     }
   ],
-  "hero": {
-    "eyebrow": "3D-Design · 360° · VR · AR",
-    "line1": "ERLEBEN,",
-    "line2": "BEVOR ES",
-    "line3": "GEBAUT IST",
-    "desc": "3D-Design, 360°-Rundgänge, VR und AR — für Bauträger, Innenarchitektur, Küchen- und Gartenplanung.",
-    "cta": "Projekt besprechen",
-    "tags": [
-      "3D-Visualisierung",
-      "360°-Rundgang",
-      "VR",
-      "AR / MR",
-      "Revit",
-      "Blender"
-    ]
+  "home": {
+    "headline": "Digitale Lösungen für Planung und Bau.",
+    "intro": "Wir verbinden Ingenieurwissen, Design und Technologie. Wir analysieren Ihre Arbeitsprozesse und entwickeln individuelle Software, immersive Anwendungen und Visualisierungen für Architektur, Ingenieurwesen und Bau.",
+    "portals_label": "Leistungen"
+  },
+  "portals": [
+    {
+      "id": "software",
+      "title": "Software & Plugins",
+      "desc": "Individuelle Software, Revit-Plugins und Automation.",
+      "href": "software/",
+      "cta": "Software & Plugins ansehen",
+      "poster": "assets/motion/software.jpg",
+      "poster_webp": "assets/motion/software.webp",
+      "alt": "Ein IFC-Modell wird eingelesen, Räume und Bauteile werden zugeordnet",
+      "motion": "assets/motion/software.mp4"
+    },
+    {
+      "id": "xr",
+      "title": "Virtual · Augmented · Mixed Reality",
+      "desc": "Immersive Technologien für Planung und Bau.",
+      "href": "xr/",
+      "cta": "VR, AR & MR ansehen",
+      "poster": "assets/motion/xr.jpg",
+      "poster_webp": "assets/motion/xr.webp",
+      "alt": "Ein Wohnraum, betrachtet auf dem Tablet und mit der Brille",
+      "motion": "assets/motion/xr.mp4"
+    },
+    {
+      "id": "visualization",
+      "title": "Architektur & Visualisierung",
+      "desc": "3D-Visualisierung, Design und Animation.",
+      "href": "visualisierung/",
+      "cta": "Architektur & Visualisierung ansehen",
+      "poster": "assets/motion/visualization.jpg",
+      "poster_webp": "assets/motion/visualization.webp",
+      "alt": "Ein Grundriss wächst zum Raum und wird zum fertigen Bild",
+      "motion": "assets/motion/visualization.mp4"
+    }
+  ],
+  "consult": {
+    "kicker": "Beratung",
+    "cta": "Beratung anfragen",
+    "href": "kontakt/",
+    "general": {
+      "headline": "Ihre Herausforderung. Unsere Expertise.",
+      "body": "Sie wissen noch nicht, welche Technologie Sie benötigen? Gemeinsam identifizieren wir zeitaufwendige Aufgaben und Optimierungspotenziale in Ihren Arbeitsprozessen. Auf dieser Grundlage entwickeln wir passende Lösungsansätze und setzen diese auf Wunsch individuell um.",
+      "lead": "Lassen Sie uns über Ihre Arbeitsprozesse sprechen.",
+      "steps": [
+        {
+          "k": "Verstehen",
+          "v": "Wir hören uns Ihre bestehenden Abläufe an und erfassen, welche Aufgaben viel Zeit kosten."
+        },
+        {
+          "k": "Analysieren",
+          "v": "Wir prüfen Ihre Arbeitsprozesse – auch daraufhin, ob vorhandene Werkzeuge das Problem bereits lösen."
+        },
+        {
+          "k": "Lösungen entwickeln",
+          "v": "Wir schlagen praktikable technische Ansätze vor und besprechen Umfang und Machbarkeit."
+        },
+        {
+          "k": "Umsetzen",
+          "v": "Nach Beauftragung entwickeln und integrieren wir die vereinbarte Lösung und prüfen sie gemeinsam mit Ihnen."
+        }
+      ]
+    },
+    "software": {
+      "headline": "Wo kostet Ihr Ablauf Zeit?",
+      "body": "Wir sehen uns an, wie in Ihrem Büro oder auf Ihrer Baustelle tatsächlich gearbeitet wird: welche Schritte sich wiederholen, wo Daten von Hand übertragen werden, wo dabei Fehler entstehen. Daraus wird ein Vorschlag – ein Revit-Add-in, eine Auswertung über Ihre Modelldaten, oder ein eigenes Werkzeug, mit dem Sie Ihren Kunden Ihre Planung zeigen. Manchmal lautet die Antwort auch, ein Programm anders einzusetzen, das Sie längst haben.",
+      "lead": "Zeigen Sie uns einen Arbeitstag – wir zeigen Ihnen, was sich davon automatisieren lässt.",
+      "steps": [
+        {
+          "k": "Ablauf ansehen",
+          "v": "Wir gehen Ihren Prozess durch, vom Entwurf bis zur Ausführung, und halten fest, welcher Schritt wie viel Zeit kostet."
+        },
+        {
+          "k": "Potenzial benennen",
+          "v": "Wir sagen Ihnen, welche Schritte sich automatisieren lassen – und welche nicht, auch wenn die Antwort „lohnt sich nicht“ ist."
+        },
+        {
+          "k": "Werkzeug vorschlagen",
+          "v": "Add-in, Datenworkflow oder eigene Anwendung: Sie bekommen einen konkreten Vorschlag mit Umfang und Aufwand."
+        },
+        {
+          "k": "Bauen und übergeben",
+          "v": "Nach Beauftragung entwickeln wir das Werkzeug, setzen es in Ihrem Betrieb ein und zeigen Ihrem Team, wie es benutzt wird."
+        }
+      ]
+    },
+    "xr": {
+      "headline": "Wofür lohnt sich XR bei Ihnen?",
+      "body": "Nicht jedes Projekt braucht eine Brille. Wir sehen uns an, wo bei Ihnen etwas gezeigt oder abgestimmt werden muss – Verkauf, Bemusterung, Planungsbesprechung, Abnahme auf der Baustelle – und sagen Ihnen, ob Virtual, Augmented oder Mixed Reality dort wirklich etwas bringt. Die Anwendung bauen wir für Sie oder für Ihre Kunden. Auf Wunsch bauen wir Ihnen stattdessen die Software, mit der Sie es künftig selbst machen.",
+      "lead": "Sagen Sie uns, was Sie zeigen müssen – wir sagen Ihnen, ob eine Brille dafür das richtige Mittel ist.",
+      "steps": [
+        {
+          "k": "Anlass klären",
+          "v": "Verkaufen, abstimmen, prüfen oder schulen? Wovon die Anwendung handeln soll, entscheidet alles Weitere."
+        },
+        {
+          "k": "Technik wählen",
+          "v": "VR für den vollen Raumeindruck, AR und MR für den Abgleich mit dem, was schon steht. Wir sagen, was zu Ihrem Anlass passt."
+        },
+        {
+          "k": "Umgebung oder Software",
+          "v": "Wir bauen die Anwendung für Ihr Projekt – oder gleich das Werkzeug, mit dem Sie weitere Projekte selbst umsetzen."
+        },
+        {
+          "k": "Auf Ihre Geräte bringen",
+          "v": "Brille, Tablet oder Browser: Wir richten es dort ein, wo Ihr Team und Ihre Kunden es wirklich benutzen."
+        }
+      ]
+    },
+    "visualization": {
+      "headline": "Sagen Sie uns, was zu sehen sein soll.",
+      "body": "Hier ist die Beratung kurz. Sie haben einen Entwurf, einen Grundriss oder ein Modell und brauchen Bilder, eine Animation oder beides. Schicken Sie uns, was vorhanden ist, und sagen Sie, wofür es gedacht ist – Verkauf, Wettbewerb, Genehmigung oder Abstimmung im Team. Wir sagen Ihnen, was sich daraus machen lässt, wie lange es dauert und was es kostet.",
+      "lead": "Schicken Sie uns Ihren Entwurf – wir sagen Ihnen, was daraus möglich ist."
+    }
   },
   "contact": {
-    "intro": "Sie haben ein Projekt — ein Gebäude, eine Wohnung, eine Küche, einen Garten oder eine Fläche, die Sie vermarkten müssen? Schreiben Sie kurz, worum es geht.",
+    "intro": "Beschreiben Sie kurz, woran Sie arbeiten und wo es hakt. Wir melden uns per E-Mail zurück.",
     "email": "info@neokaizendesign.com",
     "github": "https://github.com/Amirfarsi23",
     "instagram": "https://www.instagram.com/neokaizendesign/",
@@ -58,15 +162,15 @@
     "languages": "Deutsch · English"
   },
   "footer": {
-    "note": "Alle Darstellungen auf dieser Seite sind Konzeptstudien."
+    "note": "Die auf dieser Seite gezeigten Anwendungen und Visualisierungen sind Demonstrationen und Konzeptstudien."
   },
   "about": {
     "heading": "ÜBER UNS",
     "paragraphs": [
-      "Wir sind ein junges Team aus Designern und Ingenieuren mit vielen abgeschlossenen Planungs- und Visualisierungsprojekten — in Deutschland und darüber hinaus.",
-      "Projekte, an denen wir mitgearbeitet haben, entstanden in Deutschland, Österreich, der Schweiz, im Iran und im Oman. Diese Bandbreite prägt, wie wir arbeiten: technisch genau, aber offen für andere Wege.",
-      "Jetzt gehen wir unseren eigenen Weg. Wir wollen das machen, was andere lieber auslassen — weil es neu ist, weil es aufwendiger ist, weil es Mut braucht. Wir sind mutig in unseren Entwürfen und mutig darin, neue Technologie einzusetzen, wenn sie die Qualität wirklich verbessert.",
-      "Wir kommen aus dem Bauingenieurwesen. Wir wissen, was gebaut wird — nicht nur, was gut aussieht."
+      "Mutige Ingenieure, mutige Planer. Was uns antreibt, sind neue Ideen: Verfahren und Werkzeuge, die es in Planung und Bau so noch nicht gibt. Wir haben keine Scheu davor, etwas zum ersten Mal zu machen – auch dann nicht, wenn der gewohnte Weg der bequemere wäre. Genau die Aufgaben, die andere lieber auslassen, interessieren uns am meisten.",
+      "Dabei kommen wir aus dem Bauingenieurwesen. Wir wissen, was gebaut wird – nicht nur, was gut aussieht.",
+      "Unsere Erfahrung aus Planung und Visualisierung reicht über Deutschland hinaus: An Projekten in Österreich, der Schweiz, im Iran und im Oman haben wir mitgearbeitet. Diese Bandbreite prägt, wie wir arbeiten – technisch genau, aber offen für andere Wege.",
+      "Neu allein genügt uns aber nicht. Eine Technologie kommt bei uns zum Einsatz, wenn sie ein Ergebnis spürbar besser oder einen Ablauf spürbar kürzer macht. Sonst bleibt sie ein Experiment – und ein Experiment tragen wir nicht in Ihr Projekt."
     ],
     "facts": [
       {
@@ -74,12 +178,12 @@
         "v": "Eggenfelden, Bayern"
       },
       {
-        "k": "Projekte in",
+        "k": "Erfahrung in",
         "v": "DE · AT · CH · IR · OM"
       },
       {
         "k": "Schwerpunkt",
-        "v": "3D · 360° · VR · AR / MR"
+        "v": "Software · XR · Visualisierung"
       },
       {
         "k": "Werkzeuge",
@@ -95,22 +199,10 @@
     "body": "Laden Sie Ihr Modell — IFC, OBJ, FBX, glTF. Klicken Sie eine Tür an, klicken Sie die Kante an, um die sie schwingen soll, fertig. Schubladen, Klappen, Licht, Material. Danach schicken Sie Ihrem Kunden einen Link: am Rechner, in VR, oder als AR mitten im eigenen Wohnzimmer.",
     "scope": "Gebaut für Küchen, nicht darauf beschränkt. Alles mit Türen, Schubladen oder beweglichen Teilen funktioniert: Schränke, Einbaumöbel, Ladenbau, ganze Innenräume.",
     "note": "Eicha Kuchl ist eine Demo und wird noch getestet. Wenn Ihnen etwas fehlt oder etwas nicht funktioniert, schreiben Sie uns — genau dafür ist sie da.",
-    "cta": "Eicha Kuchl öffnen",
+    "cta": "Demo ausprobieren",
     "feedback_cta": "Rückmeldung zum Werkzeug",
-    "feedback_subject": "Eicha Kuchl — Rückmeldung"
-  },
-  "manager": {
-    "kicker": "Plattform",
-    "name": "KaizenManager",
-    "lead": "KaizenManager macht Ihr Team auf der Baustelle schneller.",
-    "paragraphs": [
-      "Laden Sie Ihr IFC-Modell hoch, und jedes Bauteil erscheint in einer Web-Plattform – mit allem, was Ihr Team zur Projektsteuerung braucht, und Sie entscheiden, wer was sehen darf. Vergeben Sie Labels für jedes Bauteil, in den Kategorien, mit denen Ihr Projekt arbeitet.",
-      "Auf der Baustelle macht der Bauleiter ein Foto oder spricht eine Notiz ins Handy, und sie hängt sofort am richtigen Bauteil – Baustelle und Büro arbeiten an einer Sache statt an zwei Versionen davon.",
-      "Und wenn jemand im Team eine Frage hat, muss niemand suchen: Die Plattform liest Ihr Modell und antwortet im Chat – was eine Wand kostet, wann sie dran ist, was dazu gemeldet wurde und von wem."
-    ],
-    "video": "assets/video/kaizenmanager.mp4",
-    "poster": "assets/video/kaizenmanager.jpg",
-    "poster_webp": "assets/video/kaizenmanager.webp"
+    "feedback_subject": "Eicha Kuchl — Rückmeldung",
+    "poster": "assets/img/demos/eicha-kuchl.jpg"
   },
   "badplaner": {
     "name": "Badplaner 3D",
@@ -120,7 +212,8 @@
     "body": "Ein Badezimmer im Browser, in dem man herumläuft: Waschtisch, WC, Spiegel, Armaturen, Dusche und Wanne per Klick tauschen, Fliesen für jede Wand wählen und sehen, wie das Licht morgens oder abends durchs Dachfenster fällt. Am Ende steht die Auswahl mit Flächen und Preisen auf einer Liste.",
     "scope": "Eingebunden werden echte Herstellermodelle aus IFC, FBX oder OBJ. Die Demo zeigt ein Dachgeschossbad; Grundriss, Produkte und Preise lassen sich für jeden Händler oder Bauträger anpassen.",
     "note": "Der Badplaner ist eine Demo; Produkte und Preise sind Beispiele.",
-    "cta": "Badplaner öffnen"
+    "cta": "Demo ausprobieren",
+    "poster": "assets/img/demos/badplaner.jpg"
   },
   "gartenplaner": {
     "name": "Gartenplaner 3D",
@@ -128,9 +221,32 @@
     "kicker": "Werkzeug · für Garten- und Landschaftsplaner",
     "headline": "Den Garten erleben, bevor der erste Spaten sticht",
     "body": "Ein Garten mit Wintergarten, Terrasse, Pool und Feuerstelle im Browser: echtes Sonnenlicht für Ort, Datum und Uhrzeit, Außenbeleuchtung, die bei Dämmerung angeht, ziehende Wolken und feste Blickpunkte, von denen aus sich Ihre Kunden umsehen.",
-    "scope": "Wir liefern nicht nur Renderings und 3D-Modelle, sondern auch Konfiguratoren wie diesen – für Ihre Kunden oder für Ihre Produkte. So präsentieren Sie Entwürfe und Sortiment so, wie sie später wirklich aussehen.",
+    "scope": "Wir liefern nicht nur Renderings und 3D-Modelle, sondern auch Konfiguratoren wie diesen – für Ihre Kunden oder für Ihre Produkte.",
     "addon": "Als Zusatzleistung bringen wir denselben Garten und denselben Konfigurator auch in Virtual oder Mixed Reality – nicht nur ins Web.",
     "note": "Der Gartenplaner ist eine Demo; Produkte und Materialien sind Beispiele.",
-    "cta": "Gartenplaner öffnen"
+    "cta": "Demo ausprobieren",
+    "poster": "assets/img/demos/gartenplaner.jpg"
+  },
+  "manager": {
+    "kicker": "Softwarekonzept · Technologiedemonstrator",
+    "name": "Kaizen Manager",
+    "lead": "Ein Softwarekonzept: wie individuelle BIM-Software Bau- und Projektprozesse unterstützen kann.",
+    "paragraphs": [
+      "Ein IFC-Modell wird eingelesen, jedes Bauteil bekommt seine Angaben, Labels und Zuständigkeiten. Auf der Baustelle hängt ein Foto oder eine gesprochene Notiz sofort am richtigen Bauteil, und Rückfragen beantwortet die Plattform im Chat aus dem Modell heraus.",
+      "Funktionsumfang und Umsetzung werden bei kundenspezifischen Projekten an die jeweiligen Anforderungen angepasst."
+    ],
+    "video": "assets/video/kaizenmanager.mp4",
+    "poster": "assets/video/kaizenmanager.jpg",
+    "poster_webp": "assets/video/kaizenmanager.webp"
+  },
+  "demos": {
+    "heading": "Interaktive Technologiedemonstratoren",
+    "intro": "Die folgenden Anwendungen veranschaulichen beispielhaft, welche individuellen digitalen Werkzeuge wir entwickeln können.",
+    "notice": "Die gezeigten Anwendungen dienen ausschließlich der Veranschaulichung und dem Test technischer Möglichkeiten. Sie sind keine standardisierten Kaufprodukte. Bei individuellen Kundenprojekten werden Funktionsumfang, Gestaltung, technische Umsetzung und Qualitätsniveau auf die konkreten Anforderungen abgestimmt."
+  },
+  "legal": {
+    "ready": false,
+    "impressum_href": "impressum/",
+    "datenschutz_href": "datenschutz/"
   }
 }

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# Die XR-Sequenz steht unverändert hier, einschließlich ihrer
+   Eingangsbewegung: scroll.js rechnet mit scrollY gegen die Höhe von
+   #scroller und setzt voraus, dass der Scroller ganz oben auf der Seite
+   beginnt. Deshalb steht vor ihm nichts — die Einordnung und die
+   Beratung folgen darunter, und wer die Sequenz nicht sehen will,
+   springt mit dem Knopf unten direkt dorthin. #}
+{% include "partials/scroll.html" %}
+
+{# Sichtbar, bedienbar mit der Tastatur, und für jede Person da, die
+   nicht durch 100 % Seitenhöhe scrollen möchte. #}
+<a class="story-skip" href="#xr-info">
+  Sequenz überspringen
+  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
+</a>
+
+<main id="page" class="page-service">
+
+<section class="service-hero" id="xr-info">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Virtual · Augmented · Mixed Reality</p>
+      <h2 class="service-head">Immersive Technologien für Planung und Bau.</h2>
+      <p class="service-lead">Wir entwickeln individuelle Anwendungen für Virtual, Augmented und
+        Mixed Reality. Gemeinsam prüfen wir, wie immersive Technologien Ihre Planungs-,
+        Präsentations- oder Arbeitsprozesse unterstützen können.</p>
+      <div class="tool-actions">
+        <a class="tool-cta" href="/{{ site.consult.href }}">{{ site.consult.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if videos %}
+<section id="videos">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <p class="section-label">Aufnahme</p>
+      <h2>XR IN<br>BEWEGUNG</h2>
+      <p class="section-sub">Das Video wird erst geladen, wenn Sie es starten.</p>
+    </div>
+    <div class="video-grid reveal">
+      {%- for v in videos %}
+      {% include "partials/video_card.html" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="service-body">
+  <div class="section-wrap">
+    <div class="prose-block reveal">
+      <h3 class="block-head">Wofür wir XR einsetzen</h3>
+      <p>Eine Planung, die man betreten kann, wird anders besprochen als eine,
+        die auf Papier liegt. Räume lassen sich vor dem Bauen beurteilen,
+        Varianten nebeneinander zeigen, Abstimmungen führen, ohne dass alle
+        am selben Ort sein müssen – und auf der Baustelle lässt sich der
+        geplante Zustand über den gebauten legen.</p>
+      <p>Welche der drei Techniken dafür passt, hängt vom Zweck ab: Virtual
+        Reality für den vollständigen Raumeindruck, Augmented und Mixed Reality
+        für den Abgleich mit der echten Umgebung. Das klären wir vor der
+        Umsetzung, nicht danach.</p>
+      <p class="demo-notice">Die hier gezeigte Sequenz und das Video sind
+        Technologiedemonstrationen. Sie sind kein Standardprodukt und kein
+        Versprechen auf einen identischen Lieferumfang – Inhalt, Umfang und
+        Qualität richten sich bei Kundenprojekten nach den jeweiligen Anforderungen.</p>
+    </div>
+  </div>
+</section>
+
+{% set c = site.consult.xr %}{% include "partials/consult.html" %}
+
+</main>
+{% endblock %}

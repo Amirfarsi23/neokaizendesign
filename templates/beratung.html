@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# Die Beratungsseite erklärt nur noch, wie die Zusammenarbeit abläuft.
+   Über uns und das Formular haben eigene Seiten bekommen — drei
+   Menüpunkte, die alle auf dieselbe Seite zeigen, waren verwirrend. #}
+<main id="page" class="page-service">
+
+<section class="service-hero">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">{{ site.consult.kicker }}</p>
+      <h2 class="service-head">{{ site.consult.general.lead }}</h2>
+      <p class="service-lead">{{ site.consult.general.body }}</p>
+      <div class="tool-actions">
+        <a class="tool-cta" href="/{{ site.consult.href }}">{{ site.consult.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-body">
+  <div class="section-wrap">
+    <div class="reveal">
+      <h3 class="block-head">So gehen wir vor</h3>
+      <ol class="consult-steps consult-steps--wide">
+        {%- for s in site.consult.general.steps %}
+        <li>
+          <span class="consult-step-k">{{ s.k }}</span>
+          <span class="consult-step-v">{{ s.v }}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    <div class="prose-block reveal">
+      <h3 class="block-head">Was das für Ihre Leistung heißt</h3>
+      <p>Was „beraten“ bedeutet, hängt davon ab, worum es geht. Bei einem
+        Revit-Add-in sehen wir uns Ihren Arbeitsablauf an; bei einer
+        XR-Anwendung zuerst den Anlass, für den Sie etwas zeigen müssen;
+        bei einer Visualisierung reicht oft schon, was Sie an Plänen haben.
+        Die jeweilige Fassung steht unten auf der Seite der Leistung:</p>
+      <ul class="link-list">
+        <li><a href="/software/">Software &amp; Plugins</a></li>
+        <li><a href="/xr/">Virtual · Augmented · Mixed Reality</a></li>
+        <li><a href="/visualisierung/">Architektur &amp; Visualisierung</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+{% endblock %}

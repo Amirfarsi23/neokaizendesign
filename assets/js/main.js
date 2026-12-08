@@ -169,7 +169,8 @@ if (contactForm) {
 
   // Wird aus dem Handyformat gedreht, gehört das Menü wieder in die Leiste.
   addEventListener('resize', () => {
-    if (innerWidth > 700 && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
+    const wide = document.body.classList.contains('has-bar') ? 1060 : 700;
+    if (innerWidth > wide && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
   });
 })();
 
@@ -222,4 +223,69 @@ if (contactForm) {
       else video.pause();
     }
   }, { threshold: 0.25 }).observe(video);
+})();
+
+
+/* ===========================================================
+   Eingangstafeln: wann läuft welcher Film?
+
+   Am Rechner ist eine Tafel eine geschlossene Tür: dunkel, grau, mit
+   ihrem Namen. Erst wenn die Maus darauf liegt — oder die Tastatur
+   dort steht — bekommt sie ihre Farbe und der Film läuft. Geladen
+   wird er in genau diesem Moment (preload="none"); drei Türen, die
+   niemand angesehen hat, kosten nichts.
+
+   Am Telefon gibt es kein Darüberfahren. Dort läuft der Film, sobald
+   seine Karte im Bild ist, und hält an, wenn sie es verlässt.
+
+   Zu "weniger Bewegung": die Einstellung richtet sich gegen Bewegung,
+   die von selbst anfängt — nicht gegen etwas, das jemand absichtlich
+   anfasst. Wer mit der Maus auf eine Tür fährt, hat den Film
+   angefordert; der läuft dann auch. Was unter dieser Einstellung
+   entfällt, ist das Loslaufen im Vorbeiscrollen.
+
+   Fehlt die Datei oder bricht das Laden ab, bleibt das Standbild
+   stehen und der Link funktioniert wie immer.
+   =========================================================== */
+(function () {
+  const cards = [...document.querySelectorAll('.portal')].filter(c => c.querySelector('.portal-motion'));
+  if (!cards.length) return;
+
+  /* Bei jedem Ereignis neu gefragt: wer sein Fenster von schmal auf
+     breit zieht oder die Einstellung im Betriebssystem ändert, bekommt
+     sofort die passende Regel — ohne die Seite neu zu laden. */
+  const reduced  = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byHover  = () => matchMedia('(hover: hover) and (pointer: fine) and (min-width: 680px)').matches;
+
+  const film = (card) => card.querySelector('.portal-motion');
+  function play(card) {
+    const v = film(card);
+    v.play().then(() => card.classList.add('is-playing'),
+                  () => card.classList.remove('is-playing'));   // z. B. Datensparmodus
+  }
+  function stop(card, rewind) {
+    const v = film(card);
+    v.pause();
+    /* Zurück an den Anfang: beim nächsten Öffnen soll die Tür ihre
+       Geschichte von vorn erzählen, nicht aus der Mitte heraus. */
+    if (rewind) { try { v.currentTime = 0; } catch (e) {} card.classList.remove('is-playing'); }
+  }
+
+  /* Absichtlich: Maus darauf, oder Tastatur darin. */
+  for (const card of cards) {
+    card.addEventListener('pointerenter', () => { if (byHover()) play(card); });
+    card.addEventListener('pointerleave', () => { if (byHover()) stop(card, true); });
+    card.addEventListener('focusin',      () => { if (byHover()) play(card); });
+    card.addEventListener('focusout',     () => { if (byHover()) stop(card, true); });
+  }
+
+  /* Von selbst: nur ohne Zeiger, und nur wenn niemand um weniger
+     Bewegung gebeten hat. */
+  const io = new IntersectionObserver((entries) => {
+    if (byHover() || reduced()) return;
+    for (const e of entries) {
+      if (e.isIntersecting) play(e.target); else stop(e.target, false);
+    }
+  }, { threshold: 0.35 });
+  for (const card of cards) io.observe(card);
 })();

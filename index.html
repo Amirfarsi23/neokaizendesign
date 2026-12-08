@@ -2,33 +2,34 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className += ' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>NeoKaizen Design — Visualisierung, VR &amp; AR</title>
-<meta name="description" content="3D-Design, 360°-Rundgänge, VR und AR für Bauträger, Innenarchitektur, Küchen- und Gartenplanung.">
+<title>Software, XR &amp; Visualisierung für Planung und Bau | neoKaizen Design</title>
+<meta name="description" content="Technologieberatung und individuelle digitale Lösungen für Architektur, Ingenieurwesen und Bau: Software, Revit-Plugins, immersive Anwendungen und Visualisierung.">
 <link rel="canonical" href="https://neokaizendesign.com/">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#101817">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="NeoKaizen Design">
+<meta property="og:site_name" content="neoKaizen Design">
 <meta property="og:url" content="https://neokaizendesign.com/">
-<meta property="og:title" content="NeoKaizen Design — Visualisierung, VR &amp; AR">
-<meta property="og:description" content="3D-Design, 360°-Rundgänge, VR und AR für Bauträger, Innenarchitektur, Küchen- und Gartenplanung.">
+<meta property="og:title" content="Software, XR &amp; Visualisierung für Planung und Bau | neoKaizen Design">
+<meta property="og:description" content="Technologieberatung und individuelle digitale Lösungen für Architektur, Ingenieurwesen und Bau: Software, Revit-Plugins, immersive Anwendungen und Visualisierung.">
 <meta property="og:image" content="https://neokaizendesign.com/assets/img/brand/og-image.jpg">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NeoKaizen Design — Visualisierung, VR &amp; AR">
-<meta name="twitter:description" content="3D-Design, 360°-Rundgänge, VR und AR für Bauträger, Innenarchitektur, Küchen- und Gartenplanung.">
+<meta name="twitter:title" content="Software, XR &amp; Visualisierung für Planung und Bau | neoKaizen Design">
+<meta name="twitter:description" content="Technologieberatung und individuelle digitale Lösungen für Architektur, Ingenieurwesen und Bau: Software, Revit-Plugins, immersive Anwendungen und Visualisierung.">
 <meta name="twitter:image" content="https://neokaizendesign.com/assets/img/brand/og-image.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "NeoKaizen Design",
+  "name": "neoKaizen Design",
   "url": "https://neokaizendesign.com/",
   "email": "info@neokaizendesign.com",
   "image": "https://neokaizendesign.com/assets/img/brand/og-image.jpg",
-  "description": "3D-Design, 360\u00b0-Rundg\u00e4nge, VR und AR f\u00fcr Bautr\u00e4ger, Innenarchitektur, K\u00fcchen- und Gartenplanung.",
+  "description": "Technologieberatung und individuelle digitale L\u00f6sungen f\u00fcr Architektur, Ingenieurwesen und Bau: Software, Revit-Plugins, immersive Anwendungen und Visualisierung.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Eggenfelden",
@@ -39,381 +40,198 @@
 }
 </script>
 
-<link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=1796642006">
-<link rel="stylesheet" href="assets/css/style.css?v=1796642006">
-<link rel="stylesheet" href="assets/css/scroll.css?v=1796642006">
-<link rel="stylesheet" href="assets/css/pieces.css?v=1796642006">
-<link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-  }
-}
-</script>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=1796694211">
+<link rel="stylesheet" href="/assets/css/style.css?v=1796694211">
+<link rel="stylesheet" href="/assets/css/scroll.css?v=1796694211">
+<link rel="stylesheet" href="/assets/css/pieces.css?v=1796694211">
+<link rel="stylesheet" href="/assets/css/shell.css?v=1796694211">
+<link rel="icon" type="image/png" href="/assets/img/brand/favicon.png">
 </head>
-<body>
+<body class="has-bar">
 
 <a href="#page" class="skip-link">Zum Inhalt springen</a>
-<h1 class="visually-hidden">NeoKaizen Design — Visualisierung, VR &amp; AR</h1>
-<div id="cursor-glow"></div>
+<h1 class="visually-hidden">neoKaizen Design — Software, XR und Visualisierung für Planung und Bau</h1>
+<div id="cursor-glow" aria-hidden="true"></div>
 <div id="topbar-bg"></div>
 <nav id="site-nav" aria-label="Hauptnavigation">
-  <a href="#top" id="brand">
-    <img src="assets/img/brand/logo-64.png" alt="" class="brand-mark">
-    <span class="wordmark"><span class="wm-light">NEO</span><span class="wm-structure">KAIZEN</span> <span class="wm-light">DESIGN</span></span>
+  <a href="/" id="brand" aria-label="neoKaizen Design — zur Startseite">
+    <img src="/assets/img/brand/logo-64.png" alt="" class="brand-mark" width="32" height="32">
+    <span class="wordmark"><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span> <span class="wm-sub">Design</span></span>
   </a>
   <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
   </button>
-  <ul id="navmenu">    <li><a href="projekte/">Projekte</a></li>    <li><a href="#videos">Videos</a></li>    <li><a href="#services">Leistungen</a></li>    <li><a href="#tools" class="is-tool">Tools</a></li>    <li><a href="#about">Über uns</a></li>    <li><a href="#contact">Kontakt</a></li>  </ul>
+  <ul id="navmenu">    <li><a href="/software/">Software &amp; Plugins</a></li>    <li><a href="/xr/">VR · AR · MR</a></li>    <li><a href="/visualisierung/">Architektur &amp; Visualisierung</a></li>    <li><a href="/ueber-uns/">Über uns</a></li>    <li><a href="/kontakt/" class="nav-cta">Kontakt</a></li>  </ul>
 </nav>
 
 
-<div class="scroller" id="scroller">
-  <div class="stage" id="stage">
+<main id="page" class="page-gate">
 
-    <div id="viewA">      <img class="ly" id="f-skizze" alt="" sizes="100vw"
-src="assets/img/scroll/01-skizze.jpg" srcset="assets/img/scroll/01-skizze-900.webp 900w, assets/img/scroll/01-skizze.webp 1800w" fetchpriority="high">      <img class="ly" id="f-render" alt="" sizes="100vw"
-src="assets/img/scroll/02-render.jpg" srcset="assets/img/scroll/02-render-900.webp 900w, assets/img/scroll/02-render.webp 1800w">      <img class="ly" id="f-brille1" alt="" sizes="100vw"
-data-src="assets/img/scroll/05-brille-1.jpg" data-srcset="assets/img/scroll/05-brille-1-900.webp 900w, assets/img/scroll/05-brille-1.webp 1800w">      <img class="ly" id="f-brille2" alt="" sizes="100vw"
-data-src="assets/img/scroll/06-brille-2.jpg" data-srcset="assets/img/scroll/06-brille-2-900.webp 900w, assets/img/scroll/06-brille-2.webp 1800w">      <img class="ly" id="f-brille3" alt="" sizes="100vw"
-data-src="assets/img/scroll/07-brille-3.jpg" data-srcset="assets/img/scroll/07-brille-3-900.webp 900w, assets/img/scroll/07-brille-3.webp 1800w">      <img class="ly" id="f-raum" alt="" sizes="100vw"
-data-src="assets/img/scroll/08-raum.jpg" data-srcset="assets/img/scroll/08-raum-900.webp 900w, assets/img/scroll/08-raum.webp 1800w">      <img class="ly" id="f-varSofa" alt="" sizes="100vw"
-data-src="assets/img/scroll/09-var-sofa.jpg" data-srcset="assets/img/scroll/09-var-sofa-900.webp 900w, assets/img/scroll/09-var-sofa.webp 1800w">      <img class="ly" id="f-varBoden" alt="" sizes="100vw"
-data-src="assets/img/scroll/10-var-boden.jpg" data-srcset="assets/img/scroll/10-var-boden-900.webp 900w, assets/img/scroll/10-var-boden.webp 1800w">      <img class="ly" id="f-varWand" alt="" sizes="100vw"
-data-src="assets/img/scroll/11-var-wand.jpg" data-srcset="assets/img/scroll/11-var-wand-900.webp 900w, assets/img/scroll/11-var-wand.webp 1800w">      <img class="ly" id="f-varKueche" alt="" sizes="100vw"
-data-src="assets/img/scroll/12-var-kueche.jpg" data-srcset="assets/img/scroll/12-var-kueche-900.webp 900w, assets/img/scroll/12-var-kueche.webp 1800w">      <img class="ly" id="f-rohbau" alt="" sizes="100vw"
-data-src="assets/img/scroll/13-rohbau.jpg" data-srcset="assets/img/scroll/13-rohbau-900.webp 900w, assets/img/scroll/13-rohbau.webp 1800w">      <img class="ly" id="f-winter" alt="" sizes="100vw"
-data-src="assets/img/scroll/14-winter.jpg" data-srcset="assets/img/scroll/14-winter-900.webp 900w, assets/img/scroll/14-winter.webp 1800w">      <img class="ly" id="f-nacht" alt="" sizes="100vw"
-data-src="assets/img/scroll/15-nacht.jpg" data-srcset="assets/img/scroll/15-nacht-900.webp 900w, assets/img/scroll/15-nacht.webp 1800w">      <img class="ly" id="f-tablet" alt="" sizes="100vw"
-data-src="assets/img/scroll/16-tablet.jpg" data-srcset="assets/img/scroll/16-tablet-900.webp 900w, assets/img/scroll/16-tablet.webp 1800w">      <img class="ly" id="f-garten" alt="" sizes="100vw"
-data-src="assets/img/scroll/17-garten.jpg" data-srcset="assets/img/scroll/17-garten-900.webp 900w, assets/img/scroll/17-garten.webp 1800w">      <img class="ly" id="f-restaurant" alt="" sizes="100vw"
-data-src="assets/img/scroll/18-restaurant.jpg" data-srcset="assets/img/scroll/18-restaurant-900.webp 900w, assets/img/scroll/18-restaurant.webp 1800w">      <img class="ly" id="f-buero" alt="" sizes="100vw"
-data-src="assets/img/scroll/19-buero.jpg" data-srcset="assets/img/scroll/19-buero-900.webp 900w, assets/img/scroll/19-buero.webp 1800w">
-      <div id="lensbl"></div>
-      <div id="lens" aria-hidden="true"><div id="hole"></div></div>
-    </div>
-
-    <div id="black"></div>
-
-    <div id="story-cap"><h2></h2><p></p><span class="cap-service"></span></div>
-    <div id="story-tag"></div>
-    <div id="story-mode"></div>
-
-    <div id="outro">
-      <h2>Bauen Sie erst, wenn Ihr Kunde es gesehen hat.</h2>
-      <span class="outro-hint">weiter scrollen ↓</span>
-    </div>
-
-  </div>
-</div>
-<main id="page">
-
-<!-- PROJEKTE -->
-<section id="projects">
+<section class="hero-gate">
   <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Projekte</p>
-      <h2>AUSGEWÄHLTE<br>ARBEITEN</h2>
+    <div class="gate-intro reveal">
+      <h2 class="gate-head">Digitale Lösungen für Planung und Bau.</h2>
+      <p class="gate-sub">Wir verbinden Ingenieurwissen, Design und Technologie. Wir analysieren Ihre Arbeitsprozesse und entwickeln individuelle Software, immersive Anwendungen und Visualisierungen für Architektur, Ingenieurwesen und Bau.</p>
     </div>
 
-    <div class="room-invite reveal">
-      <a class="room-preview" href="projekte/" aria-label="Projekte im Raum ansehen">
-        <img class="room-preview-poster"
-             src="images/Projects/2/c03%20kitchen%20.jpg?v=1796642006"
-             alt="" loading="lazy" decoding="async">
-        <span class="room-preview-stage"></span>
-        <span class="room-preview-tag">Vorschau</span>
-      </a>
+    <div class="portal-row reveal"><article class="portal" data-portal="software">
 
-      <div class="room-invite-copy">
-        <p class="room-note">Am Rechner, am Handy — und mit einer Brille mittendrin.</p>
-        <div class="tool-actions">
-          <a class="tool-cta" href="projekte/">Im Raum ansehen</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEOS -->
-<section id="videos">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Videos</p>
-      <h2>XR IN<br>BEWEGUNG</h2>
-    </div>
-    <div class="video-grid reveal"><article class="video-card">
-  <div class="yt-facade" data-yt="gT4NtebrQdk">
-    <img class="yt-thumb" src="https://img.youtube.com/vi/gT4NtebrQdk/hqdefault.jpg"
-         alt="Interior Design with VR" loading="lazy">
-    <button type="button" class="yt-play" aria-label="Video abspielen: Interior Design with VR">
-      <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
-    </button>
-  </div>
-<h3 class="video-title">Interior Design with VR</h3><p class="video-summary">Entscheidungen werden getroffen, bevor gebaut wird.</p></article>    </div>
-  </div>
-</section>
-
-<!-- LEISTUNGEN -->
-<section id="services">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Leistungen</p>
-      <h2>WAS WIR<br>MACHEN</h2>
-    </div>
-    <div class="services-grid reveal"><div class="svc-card">
-  <span class="svc-num">01</span>
-  <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-  <p class="svc-title">3D-Design &amp; Visualisierung</p>
-  <p class="svc-desc">Fotorealistische Bilder und 3D-Modelle Ihres Entwurfs — Wohnung, Haus, Küche, Garten oder Büro.</p>
-  <div class="svc-tags"><span class="svc-tag">Revit</span><span class="svc-tag">Blender</span><span class="svc-tag">Twinmotion</span>  </div>
-</div><div class="svc-card">
-  <span class="svc-num">02</span>
-  <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></div>
-  <p class="svc-title">360°-Rundgang</p>
-  <p class="svc-desc">Ein Link, jedes Handy, keine App. Ihre Kunden gehen durch den Raum, bevor er gebaut ist.</p>
-  <div class="svc-tags"><span class="svc-tag">360°</span><span class="svc-tag">Web</span><span class="svc-tag">WebXR</span>  </div>
-</div><div class="svc-card">
-  <span class="svc-num">03</span>
-  <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-2l-2-2h-4l-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-  <p class="svc-title">VR-Präsentation</p>
-  <p class="svc-desc">Mit der Brille mitten im Raum stehen — für Verkaufsraum, Musterwohnung und Messe.</p>
-  <div class="svc-tags"><span class="svc-tag">VR</span><span class="svc-tag">Meta Quest</span><span class="svc-tag">Unity</span>  </div>
-</div><div class="svc-card">
-  <span class="svc-num">04</span>
-  <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-  <p class="svc-title">AR &amp; MR vor Ort</p>
-  <p class="svc-desc">Der Entwurf in Originalgröße am echten Ort. Im Rohbau, im Raum, im Garten.</p>
-  <div class="svc-tags"><span class="svc-tag">AR</span><span class="svc-tag">MR</span><span class="svc-tag">Vor Ort</span>  </div>
-</div>    </div>
-
-<div class="mgr-panel reveal">
-
-  <figure class="mgr-video">
-    <video
-      class="mgr-player"
-      poster="assets/video/kaizenmanager.jpg?v=1796642006"
-      muted loop playsinline preload="none"
-      data-src="assets/video/kaizenmanager.mp4?v=1796642006"
-      aria-label="KaizenManager: Aufnahme der Oberfläche">
+  <div class="portal-media">
+    <picture>
+      <source srcset="/assets/motion/software.webp?v=1796694211" type="image/webp">
+      <img class="portal-poster"
+           src="/assets/motion/software.jpg?v=1796694211"
+           alt="Ein IFC-Modell wird eingelesen, Räume und Bauteile werden zugeordnet"
+fetchpriority="high" decoding="async">
+    </picture>
+    <video class="portal-motion" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="/assets/motion/software.mp4?v=1796694211" type="video/mp4">
     </video>
-    <button class="mgr-toggle" type="button" aria-label="Aufnahme abspielen">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
-    </button>
-  </figure>
-
-  <div class="mgr-copy">
-    <p class="section-label">Plattform</p>
-    <h3 class="mgr-name">
-      <span class="wm-light">Kaizen</span><span class="wm-structure">Manager</span>
-    </h3>
-    <hr class="rule-brand mgr-rule">
-
-    <p class="tool-lead">KaizenManager macht Ihr Team auf der Baustelle schneller.</p>
-    <p class="tool-body">Laden Sie Ihr IFC-Modell hoch, und jedes Bauteil erscheint in einer Web-Plattform – mit allem, was Ihr Team zur Projektsteuerung braucht, und Sie entscheiden, wer was sehen darf. Vergeben Sie Labels für jedes Bauteil, in den Kategorien, mit denen Ihr Projekt arbeitet.</p>
-    <p class="tool-body">Auf der Baustelle macht der Bauleiter ein Foto oder spricht eine Notiz ins Handy, und sie hängt sofort am richtigen Bauteil – Baustelle und Büro arbeiten an einer Sache statt an zwei Versionen davon.</p>
-    <p class="tool-body">Und wenn jemand im Team eine Frage hat, muss niemand suchen: Die Plattform liest Ihr Modell und antwortet im Chat – was eine Wand kostet, wann sie dran ist, was dazu gemeldet wurde und von wem.</p>
   </div>
 
-</div>  </div>
+  <div class="portal-body">
+    <h3 class="portal-title"><a class="portal-link" href="/software/">Software &amp; Plugins</a></h3>
+    <p class="portal-desc">Individuelle Software, Revit-Plugins und Automation.</p>
+    <span class="portal-cta" aria-hidden="true">
+      Software &amp; Plugins ansehen
+      <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="9,6 15,12 9,18"/></svg>
+    </span>
+  </div>
+
+</article><article class="portal" data-portal="xr">
+
+  <div class="portal-media">
+    <picture>
+      <source srcset="/assets/motion/xr.webp?v=1796694211" type="image/webp">
+      <img class="portal-poster"
+           src="/assets/motion/xr.jpg?v=1796694211"
+           alt="Ein Wohnraum, betrachtet auf dem Tablet und mit der Brille"
+loading="lazy" decoding="async">
+    </picture>
+    <video class="portal-motion" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="/assets/motion/xr.mp4?v=1796694211" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="portal-body">
+    <h3 class="portal-title"><a class="portal-link" href="/xr/">Virtual · Augmented · Mixed Reality</a></h3>
+    <p class="portal-desc">Immersive Technologien für Planung und Bau.</p>
+    <span class="portal-cta" aria-hidden="true">
+      VR, AR &amp; MR ansehen
+      <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="9,6 15,12 9,18"/></svg>
+    </span>
+  </div>
+
+</article><article class="portal" data-portal="visualization">
+
+  <div class="portal-media">
+    <picture>
+      <source srcset="/assets/motion/visualization.webp?v=1796694211" type="image/webp">
+      <img class="portal-poster"
+           src="/assets/motion/visualization.jpg?v=1796694211"
+           alt="Ein Grundriss wächst zum Raum und wird zum fertigen Bild"
+loading="lazy" decoding="async">
+    </picture>
+    <video class="portal-motion" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="/assets/motion/visualization.mp4?v=1796694211" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="portal-body">
+    <h3 class="portal-title"><a class="portal-link" href="/visualisierung/">Architektur &amp; Visualisierung</a></h3>
+    <p class="portal-desc">3D-Visualisierung, Design und Animation.</p>
+    <span class="portal-cta" aria-hidden="true">
+      Architektur &amp; Visualisierung ansehen
+      <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="9,6 15,12 9,18"/></svg>
+    </span>
+  </div>
+
+</article>    </div>
+  </div>
 </section>
 
-<!-- KÜCHLKASTL -->
-<section id="tools">
+<section class="consult" id="beratung">
   <div class="section-wrap">
-    <div class="tool-panel reveal">
+    <div class="consult-grid reveal">
 
-      <div class="tool-copy">
-        <p class="section-label">Werkzeug</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Eicha</span> <span class="wm-structure">Kuchl</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">Türen aufmachen, bevor die Küche steht</p>
-        <p class="tool-body">Laden Sie Ihr Modell — IFC, OBJ, FBX, glTF. Klicken Sie eine Tür an, klicken Sie die Kante an, um die sie schwingen soll, fertig. Schubladen, Klappen, Licht, Material. Danach schicken Sie Ihrem Kunden einen Link: am Rechner, in VR, oder als AR mitten im eigenen Wohnzimmer.</p>
-        <p class="tool-scope">Gebaut für Küchen, nicht darauf beschränkt. Alles mit Türen, Schubladen oder beweglichen Teilen funktioniert: Schränke, Einbaumöbel, Ladenbau, ganze Innenräume.</p>
-
+      <div class="consult-copy">
+        <p class="section-label">Beratung</p>
+        <h2 class="consult-head">Ihre Herausforderung. Unsere Expertise.</h2>
+        <p class="consult-body">Sie wissen noch nicht, welche Technologie Sie benötigen? Gemeinsam identifizieren wir zeitaufwendige Aufgaben und Optimierungspotenziale in Ihren Arbeitsprozessen. Auf dieser Grundlage entwickeln wir passende Lösungsansätze und setzen diese auf Wunsch individuell um.</p>
         <div class="tool-actions">
-          <a class="tool-cta" href="tools/eicha-kuchl/">Eicha Kuchl öffnen</a>
-          <a class="tool-ghost" href="#tool-feedback">Rückmeldung zum Werkzeug</a>
+          <a class="tool-cta" href="/kontakt/">Beratung anfragen</a>
         </div>
       </div>
 
-      <ul class="tool-steps">
-        <li><span>Modell laden</span><small>IFC · OBJ · FBX · glTF · STL</small></li>
-        <li><span>Kante klicken</span><small>Die Tür schwingt darum auf</small></li>
-        <li><span>Material und Licht</span><small>Holz, Stein, Stoff, Spots</small></li>
-        <li><span>Link verschicken</span><small>Rechner · VR · AR am Handy</small></li>
-      </ul>
+      <ol class="consult-steps">        <li>
+          <span class="consult-step-k">Verstehen</span>
+          <span class="consult-step-v">Wir hören uns Ihre bestehenden Abläufe an und erfassen, welche Aufgaben viel Zeit kosten.</span>
+        </li>        <li>
+          <span class="consult-step-k">Analysieren</span>
+          <span class="consult-step-v">Wir prüfen Ihre Arbeitsprozesse – auch daraufhin, ob vorhandene Werkzeuge das Problem bereits lösen.</span>
+        </li>        <li>
+          <span class="consult-step-k">Lösungen entwickeln</span>
+          <span class="consult-step-v">Wir schlagen praktikable technische Ansätze vor und besprechen Umfang und Machbarkeit.</span>
+        </li>        <li>
+          <span class="consult-step-k">Umsetzen</span>
+          <span class="consult-step-v">Nach Beauftragung entwickeln und integrieren wir die vereinbarte Lösung und prüfen sie gemeinsam mit Ihnen.</span>
+        </li>      </ol>
 
-    </div>
-
-    <div class="tool-panel tool-panel--next reveal">
-
-      <div class="tool-copy">
-        <p class="section-label">Werkzeug</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Badplaner</span> <span class="wm-structure">3D</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">Das Bad begehen, bevor es gefliest ist</p>
-        <p class="tool-body">Ein Badezimmer im Browser, in dem man herumläuft: Waschtisch, WC, Spiegel, Armaturen, Dusche und Wanne per Klick tauschen, Fliesen für jede Wand wählen und sehen, wie das Licht morgens oder abends durchs Dachfenster fällt. Am Ende steht die Auswahl mit Flächen und Preisen auf einer Liste.</p>
-        <p class="tool-scope">Eingebunden werden echte Herstellermodelle aus IFC, FBX oder OBJ. Die Demo zeigt ein Dachgeschossbad; Grundriss, Produkte und Preise lassen sich für jeden Händler oder Bauträger anpassen.</p>
-
-        <div class="tool-actions">
-          <a class="tool-cta" href="tools/badplaner/">Badplaner öffnen</a>
-        </div>
-        <p class="tool-scope tool-demo-note">Der Badplaner ist eine Demo; Produkte und Preise sind Beispiele.</p>
-      </div>
-
-      <ul class="tool-steps">
-        <li><span>Raum begehen</span><small>Ziehen zum Umschauen, Doppelklick zum Laufen</small></li>
-        <li><span>Produkte tauschen</span><small>Waschtisch · WC · Spiegel · Armaturen</small></li>
-        <li><span>Fliesen und Licht</span><small>Jede Wand einzeln, Sonnenstand nach Uhrzeit</small></li>
-        <li><span>Auswahl und Preis</span><small>Flächen, Artikel und Summe auf einen Blick</small></li>
-      </ul>
-
-    </div>
-
-    <div class="tool-panel tool-panel--next reveal">
-
-      <div class="tool-copy">
-        <p class="section-label">Werkzeug · für Garten- und Landschaftsplaner</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Gartenplaner</span> <span class="wm-structure">3D</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">Den Garten erleben, bevor der erste Spaten sticht</p>
-        <p class="tool-body">Ein Garten mit Wintergarten, Terrasse, Pool und Feuerstelle im Browser: echtes Sonnenlicht für Ort, Datum und Uhrzeit, Außenbeleuchtung, die bei Dämmerung angeht, ziehende Wolken und feste Blickpunkte, von denen aus sich Ihre Kunden umsehen.</p>
-        <p class="tool-body">Wir liefern nicht nur Renderings und 3D-Modelle, sondern auch Konfiguratoren wie diesen – für Ihre Kunden oder für Ihre Produkte. So präsentieren Sie Entwürfe und Sortiment so, wie sie später wirklich aussehen.</p>
-        <p class="tool-scope">Als Zusatzleistung bringen wir denselben Garten und denselben Konfigurator auch in Virtual oder Mixed Reality – nicht nur ins Web.</p>
-
-        <div class="tool-actions">
-          <a class="tool-cta" href="tools/gartenplaner/">Gartenplaner öffnen</a>
-        </div>
-        <p class="tool-scope tool-demo-note">Der Gartenplaner ist eine Demo; Produkte und Materialien sind Beispiele.</p>
-      </div>
-
-      <ul class="tool-steps">
-        <li><span>Blickpunkt wählen</span><small>Wintergarten · Terrasse · Pool · Feuerstelle</small></li>
-        <li><span>Sonne nach Datum</span><small>Sommer und Winter, Uhrzeit, Standort</small></li>
-        <li><span>Licht bei Dämmerung</span><small>Leuchtengruppen, Helligkeit, Lichtfarbe</small></li>
-        <li><span>Auch in VR und MR</span><small>Als Zusatzleistung, neben der Web-Version</small></li>
-      </ul>
-
-    </div>
-
-    <aside id="tool-feedback" class="tool-feedback reveal">
-      <p class="tool-note">Eicha Kuchl ist eine Demo und wird noch getestet. Wenn Ihnen etwas fehlt oder etwas nicht funktioniert, schreiben Sie uns — genau dafür ist sie da.</p>
-      <a class="tool-mail"
-         href="mailto:info@neokaizendesign.com?subject=Eicha%20Kuchl%20%E2%80%94%20R%C3%BCckmeldung">
-        info@neokaizendesign.com
-      </a>
-    </aside>
-  </div>
-</section>
-
-<!-- ÜBER MICH -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Über uns</p>
-      <h2>MUTIG PLANEN,<br>MUTIG ZEIGEN</h2>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <p>Wir sind ein junges Team aus Designern und Ingenieuren mit vielen abgeschlossenen Planungs- und Visualisierungsprojekten — in Deutschland und darüber hinaus.</p>
-        <p>Projekte, an denen wir mitgearbeitet haben, entstanden in Deutschland, Österreich, der Schweiz, im Iran und im Oman. Diese Bandbreite prägt, wie wir arbeiten: technisch genau, aber offen für andere Wege.</p>
-        <p>Jetzt gehen wir unseren eigenen Weg. Wir wollen das machen, was andere lieber auslassen — weil es neu ist, weil es aufwendiger ist, weil es Mut braucht. Wir sind mutig in unseren Entwürfen und mutig darin, neue Technologie einzusetzen, wenn sie die Qualität wirklich verbessert.</p>
-        <p>Wir kommen aus dem Bauingenieurwesen. Wir wissen, was gebaut wird — nicht nur, was gut aussieht.</p>
-      </div>
-      <div class="about-facts">
-        <div class="fact"><span class="fact-k">Standort</span><span class="fact-v">Eggenfelden, Bayern</span></div>
-        <div class="fact"><span class="fact-k">Projekte in</span><span class="fact-v">DE · AT · CH · IR · OM</span></div>
-        <div class="fact"><span class="fact-k">Schwerpunkt</span><span class="fact-v">3D · 360° · VR · AR / MR</span></div>
-        <div class="fact"><span class="fact-k">Werkzeuge</span><span class="fact-v">Revit · Blender · Twinmotion · Unity</span></div>
-      </div>
     </div>
   </div>
 </section>
-
-<!-- KONTAKT -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Kontakt</p>
-      <h2>ERZÄHLEN SIE MIR<br>VON IHREM PROJEKT</h2>
-    </div>
-    <div class="contact-grid reveal">
-      <div class="contact-info">
-        <p>Sie haben ein Projekt — ein Gebäude, eine Wohnung, eine Küche, einen Garten oder eine Fläche, die Sie vermarkten müssen? Schreiben Sie kurz, worum es geht.</p>
-        <div class="contact-details">
-          <a href="mailto:info@neokaizendesign.com" class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-            info@neokaizendesign.com
-          </a>
-          <div class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <span>Eggenfelden, Bayern — Deutschland</span>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg></div>
-            <span>Deutsch · English</span>
-          </div>
-          <a href="https://www.instagram.com/neokaizendesign/" class="contact-item" target="_blank" rel="noopener">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
-            Instagram
-          </a>
-        </div>
-      </div>
-      <form class="contact-form" id="contact-form" data-mailto="info@neokaizendesign.com">
-        <input type="text"  name="name"    placeholder="Name"    required>
-        <input type="email" name="email"   placeholder="E-Mail"  required>
-        <select name="leistung">
-          <option value="">Leistung wählen …</option>          <option value="3D-Design &amp; Visualisierung">3D-Design &amp; Visualisierung</option>          <option value="360°-Rundgang">360°-Rundgang</option>          <option value="VR-Präsentation">VR-Präsentation</option>          <option value="AR &amp; MR vor Ort">AR &amp; MR vor Ort</option>          <option value="Sonstiges">Sonstiges</option>
-        </select>
-        <textarea name="message" rows="5" placeholder="Kurz zum Projekt …" required></textarea>
-        <button type="submit" class="btn-primary">Nachricht senden</button>
-      </form>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<script>
-window.NKD_FRAMES   = [{"file": "01-skizze.jpg", "key": "skizze"}, {"file": "02-render.jpg", "key": "render"}, {"file": "05-brille-1.jpg", "key": "brille1"}, {"file": "06-brille-2.jpg", "key": "brille2"}, {"file": "07-brille-3.jpg", "key": "brille3"}, {"file": "08-raum.jpg", "key": "raum"}, {"file": "09-var-sofa.jpg", "key": "varSofa"}, {"file": "10-var-boden.jpg", "key": "varBoden"}, {"file": "11-var-wand.jpg", "key": "varWand"}, {"file": "12-var-kueche.jpg", "key": "varKueche"}, {"file": "13-rohbau.jpg", "key": "rohbau"}, {"file": "14-winter.jpg", "key": "winter"}, {"file": "15-nacht.jpg", "key": "nacht"}, {"file": "16-tablet.jpg", "key": "tablet"}, {"file": "17-garten.jpg", "key": "garten"}, {"file": "18-restaurant.jpg", "key": "restaurant"}, {"file": "19-buero.jpg", "key": "buero"}];
-window.NKD_CAPTIONS = [{"from": 0, "mode": "", "service": "3D-Modellierung", "sub": "Grundriss, Skizze oder Aufma\u00df \u2014 wir bauen daraus ein ma\u00dfhaltiges 3D-Modell: Geometrie, Proportion, Konstruktion.", "tag": "01", "title": "Aus der Skizze wird ein Modell", "to": 10}, {"from": 10, "mode": "", "service": "Visualisierung", "sub": "Licht, Material und Kamera. Ihr Kunde sieht keinen Plan mehr, sondern den Raum.", "tag": "02", "title": "Und aus dem Modell ein Bild", "to": 24}, {"from": 24, "mode": "", "service": "", "sub": "", "tag": "", "title": "", "to": 26}, {"from": 26, "mode": "VR", "service": "VR-Pr\u00e4sentation f\u00fcr Verkaufsraum, Musterwohnung und Messe", "sub": "Weil kein Bild vermittelt, wie gro\u00df ein Raum wirklich ist. Wer einmal darin gestanden hat, wei\u00df sofort, ob das Wohnzimmer reicht \u2014 und h\u00f6rt auf zu z\u00f6gern.", "tag": "05", "title": "Warum \u00fcberhaupt eine Brille?", "to": 36}, {"from": 36, "mode": "VR", "service": "", "sub": "Kein Prospekt, kein Musterkoffer. Ihr Kunde geht durch seine Wohnung, tritt ans Fenster und sieht seine Aussicht \u2014 nicht irgendeine.", "tag": "06", "title": "Erleben, bevor es gebaut ist", "to": 42}, {"from": 42, "mode": "VR", "service": "Interaktiver Konfigurator in VR \u00b7 Varianten mit Preisanzeige", "sub": "Sofa, Boden, Wand, K\u00fcchenfront: Ihr Kunde \u00e4ndert die Ausstattung selbst und sieht jede Variante sofort. Der Preis l\u00e4uft mit. Wer den Unterschied sieht, w\u00e4hlt h\u00e4ufiger die bessere Ausf\u00fchrung \u2014 und reklamiert hinterher nicht.", "tag": "07", "title": "Ihr Kunde entscheidet mit", "to": 62}, {"from": 62, "mode": "MR", "service": "", "sub": "Derselbe Standpunkt, heute. Beton, Staub, offene \u00d6ffnungen \u2014 die Realit\u00e4t, in der Ihr Kunde gerade steht.", "tag": "08", "title": "Brille ab: der Rohbau", "to": 74}, {"from": 74, "mode": "MR", "service": "MR vor Ort im Rohbau \u00b7 Beratung zu Sonderw\u00fcnschen", "sub": "Ein Handgriff zwischen Baustelle und Ergebnis. Genau dieser Wechsel verkauft eine Wohnung, die es noch nicht gibt.", "tag": "09", "title": "Brille auf: die fertige Wohnung", "to": 76}, {"from": 76, "mode": "VR", "service": "", "sub": "Sommer, Winter, Abend. Ihr Kunde sieht, wie das Licht im Juli in den Raum f\u00e4llt und wie es sich im Dezember anf\u00fchlt \u2014 ohne ein Jahr zu warten.", "tag": "10", "title": "Zu jeder Tages- und Jahreszeit", "to": 86}, {"from": 86, "mode": "AR", "service": "AR auf Tablet und Handy \u00b7 ohne App, nur ein Link", "sub": "Auf dem Tablet, direkt vor Ort. Kein Headset, keine Einweisung: Ihr Mitarbeiter h\u00e4lt das Ger\u00e4t hoch, der Entwurf steht an der echten Stelle.", "tag": "11", "title": "Und ganz ohne Brille", "to": 91}, {"from": 91, "mode": "AR \u00b7 MR", "service": "AR f\u00fcr Garten- und Landschaftsbau", "sub": "Pergola, Weg, neuer Baum \u2014 im echten Grundst\u00fcck platziert. Mit Zeitachse: wie hoch der Baum in f\u00fcnf oder in f\u00fcnfzehn Jahren steht und wohin er Schatten wirft.", "tag": "12", "title": "Ihr Garten", "to": 94}, {"from": 94, "mode": "AR \u00b7 MR", "service": "AR f\u00fcr Gastronomie und Ladenbau", "sub": "Bestuhlung, Tresen und Beleuchtung im leeren Raum sehen und \u00e4ndern, bevor irgendetwas bestellt wird.", "tag": "13", "title": "Restaurant und Bar", "to": 97}, {"from": 97, "mode": "AR \u00b7 MR", "service": "AR f\u00fcr B\u00fcroplanung und Fl\u00e4chenvermietung", "sub": "Arbeitspl\u00e4tze, Trennw\u00e4nde und Wegef\u00fchrung im echten Rohbau pr\u00fcfen \u2014 bevor der Mietvertrag unterschrieben ist.", "tag": "14", "title": "B\u00fcro", "to": 101}];
-</script>
+<footer class="site-footer">
+  <div class="foot-wrap">
+
+    <div class="foot-brand">
+      <span class="wordmark"><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span> <span class="wm-sub">Design</span></span>
+      <p class="foot-note">Die auf dieser Seite gezeigten Anwendungen und Visualisierungen sind Demonstrationen und Konzeptstudien.</p>
+    </div>
+
+    <nav class="foot-col" aria-label="Leistungen">
+      <h2 class="foot-head">Leistungen</h2>
+      <ul>        <li><a href="/software/">Software &amp; Plugins</a></li>        <li><a href="/xr/">VR · AR · MR</a></li>        <li><a href="/visualisierung/">Architektur &amp; Visualisierung</a></li>        <li><a href="/beratung/">Beratung</a></li>        <li><a href="/ueber-uns/">Über uns</a></li>        <li><a href="/kontakt/">Kontakt</a></li>      </ul>
+    </nav>
+
+    <div class="foot-col">
+      <h2 class="foot-head">Kontakt</h2>
+      <ul>
+        <li><a href="mailto:info@neokaizendesign.com">info@neokaizendesign.com</a></li>
+        <li><span>Eggenfelden, Bayern — Deutschland</span></li>
+        <li><a href="https://www.instagram.com/neokaizendesign/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+
+    <nav class="foot-col" aria-label="Rechtliches">
+      <h2 class="foot-head">Rechtliches</h2>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+    </nav>
+
+  </div>
+  <p class="foot-base">© 2026 neoKaizen Design</p>
+</footer>
 <button id="to-top" aria-label="Nach oben">
   <svg viewBox="0 0 24 24"><polyline points="18,15 12,9 6,15"/></svg>
 </button>
 
 <script>
-window.NKD_PREVIEW = {"base": "", "covers": [{"caption": "Innenarchitektur", "src": "images/Projects/1/2.jpg", "webp": "images/Projects/1/2.webp"}, {"caption": "Innenarchitektur und K\u00fcchenplanung", "src": "images/Projects/2/c03 kitchen .jpg", "webp": "images/Projects/2/c03 kitchen .webp"}, {"caption": "Fassade und Garten", "src": "images/Projects/3/c12.jpg", "webp": "images/Projects/3/c12.webp"}, {"caption": "B\u00fcro", "src": "images/Projects/4/c06.jpg", "webp": "images/Projects/4/c06.webp"}, {"caption": "Fassade", "src": "images/Projects/5/c05.jpg", "webp": "images/Projects/5/c05.webp"}, {"caption": "Kindergarten", "src": "images/Projects/6/2.jpg", "webp": "images/Projects/6/2.webp"}, {"caption": "Innenarchitektur und K\u00fcchenplanung", "src": "images/Projects/7/c014.jpg", "webp": "images/Projects/7/c014.webp"}, {"caption": "Innenarchitektur", "src": "images/Projects/8/c20.jpg", "webp": "images/Projects/8/c20.webp"}]};
-/* three.js wiegt mehr als der halbe Rest der Seite. Also wird es erst
-   geholt, wenn die Vorschau wirklich ins Bild kommt — und gar nicht, wenn
-   jemand weniger Bewegung eingestellt hat. */
+/* Die Startseite hatte einmal alles auf einer Seite: #tools, #videos,
+   #contact. Diese Adressen stehen in QR-Codes, Mails und Lesezeichen.
+   Sie zeigen jetzt dorthin, wo der Inhalt wirklich liegt. */
 (function () {
-  const stage = document.querySelector('.room-preview-stage');
-  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    import('./assets/js/room-preview.js?v=1796642006').catch(() => {});
-  }, { rootMargin: '200px' });
-  io.observe(stage);
+  const moved = { '#tools': '/software/', '#videos': '/xr/', '#contact': '/beratung/',
+                  '#projects': '/projekte/', '#services': '/software/' };
+  const to = moved[location.hash];
+  if (to) location.replace(to);
 })();
 </script>
-<script src="assets/js/scroll.js?v=1796642006"></script>
-<script src="assets/js/pieces.js?v=1796642006"></script>
-<script src="assets/js/main.js?v=1796642006"></script>
+<script src="/assets/js/pieces.js?v=1796694211"></script>
+<script src="/assets/js/main.js?v=1796694211"></script>
 </body>
 </html>

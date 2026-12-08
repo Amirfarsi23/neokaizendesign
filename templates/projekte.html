@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Projekte im Raum — {{ site.company }}</title>
+<title>Architekturvisualisierung &amp; 3D-Animation | {{ site.company }}</title>
 <meta name="description" content="Die Projekte von {{ site.company }} als begehbarer Raum: Tafeln schweben um Sie herum, wie durch eine Brille gesehen. Mit WebXR auch in VR.">
 <link rel="canonical" href="{{ site.url }}projekte/">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#101817">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.company }}">
@@ -31,9 +31,12 @@
   <div class="xr-top">
     <a class="xr-brand" href="../">
       <img src="../assets/img/brand/logo-64.png" alt="">
-      <span><span class="wm-light">NEO</span><span class="wm-structure">KAIZEN</span></span>
+      <span><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span></span>
     </a>
-    <a class="xr-exit" href="../#projects">Zur Seite</a>
+    <span class="xr-links">
+      <a class="xr-exit" href="../beratung/">Beratung</a>
+      <a class="xr-exit" href="../visualisierung/">Zurück</a>
+    </span>
   </div>
 
   <aside id="xr-panel">
@@ -59,7 +62,9 @@
   <div class="xr-fb-grid">
     {%- for p in projects %}
     <a href="../#projects">
-      <img src="../{{ p.dir }}{{ p.cover }}" alt="{{ room_title(p.title) }}" loading="lazy">
+      {# Leerzeichen im Dateinamen gehoeren in der Adresse maskiert — der
+         Browser raeumt das sonst still hinter uns auf. #}
+      <img src="../{{ (p.dir ~ p.cover) | replace(' ', '%20') }}" alt="{{ room_title(p.title) }}" loading="lazy">
       <span>{{ room_title(p.title) }}</span>
     </a>
     {%- endfor %}
