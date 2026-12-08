@@ -1,0 +1,36 @@
+{# Die drei bestehenden Werkzeuge, als eine kompakte Gruppe.
+
+   Sie stehen hier, weil sie zeigen, was wir für Kunden bauen können —
+   nicht, weil wir Küchen, Bäder oder Gärten verkaufen. Die Werkzeuge
+   selbst werden nicht verändert; dies ist nur ihre Visitenkarte.
+   Der Hinweistext darunter ist verbindlich und darf nicht entfallen. #}
+<section class="demos" id="demos">
+  <div class="section-header reveal">
+    <p class="section-label">Demonstratoren</p>
+    <h2>{{ site.demos.heading }}</h2>
+    <p class="section-sub">{{ site.demos.intro }}</p>
+  </div>
+
+  <ul class="demo-grid reveal">
+    {%- for d in [site.tool, site.badplaner, site.gartenplaner] %}
+    <li class="demo-card">
+      {% if exists(d.poster) %}
+      <div class="demo-media">
+        <img src="/{{ d.poster }}?v={{ asset_v }}" alt="Bildschirmaufnahme aus {{ d.name }}"
+             loading="lazy" decoding="async">
+      </div>
+      {% endif %}
+      <div class="demo-body">
+        <h3 class="demo-name"><a class="demo-link" href="/{{ d.href }}">{{ d.name }}</a></h3>
+        <p class="demo-lead">{{ d.headline }}</p>
+        <span class="demo-cta" aria-hidden="true">
+          {{ d.cta }}
+          <svg viewBox="0 0 24 24" width="13" height="13"><polyline points="9,6 15,12 9,18"/></svg>
+        </span>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="demo-notice reveal">{{ site.demos.notice }}</p>
+</section>

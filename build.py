@@ -27,6 +27,7 @@ IMG_ALT   = ROOT / "images" / "Projects"
 VIDEOS    = ROOT / "data" / "videos"
 OUT       = ROOT / "index.html"
 OUT_XR    = ROOT / "projekte" / "index.html"
+SITEMAP   = ROOT / "sitemap.xml"
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
 # Formate, die ein Browser NICHT anzeigen kann — werden gemeldet
@@ -276,6 +277,38 @@ def preview_payload(projects):
     }
 
 
+def write_page(env, template, out_rel, **ctx):
+    """Render one template to <out_rel>/index.html (or index.html at the root)."""
+    html = env.get_template(template).render(**ctx)
+    out = ROOT / out_rel if out_rel else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    return out
+
+
+def write_sitemap(pages, base):
+    """
+    Only the pages that are actually meant to be found. A page carrying
+    noindex — the legal pages, as long as their facts are missing — must
+    not be announced here, or the sitemap and the page contradict
+    each other.
+    """
+    listed = [p for p in pages if not p.get("noindex")]
+    body = "\n".join(
+        f"  <url>\n    <loc>{base}{p['path']}</loc>\n"
+        f"    <changefreq>monthly</changefreq>\n"
+        f"    <priority>{p.get('priority', '0.7')}</priority>\n  </url>"
+        for p in listed
+    )
+    SITEMAP.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{body}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    return listed
+
+
 def build():
     env = Environment(
         loader=FileSystemLoader(TEMPLATES),
@@ -288,9 +321,13 @@ def build():
     # for any image that has no webp sibling yet.
     env.globals["has_webp"] = lambda web_path: (ROOT / web_path).with_suffix(".webp").exists()
     env.globals["room_title"] = room_title
+    # Demo-Karten zeigen ein Bild nur, wenn es wirklich eines gibt —
+    # ein kaputtes Bildsymbol ist schlechter als gar keines.
+    env.globals["exists"] = lambda web_path: (ROOT / web_path).exists()
 
     site     = load("site.json")
     services = load("services.json")
+    legal    = load("legal.json")
     projects = prepare_projects(load("projects.json"))
     videos   = prepare_videos()
     scroll   = load("scroll.json")
@@ -298,39 +335,126 @@ def build():
     # GitHub Pages serves assets with max-age=600, so without a changing query
     # a visitor keeps the old CSS and JS for ten minutes after a deploy — long
     # enough to look like the change never happened.
-    stamp = max(
+    stamp = int(max(
         (f.stat().st_mtime for f in list(ASSETS.rglob("*.css")) + list(ASSETS.rglob("*.js"))),
         default=0,
-    )
+    ))
 
-    html = env.get_template("index.html").render(
-        asset_v=int(stamp),
-        site=site,
-        services=services,
-        projects=projects,
-        videos=videos,
-        scroll=scroll,
-        preview=preview_payload(projects),
-        year=date.today().year,
-    )
+    legal_ready = bool(site.get("legal", {}).get("ready"))
+    common = dict(asset_v=stamp, site=site, services=services,
+                  projects=projects, videos=videos, year=date.today().year)
 
-    OUT.write_text(html, encoding="utf-8")
+    pages = [
+        dict(path="",            out="",                    template="index.html",
+             priority="1.0", nav="",
+             title=site["title"], description=site["description"],
+             h1="neoKaizen Design — Software, XR und Visualisierung für Planung und Bau"),
 
+        dict(path="software/",   out="software/index.html",  template="software.html",
+             priority="0.9", nav="software/",
+             title="Individuelle Software, Revit-Plugins & Automation | neoKaizen Design",
+             description="Individuelle digitale Werkzeuge und BIM-Anwendungen zur Unterstützung "
+                         "effizienterer Planungs- und Bauprozesse.",
+             h1="Software, Revit-Plugins und Automation"),
+
+        dict(path="xr/",         out="xr/index.html",        template="xr.html",
+             priority="0.9", nav="xr/", story=True,
+             title="Virtual, Augmented & Mixed Reality für Planung und Bau | neoKaizen Design",
+             description="Individuelle immersive Anwendungen für Planung, Präsentation und "
+                         "technische Arbeitsprozesse.",
+             h1="Virtual, Augmented und Mixed Reality"),
+
+        dict(path="beratung/",   out="beratung/index.html",  template="beratung.html",
+             priority="0.9", nav="beratung/",
+             title="Beratung & Prozessoptimierung für Planung und Bau | neoKaizen Design",
+             description="Gemeinsam identifizieren wir zeitaufwendige Aufgaben in Ihren "
+                         "Arbeitsprozessen und entwickeln passende technische Lösungsansätze.",
+             h1="Beratung und Prozessoptimierung"),
+
+        dict(path="visualisierung/", out="visualisierung/index.html",
+             template="visualisierung.html",
+             priority="0.9", nav="visualisierung/",
+             title="Architekturvisualisierung & 3D-Animation | neoKaizen Design",
+             description="3D-Modellierung, fotorealistische Bilder und Animation: Räume, Licht "
+                         "und Materialien sichtbar machen, bevor gebaut wird.",
+             h1="Architektur und Visualisierung"),
+
+        # Der Projektraum wird weiter unten aus seiner eigenen Vorlage
+        # gebaut, steht aber hier, damit er in der sitemap auftaucht.
+        dict(path="projekte/",   out=None,                   template=None,
+             priority="0.7", nav="visualisierung/",
+             title="Projekte im Raum | neoKaizen Design",
+             description="Ausgewählte Arbeiten als begehbarer Raum — am Rechner, am Handy und in VR."),
+
+        dict(path="ueber-uns/",  out="ueber-uns/index.html",  template="ueber-uns.html",
+             priority="0.6", nav="ueber-uns/",
+             title="Über uns | neoKaizen Design",
+             description="Ingenieurwissen aus dem Bauwesen, verbunden mit Softwareentwicklung, "
+                         "immersiven Technologien und Visualisierung.",
+             h1="Über neoKaizen Design"),
+
+        dict(path="kontakt/",    out="kontakt/index.html",    template="kontakt.html",
+             priority="0.8", nav="kontakt/",
+             title="Kontakt & Projektanfrage | neoKaizen Design",
+             description="Schreiben Sie uns, woran Sie arbeiten und wo es hakt – wir melden "
+                         "uns per E-Mail zurück.",
+             h1="Kontakt und Projektanfrage"),
+
+        dict(path="impressum/",  out="impressum/index.html", template="legal.html", legal=True,
+             nav=None, noindex=not legal_ready,
+             title="Impressum | neoKaizen Design",
+             description="Impressum und Anbieterkennzeichnung.",
+             heading=legal["impressum"]["heading"], blocks=legal["impressum"]["blocks"]),
+
+        dict(path="datenschutz/", out="datenschutz/index.html", template="legal.html", legal=True,
+             nav=None, noindex=not legal_ready,
+             title="Datenschutzerklärung | neoKaizen Design",
+             description="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
+             heading=legal["datenschutz"]["heading"], blocks=legal["datenschutz"]["blocks"]),
+    ]
+
+    built = 0
+    for page in pages:
+        if not page["template"]:
+            continue
+        # Eine Rechtsseite mit [ ]-Lücken darf nicht ins Netz. Solange
+        # legal.ready false ist, entsteht sie gar nicht erst — und die
+        # Fusszeile verlinkt sie auch nicht (siehe partials/footer.html).
+        if page.get("legal") and not legal_ready:
+            print(f"  · {page['path']:<14} uebersprungen — Angaben fehlen")
+            continue
+        write_page(env, page["template"], page["out"],
+                   page=page, story=page.get("story", False),
+                   scroll=scroll, preview=None, **common)
+        built += 1
+        print(f"  · {page['path'] or '/':<14} {page['out'] or 'index.html'}")
+
+    # --- Projektraum: unveraendert, eigene Vorlage, eigener Pfad ---
     gallery = gallery_payload(projects)
     room = env.get_template("projekte.html").render(
-        asset_v=int(stamp),
-        site=site,
-        projects=projects,
-        gallery=gallery,
+        asset_v=stamp, site=site, projects=projects, gallery=gallery,
         year=date.today().year,
     )
     OUT_XR.parent.mkdir(exist_ok=True)
     OUT_XR.write_text(room, encoding="utf-8")
 
+    listed = write_sitemap(pages, site["url"])
     shots = sum(len(p["images"]) for p in gallery["projects"])
-    print(f"built index.html  —  {len(scroll['frames'])} Frames, {len(projects)} Projekte, "
+
+    print(f"\nbuilt {built} Seite(n) + projekte/index.html")
+    print(f"  Projektraum  —  {len(gallery['projects'])} Tafeln, {shots} Bilder")
+    print(f"  sitemap.xml  —  {len(listed)} Adresse(n)")
+    print(f"  Inhalte      —  {len(scroll['frames'])} Frames, {len(projects)} Projekte, "
           f"{len(videos)} Video(s), {len(services)} Leistungen")
-    print(f"built projekte/index.html  —  {len(gallery['projects'])} Tafeln, {shots} Bilder im Raum")
+
+    missing = [p["id"] for p in site.get("portals", []) if not p.get("motion")]
+    if missing:
+        print(f"\n  i  Noch ohne Bewegtbild (Standbild wird gezeigt): {', '.join(missing)}")
+    if not legal_ready:
+        print("\n  !  Impressum und Datenschutz sind NICHT ausgefuellt.")
+        print("     Beide Seiten tragen noindex und fehlen in der sitemap.")
+        print("     Vor einer Veroeffentlichung: data/legal.json fuellen,")
+        print("     danach in data/site.json legal.ready auf true setzen.")
 
 
 def watched_files():

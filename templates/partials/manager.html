@@ -1,36 +1,31 @@
-{# KaizenManager — Plattform-Abschnitt innerhalb der Leistungen.
-   Die Aufnahme ist stumm, ohne Tonspur und 28 Sekunden lang: sie läuft
-   wie ein GIF. Die 1,2 MB werden erst geladen, wenn der Abschnitt ins
-   Bild kommt (main.js setzt dann die Quelle und startet sie); bis dahin
-   steht das Standbild. main.js hält sie an, solange niemand hinsieht. #}
-<div class="mgr-panel reveal">
+{# Kaizen Manager — ein Softwarekonzept, kein Produkt.
+
+   Bewusst klein gehalten: ein Beispiel unter mehreren auf dieser Seite,
+   kein eigener Auftritt. Die Aufnahme läuft stumm als Schleife, startet
+   erst, wenn der Abschnitt im Bild ist, und hat einen Knopf für den
+   Fall, dass der Browser das Starten verweigert (siehe main.js). #}
+<div class="mgr-panel mgr-panel--compact reveal">
+
+  <div class="mgr-copy">
+    <p class="section-label">{{ site.manager.kicker }}</p>
+    <h3 class="mgr-name">{{ site.manager.name }}</h3>
+    <p class="mgr-lead">{{ site.manager.lead }}</p>
+    {% for para in site.manager.paragraphs %}
+    <p class="mgr-body">{{ para }}</p>
+    {% endfor %}
+  </div>
 
   <figure class="mgr-video">
     <video
       class="mgr-player"
-      poster="{{ site.manager.poster }}?v={{ asset_v }}"
+      poster="/{{ site.manager.poster }}?v={{ asset_v }}"
       muted loop playsinline preload="none"
-      data-src="{{ site.manager.video }}?v={{ asset_v }}"
-      aria-label="KaizenManager: Aufnahme der Oberfläche">
+      aria-label="Kaizen Manager: Aufnahme der Oberfläche">
+      <source src="/{{ site.manager.video }}?v={{ asset_v }}" type="video/mp4">
     </video>
-    {# Liegt über der ganzen Aufnahme, ist aber nur zu sehen, wenn sie
-       steht. So kommt auch ohne Maus jemand an den Start heran. #}
     <button class="mgr-toggle" type="button" aria-label="Aufnahme abspielen">
       <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
     </button>
   </figure>
-
-  <div class="mgr-copy">
-    <p class="section-label">{{ site.manager.kicker }}</p>
-    <h3 class="mgr-name">
-      <span class="wm-light">Kaizen</span><span class="wm-structure">Manager</span>
-    </h3>
-    <hr class="rule-brand mgr-rule">
-
-    <p class="tool-lead">{{ site.manager.lead }}</p>
-    {% for para in site.manager.paragraphs %}
-    <p class="tool-body">{{ para }}</p>
-    {% endfor %}
-  </div>
 
 </div>

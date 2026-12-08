@@ -154,3 +154,9 @@ body.xr-failed #xr-hud,body.xr-failed #xr-lens,body.xr-failed #xr-loading{displa
   .xr-bottom{flex-direction:row-reverse;}
   #xr-hint{font-size:.58rem;letter-spacing:.1em;}
 }
+
+/* Zwei Rückwege statt einem: in die Beratung und zurück auf die Seite.
+   Der Raum selbst bleibt unverändert — das hier ist nur die Kopfzeile. */
+.xr-links{display:flex;gap:.6rem;}
+.xr-brand .wm-neo{font-weight:300;font-size:.66em;color:var(--muted);}
+.xr-brand .wm-main{font-weight:700;color:var(--white);}

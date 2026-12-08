@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<main id="page" class="page-service">
+
+<section class="service-hero">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Software &amp; Plugins</p>
+      <h2 class="service-head">Individuelle Software für effizientere Arbeitsprozesse.</h2>
+      <p class="service-lead">Wir entwickeln Software, Plugins und Automatisierungen, die sich an Ihre
+        Anforderungen anpassen. Gemeinsam analysieren wir, welche Aufgaben in Ihrer Planung,
+        Konstruktion oder Bauausführung vereinfacht werden können – vom Revit-Workflow bis zur
+        individuellen BIM-Anwendung.</p>
+      <div class="tool-actions">
+        <a class="tool-cta" href="/{{ site.consult.href }}">{{ site.consult.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-body">
+  <div class="section-wrap">
+
+    {# Bewusst als Ziele formuliert, nicht als Zahlen: belastbare Messwerte
+       aus Kundenprojekten gibt es noch nicht, und erfundene Prozentangaben
+       wären das Gegenteil von Vertrauen. #}
+    <div class="aim-block reveal">
+      <h3 class="block-head">Worauf wir hinarbeiten</h3>
+      <ul class="aim-list">
+        <li>Zeitaufwand reduzieren</li>
+        <li>Ressourcen gezielter einsetzen</li>
+        <li>Wiederkehrende Aufgaben automatisieren</li>
+        <li>Daten und Prozesse konsistenter gestalten</li>
+      </ul>
+    </div>
+
+    <div class="prose-block reveal">
+      <h3 class="block-head">Typische Ansatzpunkte</h3>
+      <p>Viele Arbeitsschritte in Planung und Bau wiederholen sich: Bauteile benennen,
+        Listen pflegen, Mengen übertragen, Unterlagen zusammenstellen, Daten zwischen
+        Programmen hin- und herschieben. Jeder einzelne Schritt ist klein, in Summe
+        kosten sie Tage.</p>
+      <p>Wo sich ein solcher Schritt beschreiben lässt, lässt er sich meist auch
+        automatisieren – als Revit-Add-in, als BIM-Datenworkflow, als Auswertung über
+        Modelldaten oder als eigenes digitales Werkzeug für genau Ihren Ablauf.
+        Was davon in Ihrem Fall sinnvoll ist, klären wir vorher gemeinsam; manchmal
+        ist die bessere Antwort, ein vorhandenes Werkzeug richtig einzusetzen,
+        statt ein neues zu bauen.</p>
+    </div>
+
+    {% include "partials/manager.html" %}
+
+    {% include "partials/demos.html" %}
+
+  </div>
+</section>
+
+{% set c = site.consult.software %}{% include "partials/consult.html" %}
+
+</main>
+{% endblock %}

@@ -1,0 +1,45 @@
+{# ServicePortal — eine Eingangstafel auf der Startseite.
+
+   Erwartet:  portal  (ein Eintrag aus site.portals)
+              first   (bool, nur die erste Tafel laedt ihr Standbild sofort)
+
+   Aufbau: Standbild unten, Film darueber. Das Standbild ist das erste
+   Bild des Films, deshalb gibt es beim Starten keinen Sprung. Der Film
+   traegt preload="none" und wird von main.js erst geladen, wenn die
+   Tafel ins Bild kommt; bei "weniger Bewegung" gar nicht. Faellt er aus,
+   bleibt das Standbild stehen und der Link funktioniert wie immer.
+
+   Ein neues Bewegtbild ist eine Zeile in data/site.json (`motion`) —
+   hier ist nichts zu aendern.                                        #}
+<article class="portal" data-portal="{{ portal.id }}">
+
+  <div class="portal-media">
+    <picture>
+      {% if portal.poster_webp %}
+      <source srcset="/{{ portal.poster_webp | replace(' ', '%20') }}?v={{ asset_v }}" type="image/webp">
+      {% endif %}
+      <img class="portal-poster"
+           src="/{{ portal.poster | replace(' ', '%20') }}?v={{ asset_v }}"
+           alt="{{ portal.alt }}"
+           {% if first %}fetchpriority="high" decoding="async"{% else %}loading="lazy" decoding="async"{% endif %}>
+    </picture>
+    {% if portal.motion %}
+    <video class="portal-motion" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="/{{ portal.motion }}?v={{ asset_v }}" type="video/mp4">
+    </video>
+    {% endif %}
+  </div>
+
+  <div class="portal-body">
+    {# Der Link sitzt in der Ueberschrift, nicht um die ganze Kachel:
+       so bleibt die Seitenstruktur lesbar, und ::after im CSS macht
+       trotzdem die gesamte Kachel anklickbar. #}
+    <h3 class="portal-title"><a class="portal-link" href="/{{ portal.href }}">{{ portal.title }}</a></h3>
+    <p class="portal-desc">{{ portal.desc }}</p>
+    <span class="portal-cta" aria-hidden="true">
+      {{ portal.cta }}
+      <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="9,6 15,12 9,18"/></svg>
+    </span>
+  </div>
+
+</article>

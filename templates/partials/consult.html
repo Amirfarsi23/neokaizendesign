@@ -1,0 +1,39 @@
+{# Beratung. Sie ist kein vierter Eingang, sondern der gemeinsame
+   Einstieg unter allen dreien — deshalb steht sie auf der Startseite
+   und noch einmal am Ende jeder Leistungsseite.
+
+   Der Text ist je Leistung ein anderer: was "beraten" bei einem
+   Revit-Add-in heisst, hat mit dem, was es bei einem Rendering heisst,
+   wenig zu tun. Welcher Block gilt, kommt aus build.py als `c`.
+
+   Optional:  c.steps  — fehlt der Schluessel, steht nur der Merksatz da. #}
+{% set c = c | default(site.consult.general) %}
+<section class="consult" id="beratung">
+  <div class="section-wrap">
+    <div class="consult-grid{% if not c.steps %} consult-grid--short{% endif %} reveal">
+
+      <div class="consult-copy">
+        <p class="section-label">{{ site.consult.kicker }}</p>
+        <h2 class="consult-head">{{ c.headline }}</h2>
+        <p class="consult-body">{{ c.body }}</p>
+        <div class="tool-actions">
+          <a class="tool-cta" href="/{{ site.consult.href }}">{{ site.consult.cta }}</a>
+        </div>
+      </div>
+
+      {% if c.steps %}
+      <ol class="consult-steps">
+        {%- for s in c.steps %}
+        <li>
+          <span class="consult-step-k">{{ s.k }}</span>
+          <span class="consult-step-v">{{ s.v }}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+      {% else %}
+      <p class="consult-lead">{{ c.lead }}</p>
+      {% endif %}
+
+    </div>
+  </div>
+</section>

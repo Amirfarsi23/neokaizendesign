@@ -1,250 +1,29 @@
 {% extends "base.html" %}
 {% block content %}
 
-{% include "partials/scroll.html" %}
+{# Die Startseite ist ein Eingang und sonst nichts. Drei Filme, drei
+   Namen, drei Ziele — wer hierherkommt, soll sehen, worum es geht, und
+   sich entscheiden. Alles Weitere steht hinter den Tafeln: die
+   XR-Sequenz unter /xr/, die Projekte unter /visualisierung/, die
+   Werkzeuge unter /software/. Über uns steht auf der Beratungsseite. #}
+<main id="page" class="page-gate">
 
-<main id="page">
-
-<!-- PROJEKTE -->
-<section id="projects">
+<section class="hero-gate">
   <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Projekte</p>
-      <h2>AUSGEWÄHLTE<br>ARBEITEN</h2>
+    <div class="gate-intro reveal">
+      <h2 class="gate-head">{{ site.home.headline }}</h2>
+      <p class="gate-sub">{{ site.home.intro }}</p>
     </div>
 
-    {# Die Bilder liegen bewusst nicht hier. Wer durch eine Liste scrollt,
-       sieht Bilder; wer in den Raum geht, steht darin — und genau das ist
-       die Arbeit, die wir verkaufen. Also lädt dieser Abschnitt ein. #}
-    <div class="room-invite reveal">
-      {# Der Raum zeigt sich selbst: dieselben Tafeln, dieselbe Drehung, nur
-         klein und ohne Bedienung. Geladen wird er erst, wenn er ins Bild
-         kommt — bis dahin liegt hier nur ein Standbild. #}
-      <a class="room-preview" href="projekte/" aria-label="Projekte im Raum ansehen">
-        {# Festes Standbild aus site.json, nicht das Titelbild des ersten
-           Projekts: das Bild soll den Raum verkaufen, und welches Projekt
-           vorne steht, kann sich jederzeit ändern. Leerzeichen im
-           Dateinamen müssen in der Adresse maskiert werden. #}
-        <img class="room-preview-poster"
-             src="{{ site.room_preview | replace(' ', '%20') }}?v={{ asset_v }}"
-             alt="" loading="lazy" decoding="async">
-        <span class="room-preview-stage"></span>
-        <span class="room-preview-tag">Vorschau</span>
-      </a>
-
-      <div class="room-invite-copy">
-        <p class="room-note">Am Rechner, am Handy — und mit einer Brille mittendrin.</p>
-        <div class="tool-actions">
-          <a class="tool-cta" href="projekte/">Im Raum ansehen</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{% if videos %}
-<!-- VIDEOS -->
-<section id="videos">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Videos</p>
-      <h2>XR IN<br>BEWEGUNG</h2>
-    </div>
-    <div class="video-grid reveal">
-      {%- for v in videos %}
-      {% include "partials/video_card.html" %}
+    <div class="portal-row reveal">
+      {%- for portal in site.portals %}
+      {% set first = loop.first %}{% include "partials/portal.html" %}
       {%- endfor %}
     </div>
   </div>
 </section>
-{% endif %}
 
-<!-- LEISTUNGEN -->
-<section id="services">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Leistungen</p>
-      <h2>WAS WIR<br>MACHEN</h2>
-    </div>
-    <div class="services-grid reveal">
-      {%- for s in services %}
-      {% set num = loop.index %}{% include "partials/service_card.html" %}
-      {%- endfor %}
-    </div>
-
-    {% if site.manager %}
-    {% include "partials/manager.html" %}
-    {% endif %}
-  </div>
-</section>
-
-<!-- KÜCHLKASTL -->
-<section id="tools">
-  <div class="section-wrap">
-    <div class="tool-panel reveal">
-
-      <div class="tool-copy">
-        <p class="section-label">{{ site.tool.kicker }}</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Eicha</span> <span class="wm-structure">Kuchl</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">{{ site.tool.headline }}</p>
-        <p class="tool-body">{{ site.tool.body }}</p>
-        <p class="tool-scope">{{ site.tool.scope }}</p>
-
-        <div class="tool-actions">
-          <a class="tool-cta" href="{{ site.tool.href }}">{{ site.tool.cta }}</a>
-          <a class="tool-ghost" href="#tool-feedback">{{ site.tool.feedback_cta }}</a>
-        </div>
-      </div>
-
-      <ul class="tool-steps">
-        <li><span>Modell laden</span><small>IFC · OBJ · FBX · glTF · STL</small></li>
-        <li><span>Kante klicken</span><small>Die Tür schwingt darum auf</small></li>
-        <li><span>Material und Licht</span><small>Holz, Stein, Stoff, Spots</small></li>
-        <li><span>Link verschicken</span><small>Rechner · VR · AR am Handy</small></li>
-      </ul>
-
-    </div>
-
-    <div class="tool-panel tool-panel--next reveal">
-
-      <div class="tool-copy">
-        <p class="section-label">{{ site.badplaner.kicker }}</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Badplaner</span> <span class="wm-structure">3D</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">{{ site.badplaner.headline }}</p>
-        <p class="tool-body">{{ site.badplaner.body }}</p>
-        <p class="tool-scope">{{ site.badplaner.scope }}</p>
-
-        <div class="tool-actions">
-          <a class="tool-cta" href="{{ site.badplaner.href }}">{{ site.badplaner.cta }}</a>
-        </div>
-        <p class="tool-scope tool-demo-note">{{ site.badplaner.note }}</p>
-      </div>
-
-      <ul class="tool-steps">
-        <li><span>Raum begehen</span><small>Ziehen zum Umschauen, Doppelklick zum Laufen</small></li>
-        <li><span>Produkte tauschen</span><small>Waschtisch · WC · Spiegel · Armaturen</small></li>
-        <li><span>Fliesen und Licht</span><small>Jede Wand einzeln, Sonnenstand nach Uhrzeit</small></li>
-        <li><span>Auswahl und Preis</span><small>Flächen, Artikel und Summe auf einen Blick</small></li>
-      </ul>
-
-    </div>
-
-    <div class="tool-panel tool-panel--next reveal">
-
-      <div class="tool-copy">
-        <p class="section-label">{{ site.gartenplaner.kicker }}</p>
-        <h2 class="tool-name">
-          <span class="wm-light">Gartenplaner</span> <span class="wm-structure">3D</span>
-        </h2>
-        <hr class="rule-brand tool-rule">
-
-        <p class="tool-lead">{{ site.gartenplaner.headline }}</p>
-        <p class="tool-body">{{ site.gartenplaner.body }}</p>
-        <p class="tool-body">{{ site.gartenplaner.scope }}</p>
-        <p class="tool-scope">{{ site.gartenplaner.addon }}</p>
-
-        <div class="tool-actions">
-          <a class="tool-cta" href="{{ site.gartenplaner.href }}">{{ site.gartenplaner.cta }}</a>
-        </div>
-        <p class="tool-scope tool-demo-note">{{ site.gartenplaner.note }}</p>
-      </div>
-
-      <ul class="tool-steps">
-        <li><span>Blickpunkt wählen</span><small>Wintergarten · Terrasse · Pool · Feuerstelle</small></li>
-        <li><span>Sonne nach Datum</span><small>Sommer und Winter, Uhrzeit, Standort</small></li>
-        <li><span>Licht bei Dämmerung</span><small>Leuchtengruppen, Helligkeit, Lichtfarbe</small></li>
-        <li><span>Auch in VR und MR</span><small>Als Zusatzleistung, neben der Web-Version</small></li>
-      </ul>
-
-    </div>
-
-    <aside id="tool-feedback" class="tool-feedback reveal">
-      <p class="tool-note">{{ site.tool.note }}</p>
-      <a class="tool-mail"
-         href="mailto:{{ site.contact.email }}?subject={{ site.tool.feedback_subject | urlencode }}">
-        {{ site.contact.email }}
-      </a>
-    </aside>
-  </div>
-</section>
-
-<!-- ÜBER MICH -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Über uns</p>
-      <h2>MUTIG PLANEN,<br>MUTIG ZEIGEN</h2>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        {% for para in site.about.paragraphs %}
-        <p>{{ para }}</p>
-        {% endfor %}
-      </div>
-      <div class="about-facts">
-        {% for f in site.about.facts %}
-        <div class="fact"><span class="fact-k">{{ f.k }}</span><span class="fact-v">{{ f.v }}</span></div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- KONTAKT -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <p class="section-label">Kontakt</p>
-      <h2>ERZÄHLEN SIE MIR<br>VON IHREM PROJEKT</h2>
-    </div>
-    <div class="contact-grid reveal">
-      <div class="contact-info">
-        <p>{{ site.contact.intro }}</p>
-        <div class="contact-details">
-          <a href="mailto:{{ site.contact.email }}" class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-            {{ site.contact.email }}
-          </a>
-          <div class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <span>{{ site.contact.location }}</span>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg></div>
-            <span>{{ site.contact.languages }}</span>
-          </div>
-          {% if site.contact.instagram %}
-          <a href="{{ site.contact.instagram }}" class="contact-item" target="_blank" rel="noopener">
-            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
-            Instagram
-          </a>
-          {% endif %}
-        </div>
-      </div>
-      <form class="contact-form" id="contact-form" data-mailto="{{ site.contact.email }}">
-        <input type="text"  name="name"    placeholder="Name"    required>
-        <input type="email" name="email"   placeholder="E-Mail"  required>
-        <select name="leistung">
-          <option value="">Leistung wählen …</option>
-          {%- for s in services %}
-          <option value="{{ s.title }}">{{ s.title }}</option>
-          {%- endfor %}
-          <option value="Sonstiges">Sonstiges</option>
-        </select>
-        <textarea name="message" rows="5" placeholder="Kurz zum Projekt …" required></textarea>
-        <button type="submit" class="btn-primary">Nachricht senden</button>
-      </form>
-    </div>
-  </div>
-</section>
+{% include "partials/consult.html" %}
 
 </main>
 {% endblock %}

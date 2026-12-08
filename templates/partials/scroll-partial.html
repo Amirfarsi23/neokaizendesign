@@ -3,7 +3,7 @@
 
     <div id="viewA">
       {%- for f in scroll.frames %}
-      <img class="ly" id="f-{{ f.key }}" src="assets/img/scroll/{{ f.file }}" alt=""
+      <img class="ly" id="f-{{ f.key }}" src="/assets/img/scroll/{{ f.file }}" alt=""
            {% if loop.index0 > 2 %}loading="lazy"{% endif %}>
       {%- endfor %}
 

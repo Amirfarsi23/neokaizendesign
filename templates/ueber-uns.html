@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# Über uns als eigene Seite. Stand vorher unten auf der Beratungsseite —
+   dort fand es niemand, der nicht bis ans Ende scrollte. #}
+<main id="page" class="page-service">
+
+<section class="service-hero">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Über uns</p>
+      <h2 class="service-head">Mutig planen, Neues wagen.</h2>
+    </div>
+  </div>
+</section>
+
+<section class="service-body">
+  <div class="section-wrap">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        {% for para in site.about.paragraphs %}
+        <p>{{ para }}</p>
+        {% endfor %}
+      </div>
+      <div class="about-facts">
+        {% for f in site.about.facts %}
+        <div class="fact"><span class="fact-k">{{ f.k }}</span><span class="fact-v">{{ f.v }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/consult.html" %}
+
+</main>
+{% endblock %}

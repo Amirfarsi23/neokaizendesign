@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# Impressum und Datenschutzerklärung.
+
+   WICHTIG: Hier steht absichtlich kein erfundener Rechtstext. Firmierung,
+   Anschrift, Vertretungsberechtigte, Registereintrag, Umsatzsteuer-ID und
+   die Angaben zur Datenverarbeitung kann nur der Inhaber liefern; eine
+   Platzhalter-Datenschutzerklärung wäre schlimmer als keine.
+
+   Solange site.legal.ready in data/site.json false ist:
+     · trägt diese Seite noindex,
+     · steht oben ein sichtbarer Hinweis,
+     · und build.py warnt bei jedem Lauf.
+   Sobald alle Felder ausgefüllt sind, ready auf true setzen. #}
+<main id="page" class="page-legal">
+  <div class="section-wrap">
+
+    {% if not site.legal.ready %}
+    <div class="legal-warn" role="note">
+      <strong>Diese Seite ist noch nicht freigegeben.</strong>
+      Die mit <code>[ ]</code> markierten Angaben muss der Inhaber ergänzen.
+      Bis dahin ist die Seite für Suchmaschinen gesperrt und darf nicht
+      veröffentlicht werden.
+    </div>
+    {% endif %}
+
+    <h2 class="legal-head">{{ page.heading }}</h2>
+
+    {% for block in page.blocks %}
+    <section class="legal-block">
+      <h3>{{ block.h }}</h3>
+      {% for line in block.lines %}
+      <p>{{ line }}</p>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+  </div>
+</main>
+{% endblock %}

@@ -1,26 +1,30 @@
 [
   {
-    "title": "3D-Design & Visualisierung",
-    "desc": "Fotorealistische Bilder und 3D-Modelle Ihres Entwurfs — Wohnung, Haus, Küche, Garten oder Büro.",
-    "tags": ["Revit", "Blender", "Twinmotion"],
-    "icon": "cube"
+    "title": "Software, Revit-Plugins & Automation",
+    "desc": "Individuelle Software für Ihre Planungs-, Konstruktions- und Bauprozesse — vom Revit-Add-in bis zur eigenen BIM-Anwendung.",
+    "tags": ["Revit", "BIM", "Automation"],
+    "icon": "layers",
+    "href": "software/"
   },
   {
-    "title": "360°-Rundgang",
-    "desc": "Ein Link, jedes Handy, keine App. Ihre Kunden gehen durch den Raum, bevor er gebaut ist.",
-    "tags": ["360°", "Web", "WebXR"],
-    "icon": "panorama"
+    "title": "Virtual, Augmented & Mixed Reality",
+    "desc": "Individuelle immersive Anwendungen für Planung, Präsentation und technische Arbeitsprozesse.",
+    "tags": ["VR", "AR / MR", "WebXR"],
+    "icon": "headset",
+    "href": "xr/"
   },
   {
-    "title": "VR-Präsentation",
-    "desc": "Mit der Brille mitten im Raum stehen — für Verkaufsraum, Musterwohnung und Messe.",
-    "tags": ["VR", "Meta Quest", "Unity"],
-    "icon": "headset"
+    "title": "Architektur & Visualisierung",
+    "desc": "Architektonische Konzepte, 3D-Modelle, Rendering und Animation — Räume, Licht und Materialien erlebbar machen.",
+    "tags": ["Blender", "Twinmotion", "Rendering"],
+    "icon": "cube",
+    "href": "projekte/"
   },
   {
-    "title": "AR & MR vor Ort",
-    "desc": "Der Entwurf in Originalgröße am echten Ort. Im Rohbau, im Raum, im Garten.",
-    "tags": ["AR", "MR", "Vor Ort"],
-    "icon": "layers"
+    "title": "Beratung & Prozessoptimierung",
+    "desc": "Gemeinsam prüfen wir, welche Aufgaben Zeit kosten und mit welcher Technologie sich das ändern lässt.",
+    "tags": ["Analyse", "Konzept", "Umsetzung"],
+    "icon": "cube",
+    "href": "beratung/"
   }
 ]
