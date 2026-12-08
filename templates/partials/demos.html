@@ -16,8 +16,13 @@
     <li class="demo-card">
       {% if exists(d.poster) %}
       <div class="demo-media">
-        <img src="/{{ d.poster }}?v={{ asset_v }}" alt="Bildschirmaufnahme aus {{ d.name }}"
-             loading="lazy" decoding="async">
+        <picture>
+          {% if exists(d.poster.replace('.jpg', '.webp')) %}
+          <source srcset="/{{ d.poster.replace('.jpg', '.webp') }}?v={{ asset_v }}" type="image/webp">
+          {% endif %}
+          <img src="/{{ d.poster }}?v={{ asset_v }}" alt="Bildschirmaufnahme aus {{ d.name }}"
+               width="900" height="562" loading="lazy" decoding="async">
+        </picture>
       </div>
       {% endif %}
       <div class="demo-body">
