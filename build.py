@@ -400,13 +400,13 @@ def build():
                          "uns per E-Mail zurück.",
              h1="Kontakt und Projektanfrage"),
 
-        dict(path="impressum/",  out="impressum/index.html", template="legal.html",
+        dict(path="impressum/",  out="impressum/index.html", template="legal.html", legal=True,
              nav=None, noindex=not legal_ready,
              title="Impressum | neoKaizen Design",
              description="Impressum und Anbieterkennzeichnung.",
              heading=legal["impressum"]["heading"], blocks=legal["impressum"]["blocks"]),
 
-        dict(path="datenschutz/", out="datenschutz/index.html", template="legal.html",
+        dict(path="datenschutz/", out="datenschutz/index.html", template="legal.html", legal=True,
              nav=None, noindex=not legal_ready,
              title="Datenschutzerklärung | neoKaizen Design",
              description="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
@@ -416,6 +416,12 @@ def build():
     built = 0
     for page in pages:
         if not page["template"]:
+            continue
+        # Eine Rechtsseite mit [ ]-Lücken darf nicht ins Netz. Solange
+        # legal.ready false ist, entsteht sie gar nicht erst — und die
+        # Fusszeile verlinkt sie auch nicht (siehe partials/footer.html).
+        if page.get("legal") and not legal_ready:
+            print(f"  · {page['path']:<14} uebersprungen — Angaben fehlen")
             continue
         write_page(env, page["template"], page["out"],
                    page=page, story=page.get("story", False),

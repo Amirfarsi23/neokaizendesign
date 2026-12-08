@@ -31,6 +31,7 @@
       </ul>
     </div>
 
+    {% if site.legal.ready %}
     <nav class="foot-col" aria-label="Rechtliches">
       <h2 class="foot-head">Rechtliches</h2>
       <ul>
@@ -38,6 +39,7 @@
         <li><a href="/{{ site.legal.datenschutz_href }}">Datenschutz</a></li>
       </ul>
     </nav>
+    {% endif %}
 
   </div>
   <p class="foot-base">© {{ year }} {{ site.company }}</p>
