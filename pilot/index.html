@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Prototyp — Villa-Szene | neoKaizen Design</title>
+<!-- Private Vorschau. Nicht im Menue, nicht in der sitemap, fuer
+     Suchmaschinen gesperrt. Die Startseite bleibt unveraendert. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17191C">
+<link rel="icon" type="image/png" href="/assets/img/brand/favicon.png">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#17191C;color:#F1EFEB;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  /* Ein schmaler Streifen, der sagt, was man hier sieht. Der Prototyp
+     bringt eigene Kopf- und Fusszeile mit; die Seite drumherum haelt
+     sich deshalb zurueck. */
+  .hinweis{
+    flex:none;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding:.6rem clamp(.8rem,3vw,1.6rem);
+    background:#2E343B;border-bottom:1px solid #3C444D;
+    font-size:.78rem;line-height:1.5;
+  }
+  .hinweis b{color:#D5B48A;font-weight:600}
+  .hinweis span{color:#9EA5AD}
+  .hinweis a{color:#4DB6AC;text-decoration:none;margin-left:auto;white-space:nowrap}
+  .hinweis a:hover{color:#F1EFEB}
+  neokaizen-software-pilot{flex:1;min-height:0;display:block}
+  .ohne-js{padding:2rem;color:#9EA5AD}
+</style>
+</head>
+<body>
+
+<div class="hinweis">
+  <b>Prototyp</b>
+  <span>Villa-Szene mit vereinfachter Geometrie — nicht die fertige Startseite.</span>
+  <a href="/">Zur Website</a>
+</div>
+
+<noscript><p class="ohne-js">Diese Vorschau braucht JavaScript.</p></noscript>
+
+<script type="module" src="./src/software-pilot.js"></script>
+<neokaizen-software-pilot
+    src="./public/villa.geometry.json"
+    service-href="/software/"
+    weather="clear"></neokaizen-software-pilot>
+
+<script>
+/* Der Prototyp meldet seinen eigenen Routenwechsel als Ereignis, statt
+   selbst zu navigieren. Hier wird daraus ein echter Seitenwechsel auf
+   die bestehende Route — so wie es die Integrationsanleitung vorsieht. */
+document.addEventListener('neokaizen:service', (e) => {
+  e.preventDefault();
+  const ziel = (e.detail && e.detail.href) || '/software/';
+  location.assign(ziel);
+});
+</script>
+</body>
+</html>
