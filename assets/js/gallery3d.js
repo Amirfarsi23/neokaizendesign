@@ -31,7 +31,12 @@ const HINT_ROOM    = TOUCH ? 'Ziehen dreht den Raum · Projekt antippen' : null;
 const HINT_PROJECT = TOUCH ? 'Bild antippen · zum Schließen Zurück' : 'Bild anklicken · Esc zurück';
 
 const COVER_RADIUS    = NARROW ? 6.2 : 9.5;   // Abstand der Projekttafeln
-const COVER_Y_SPREAD  = NARROW ? 0.0 : 1.3;   // Streuung in der Höhe
+/* Die acht Titelbilder reichen von 0.80 (hochkant) bis 1.75 (breit).
+   Haengte man sie in ihrem eigenen Format auf, wäre jede Tafel anders
+   gross — eine Wand aus ungleichen Bildern. Stattdessen bekommt jede
+   denselben Rahmen, und das Bild wird mittig hineingeschnitten. */
+const COVER_ASPECT    = 16 / 10;
+const SHOT_ASPECT     = 16 / 10;
 const COVER_PER_ROW   = NARROW ? 4   : 8;     // hochkant passen nicht acht nebeneinander
 const COVER_ROW_SPACING = 4.0;
 const SHOT_RADIUS     = NARROW ? 5.6 : 7.6;   // Bilder innerhalb eines Projekts
@@ -139,6 +144,18 @@ function texture(pic) {
   return p;
 }
 
+/* Mittig auf das Rahmenformat beschneiden — ohne das Bild zu zerren.
+   Die Textur wird vorher geklont: dieselbe Datei haengt auch im
+   Projekt, und dort soll sie unbeschnitten bleiben. */
+function framed(tex, ziel) {
+  const a = texAspect(tex);
+  const t = tex.clone();
+  t.needsUpdate = true;
+  if (a > ziel) { t.repeat.set(ziel / a, 1); t.offset.set((1 - ziel / a) / 2, 0); }
+  else          { t.repeat.set(1, a / ziel); t.offset.set(0, (1 - a / ziel) / 2); }
+  return t;
+}
+
 function texAspect(tex) {
   const img = tex.image;
   return (img && img.width && img.height) ? img.width / img.height : 16 / 9;
@@ -160,8 +177,8 @@ function fitSize(aspect, radius, step, maxH) {
   return { h: Math.max(0.9, h), w: Math.max(0.9, h) * aspect };
 }
 
-function makePanel(tex, height) {
-  const aspect = texAspect(tex);
+function makePanel(tex, height, aspect) {
+  if (!aspect) aspect = texAspect(tex);
   const geo = new THREE.PlaneGeometry(height * aspect, height);
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0 });
   const mesh = new THREE.Mesh(geo, mat);
@@ -278,19 +295,20 @@ async function buildOverview() {
     const row    = Math.floor(i / perRow);
     const k      = i % perRow;
 
-    const size = fitSize(texAspect(tex), COVER_RADIUS, step,
+    const size = fitSize(COVER_ASPECT, COVER_RADIUS, step,
                          rows > 1 ? COVER_ROW_SPACING * ROW_FILL : 0);
-    const mesh = makePanel(tex, size.h);
+    const mesh = makePanel(framed(tex, COVER_ASPECT), size.h, COVER_ASPECT);
 
     /* Beide Reihen auf derselben Achse: so steht an jeder der vier
        Positionen ein Paar übereinander und der Blick ist gefüllt.
        Versetzt sah man immer nur eine Tafel und darüber viel Nichts. */
+    /* Alle auf derselben Höhe und im selben Abstand. Vorher streute
+       beides absichtlich — das sah aber nicht locker aus, sondern
+       unaufgeräumt: eine Tafel oben, die nächste unten, und weil der
+       Abstand mitstreute, wirkte sie auch noch kleiner. */
     const angle = k * step;
-    const y = rows === 1
-      ? Math.sin(i * 2.4) * COVER_Y_SPREAD
-      : (row - (rows - 1) / 2) * COVER_ROW_SPACING;
-    const jitter = rows === 1 ? Math.sin(i * 1.7) * 0.7 : 0;
-    placeOnRing(mesh, angle, COVER_RADIUS + jitter, y);
+    const y = rows === 1 ? 0 : (row - (rows - 1) / 2) * COVER_ROW_SPACING;
+    placeOnRing(mesh, angle, COVER_RADIUS, y);
     mesh.userData.project = p;
     mesh.userData.index = i;
     /* 45 ms Abstand: acht Tafeln, die gleichzeitig aufblenden, sind ein
@@ -366,12 +384,12 @@ async function openProject(p, fromMesh) {
        dem Telefon übereinander lagen. */
     const step = (Math.PI * 2) / SHOT_PER_ROW;
     const angle = startAngle + (k - (inRow - 1) / 2) * step;
-    const y = (rows === 1 ? 0 : (row - (rows - 1) / 2) * ROW_SPACING) + Math.sin(i * 1.9) * 0.18;
+    const y = rows === 1 ? 0 : (row - (rows - 1) / 2) * ROW_SPACING;
 
-    const size = fitSize(texAspect(tex), SHOT_RADIUS, step,
+    const size = fitSize(SHOT_ASPECT, SHOT_RADIUS, step,
                          rows > 1 ? ROW_SPACING * ROW_FILL : 0);
-    const mesh = makePanel(tex, size.h);
-    placeOnRing(mesh, angle, SHOT_RADIUS + Math.cos(i * 2.1) * 0.35, y);
+    const mesh = makePanel(framed(tex, SHOT_ASPECT), size.h, SHOT_ASPECT);
+    placeOnRing(mesh, angle, SHOT_RADIUS, y);
     mesh.userData.caption = pic.caption || p.title;
     mesh.userData.fade = 'in';
     mesh.position.multiplyScalar(1.35);                   // kommt von weiter hinten herein
