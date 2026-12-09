@@ -58,8 +58,14 @@
   --on-warm:   var(--bg-primary);
 
   --ease-out:  cubic-bezier(.23, 1, .32, 1);
-  --radius:    8px;
-  --radius-sm: 4px;
+  /* 8 und 4 Pixel sieht man nicht als Rundung, nur als unsaubere Ecke.
+     Diese Werte sind gross genug, dass die Kante wirklich eine Kurve
+     ist — und bleiben weit vom Pillenformat entfernt, das zu verspielt
+     waere fuer eine Seite ueber Bauen. */
+  --radius-lg: 24px;   /* grosse Flaechen: Tafeln, Panel */
+  --radius:    16px;   /* Karten, Kaesten */
+  --radius-sm: 10px;   /* Knoepfe, Eingabefelder */
+  --radius-xs: 12px;   /* kleine quadratische Rahmen um Symbole */
 
   --ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -663,4 +669,80 @@ html.is-leaving #page-fade {
   .page-gate .portal.is-entering .portal-poster,
   .page-gate .portal.is-entering .portal-motion,
   .page-gate .portal.is-weichend { transition: none; transform: none; opacity: 1; }
+}
+
+
+/* ===========================================================
+   Flaechen: Rundung und Reaktion
+
+   Zwei Dinge fehlten. Die Ecken standen auf 8 Pixel und wirkten
+   dadurch rechtwinklig; einige Rahmen hatten gar keine Rundung. Und
+   nichts auf der Seite reagierte darauf, dass jemand mit dem Zeiger
+   darueber faehrt — eine Flaeche, die sich nicht ruehrt, sieht aus
+   wie ein Bild von einer Seite, nicht wie eine Seite.
+
+   Jetzt hebt sich eine Karte dem Betrachter leicht entgegen, ihr
+   Rand wird heller, ihre Ueberschrift fester, und ein Schatten legt
+   sich darunter. Nur am Zeiger: am Finger gibt es kein Darueberfahren,
+   und wer weniger Bewegung eingestellt hat, bekommt nur die Farbe.
+   =========================================================== */
+.consult-steps li,
+.aim-list li,
+.demo-card,
+.proj-gate,
+.mgr-panel,
+.legal-warn,
+.demo-notice { border-radius: var(--radius); }
+
+.portal,
+.mgr-panel--compact { border-radius: var(--radius-lg); }
+
+/* Diese Rahmen hatten ueberhaupt keine Rundung. */
+.svc-icon          { border-radius: var(--radius-xs); }
+.contact-item-icon { border-radius: var(--radius-xs); }
+.yt-facade         { border-radius: var(--radius); overflow: hidden; }
+.pill              { border-radius: 999px; }
+.mgr-player,
+.portal-media,
+.demo-media img    { border-radius: inherit; }
+
+.consult-steps li,
+.aim-list li,
+.demo-card,
+.proj-gate {
+  transition: transform 340ms var(--ease-out),
+              border-color 340ms var(--ease-out),
+              background-color 340ms var(--ease-out),
+              box-shadow 340ms var(--ease-out);
+}
+.consult-step-k,
+.demo-name,
+.proj-gate-head { transition: font-weight 200ms var(--ease-out), color 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .consult-steps li:hover,
+  .aim-list li:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-ui);
+    background-color: var(--bg3);
+    box-shadow: 0 20px 44px -26px rgba(0, 0, 0, .95);
+  }
+  .consult-steps li:hover .consult-step-k { font-weight: 750; }
+  .consult-steps li:hover .consult-step-v { color: var(--white); }
+
+  .demo-card:hover,
+  .proj-gate:hover {
+    transform: translateY(-6px);
+    border-color: var(--teal);
+    box-shadow: 0 26px 56px -30px rgba(0, 0, 0, .95);
+  }
+  .demo-card:hover .demo-name,
+  .proj-gate:hover .proj-gate-head { font-weight: 750; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consult-steps li, .aim-list li, .demo-card, .proj-gate,
+  .consult-step-k, .demo-name, .proj-gate-head { transition: none; }
+  .consult-steps li:hover, .aim-list li:hover,
+  .demo-card:hover, .proj-gate:hover { transform: none; }
 }
