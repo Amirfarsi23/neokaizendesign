@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa — Ladeprüfung</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#17191C;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  #stand{position:fixed;left:0;right:0;bottom:0;padding:.5rem .9rem;
+    background:#2E343Bdd;color:#F1EFEB;font:12px/1.6 ui-monospace,monospace;
+    white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="stand">lädt …</div>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { EXRLoader }  from 'three/addons/loaders/EXRLoader.js';
+
+const stand = document.getElementById('stand');
+const melden = (t) => { stand.textContent = t; console.log(t); };
+const befund = {};
+window.befund = befund;
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+// Die Vorlage wurde in Cycles mit Filmic/AgX gerendert; ACES kommt dem am
+// naechsten, was three.js ohne eigenen Tonemapper bietet.
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.75;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+// Codex hat die Lichter nach glTF-Norm in Lux und Candela geschrieben und dafuer
+// mit 683 lm/W aus Blenders Watt umgerechnet. three.js nimmt dieselben Zahlen
+// aber als blosse Faktoren, nicht als physikalische Einheiten — die Sonne traf
+// die Szene also 683-fach, und 99 % des Bildes brannte aus. Durch 683 geteilt
+// steht die Sonne wieder auf Blenders eigenem Wert von 2,25, und das
+// Staerkeverhaeltnis aller 14 Lichter zueinander bleibt genau so, wie es
+// im Look-Development abgestimmt wurde.
+const LUMEN_JE_WATT = 683;
+document.body.appendChild(renderer.domElement);
+
+const scene  = new THREE.Scene();
+const t0 = performance.now();
+
+// 1 — Umgebung. Sie traegt die gesamte Grundbeleuchtung, weil die Texturen
+//     laut Codex keinerlei Lichtanteil enthalten.
+const umgebung = await new EXRLoader().loadAsync('./villa/environment.exr');
+const pmrem = new THREE.PMREMGenerator(renderer);
+const ibl = pmrem.fromEquirectangular(umgebung).texture;
+scene.environment = ibl;
+scene.background  = ibl;
+umgebung.dispose(); pmrem.dispose();
+befund.exrMs = Math.round(performance.now() - t0);
+
+// 2 — Das Modell.
+const t1 = performance.now();
+const draco = new DRACOLoader().setDecoderPath(
+  'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
+const lader = new GLTFLoader().setDRACOLoader(draco);
+const gltf = await lader.loadAsync('./villa/villa.glb');
+befund.glbMs = Math.round(performance.now() - t1);
+scene.add(gltf.scene);
+
+gltf.scene.traverse(o => {
+  if (o.isLight) o.intensity /= LUMEN_JE_WATT;
+  if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+});
+
+// Nur die Sonne wirft Schatten. Die zwoelf Innenlichter sind Punktlichter und
+// kosten je sechs Schattenbilder — das waere die Bildrate nicht wert.
+const sonne = gltf.scene.getObjectByName('NK_Sun');
+if (sonne) {
+  sonne.castShadow = true;
+  sonne.shadow.mapSize.set(2048, 2048);
+  // Das Grundstueck misst rund 80 m; die Schattenkamera muss es umschliessen.
+  Object.assign(sonne.shadow.camera,
+    { left:-45, right:45, top:45, bottom:-45, near:1, far:160 });
+  sonne.shadow.camera.updateProjectionMatrix();
+  sonne.shadow.bias = -0.0008;
+}
+
+// 3 — Nachzaehlen, was three.js wirklich bekommen hat.
+let netze=0, dreiecke=0, texturen=new Set(), lichter=0, durchsicht=0;
+gltf.scene.traverse(o => {
+  if (o.isMesh) {
+    netze++;
+    const g = o.geometry, n = g.index ? g.index.count/3 : g.attributes.position.count/3;
+    dreiecke += n * (o.isInstancedMesh ? o.count : 1);
+    for (const m of [o.material].flat()) {
+      if (!m) continue;
+      if (m.transmission > 0) durchsicht++;
+      for (const k of ['map','normalMap','roughnessMap','metalnessMap'])
+        if (m[k]) texturen.add(m[k].uuid);
+    }
+  }
+  if (o.isLight) lichter++;
+});
+Object.assign(befund, { netze, dreiecke:Math.round(dreiecke),
+  texturen:texturen.size, lichter, durchsichtig:durchsicht,
+  kameras: gltf.cameras.length });
+
+// 4 — Die Heldenkamera aus den Metadaten, damit der Blick der Vorlage entspricht.
+const meta = await (await fetch('./villa/villa_metadata.json')).json();
+const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
+const kamera = new THREE.PerspectiveCamera(
+  2*Math.atan(held.sensorHeightMm/2/held.focalLengthMm)*180/Math.PI,
+  innerWidth/innerHeight, 0.1, 500);
+kamera.position.fromArray(held.position);
+kamera.lookAt(new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target));
+
+// 5 — Rendern und die Bildrate ueber zwei Sekunden messen.
+
+Object.assign(window, { scene, kamera, renderer, gltf, meta, THREE });
+
+// Die Lichter einzeln greifbar, mit ihrer urspruenglichen Staerke, damit ich
+// sie skalieren und den Beitrag jeder Quelle getrennt messen kann.
+window.lichter = [];
+gltf.scene.traverse(o => { if (o.isLight) { o.userData.roh = o.intensity; window.lichter.push(o); } });
+
+// Mittlere Helligkeit des gerenderten Bildes. Das ist die Zahl, gegen die ich
+// die Vorlage vergleichen kann, statt ueber "sieht hell aus" zu streiten.
+window.helligkeit = () => {
+  renderer.render(scene, kamera);
+  const g = renderer.getContext(), b = renderer.domElement;
+  const n = 256, px = new Uint8Array(n*n*4);
+  g.readPixels(0, 0, n, n, g.RGBA, g.UNSIGNED_BYTE, px);
+  let summe = 0, weiss = 0;
+  for (let i = 0; i < n*n; i++) {
+    const l = .2126*px[i*4] + .7152*px[i*4+1] + .0722*px[i*4+2];
+    summe += l; if (l > 250) weiss++;
+  }
+  return { mittel: +(summe/(n*n)).toFixed(1), ausgebrannt: +(weiss/(n*n)*100).toFixed(1) };
+};
+
+window.stellen = ({ belichtung=1, sonne=null, punkt=null, umgebung=null }) => {
+  renderer.toneMappingExposure = belichtung;
+  for (const l of window.lichter) {
+    if (l.isDirectionalLight && sonne !== null) l.intensity = sonne;
+    else if (l.isPointLight && punkt !== null) l.intensity = l.userData.roh * punkt;
+  }
+  if (umgebung !== null) scene.environmentIntensity = umgebung;
+  return window.helligkeit();
+};
+
+let bilder = 0, start = 0;
+renderer.setAnimationLoop((t) => {
+  if (!start) start = t;
+  renderer.render(scene, kamera);
+  bilder++;
+  if (t - start > 2000) {
+    renderer.setAnimationLoop(null);
+    befund.bps = Math.round(bilder / ((t-start)/1000));
+    befund.zeichenaufrufe = renderer.info.render.calls;
+    befund.fertig = true;
+    melden(
+      `EXR ${befund.exrMs} ms · GLB ${befund.glbMs} ms\n` +
+      `${netze} Netze · ${befund.dreiecke.toLocaleString('de')} Dreiecke · ` +
+      `${texturen.size} Texturen · ${lichter} Lichter · ${durchsicht} durchsichtig\n` +
+      `${befund.bps} B/s · ${befund.zeichenaufrufe} Zeichenaufrufe`);
+  }
+});
+</script>
+</body>
+</html>

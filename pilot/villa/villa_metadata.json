@@ -1,0 +1,2007 @@
+{
+  "coordinates": "glTF Y-up, meters",
+  "uvLayer": "WebBakeUV",
+  "environment": {
+    "image": "environment.exr",
+    "format": "linear equirectangular",
+    "source": "approved procedural sky, excluding the independent sun and local lights",
+    "width": 2048,
+    "height": 1024
+  },
+  "limits": {
+    "bakedLighting": "none; use environment diffuse irradiance and runtime switches",
+    "areaLightRepresentation": "GLB punctual point proxies; original Blender area settings in this file",
+    "emissive": "no fixture or window emissive texture was added; source uses separate area lights",
+    "legacySun": "Source Sun was disabled. The GLBs keep a zero-intensity directional node for parity."
+  },
+  "lights": [
+    {
+      "name": "NK_Sun",
+      "type": "SUN",
+      "position": [
+        -18.0,
+        16.0,
+        28.0
+      ],
+      "forward": [
+        -0.5916827917098999,
+        -0.49986982345581055,
+        -0.632488489151001
+      ],
+      "up": [
+        -0.34148967266082764,
+        0.866100549697876,
+        -0.3650405704975128
+      ],
+      "color": [
+        1.0,
+        0.8399999737739563,
+        0.6800000071525574
+      ],
+      "blenderPower": 2.25,
+      "unit": "W/m²",
+      "size": null,
+      "shape": null,
+      "angularDiameter": 0.027925267815589905,
+      "zone": "environment",
+      "switchable": false,
+      "enabled": true
+    },
+    {
+      "name": "NK_Living",
+      "type": "AREA",
+      "position": [
+        10.0,
+        2.5,
+        -4.0
+      ],
+      "forward": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4699999988079071
+      ],
+      "blenderPower": 450.0,
+      "unit": "W",
+      "size": 2.0,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "living",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "NK_Dining",
+      "type": "AREA",
+      "position": [
+        8.600000381469727,
+        2.450000047683716,
+        -0.8999999761581421
+      ],
+      "forward": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.7699999809265137,
+        0.5299999713897705
+      ],
+      "blenderPower": 320.0,
+      "unit": "W",
+      "size": 1.25,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "dining",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "NK_Upper",
+      "type": "AREA",
+      "position": [
+        10.300000190734863,
+        5.75,
+        -4.0
+      ],
+      "forward": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.7400000095367432,
+        0.5
+      ],
+      "blenderPower": 420.0,
+      "unit": "W",
+      "size": 1.7000000476837158,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "upper",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "NK_Terrace",
+      "type": "AREA",
+      "position": [
+        13.0,
+        2.5999999046325684,
+        -0.0
+      ],
+      "forward": [
+        -7.083824016262952e-08,
+        -0.654930591583252,
+        0.7556890845298767
+      ],
+      "up": [
+        -1.4881595689075766e-07,
+        0.7556890845298767,
+        0.654930591583252
+      ],
+      "color": [
+        1.0,
+        0.7200000286102295,
+        0.46000000834465027
+      ],
+      "blenderPower": 180.0,
+      "unit": "W",
+      "size": 1.5,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "terrace",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Warm glazing fill",
+      "type": "AREA",
+      "position": [
+        7.400000095367432,
+        2.5199999809265137,
+        -4.0
+      ],
+      "forward": [
+        -5.233002653426411e-08,
+        -0.7767558097839355,
+        0.6298019289970398
+      ],
+      "up": [
+        -1.5196314961940516e-07,
+        0.6298019289970398,
+        0.7767558097839355
+      ],
+      "color": [
+        1.0,
+        0.6899999976158142,
+        0.4300000071525574
+      ],
+      "blenderPower": 140.0,
+      "unit": "W",
+      "size": 1.149999976158142,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "glazing",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Warm glazing fill.001",
+      "type": "AREA",
+      "position": [
+        9.600000381469727,
+        2.5199999809265137,
+        -4.0
+      ],
+      "forward": [
+        -5.233002653426411e-08,
+        -0.7767558097839355,
+        0.6298019289970398
+      ],
+      "up": [
+        -1.5196314961940516e-07,
+        0.6298019289970398,
+        0.7767558097839355
+      ],
+      "color": [
+        1.0,
+        0.6899999976158142,
+        0.4300000071525574
+      ],
+      "blenderPower": 140.0,
+      "unit": "W",
+      "size": 1.149999976158142,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "glazing",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Warm glazing fill.002",
+      "type": "AREA",
+      "position": [
+        12.199999809265137,
+        2.5199999809265137,
+        -4.0
+      ],
+      "forward": [
+        -5.233002653426411e-08,
+        -0.7767558097839355,
+        0.6298019289970398
+      ],
+      "up": [
+        -1.5196314961940516e-07,
+        0.6298019289970398,
+        0.7767558097839355
+      ],
+      "color": [
+        1.0,
+        0.6899999976158142,
+        0.4300000071525574
+      ],
+      "blenderPower": 140.0,
+      "unit": "W",
+      "size": 1.149999976158142,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "glazing",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Upper wall wash",
+      "type": "AREA",
+      "position": [
+        8.5,
+        5.510000228881836,
+        -2.0999999046325684
+      ],
+      "forward": [
+        0.0,
+        -0.4493146240711212,
+        -0.8933735489845276
+      ],
+      "up": [
+        0.0,
+        0.8933735489845276,
+        -0.4493146240711212
+      ],
+      "color": [
+        1.0,
+        0.7400000095367432,
+        0.5
+      ],
+      "blenderPower": 185.0,
+      "unit": "W",
+      "size": 1.0,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "upper",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Upper wall wash.001",
+      "type": "AREA",
+      "position": [
+        11.600000381469727,
+        5.510000228881836,
+        -2.0999999046325684
+      ],
+      "forward": [
+        0.0,
+        -0.4493146240711212,
+        -0.8933735489845276
+      ],
+      "up": [
+        0.0,
+        0.8933735489845276,
+        -0.4493146240711212
+      ],
+      "color": [
+        1.0,
+        0.7400000095367432,
+        0.5
+      ],
+      "blenderPower": 185.0,
+      "unit": "W",
+      "size": 1.0,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "upper",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Bollard downlight",
+      "type": "AREA",
+      "position": [
+        -2.819999933242798,
+        0.3400000035762787,
+        7.710000038146973
+      ],
+      "forward": [
+        -9.300758563313138e-08,
+        -0.49929845333099365,
+        0.8664300441741943
+      ],
+      "up": [
+        -1.4102033674134873e-07,
+        0.8664300441741943,
+        0.49929845333099365
+      ],
+      "color": [
+        1.0,
+        0.6800000071525574,
+        0.36000001430511475
+      ],
+      "blenderPower": 18.0,
+      "unit": "W",
+      "size": 0.07999999821186066,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "terrace",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Bollard downlight.001",
+      "type": "AREA",
+      "position": [
+        1.0499999523162842,
+        0.3400000035762787,
+        7.710000038146973
+      ],
+      "forward": [
+        -9.300758563313138e-08,
+        -0.49929845333099365,
+        0.8664300441741943
+      ],
+      "up": [
+        -1.4102033674134873e-07,
+        0.8664300441741943,
+        0.49929845333099365
+      ],
+      "color": [
+        1.0,
+        0.6800000071525574,
+        0.36000001430511475
+      ],
+      "blenderPower": 18.0,
+      "unit": "W",
+      "size": 0.07999999821186066,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "terrace",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Bollard downlight.002",
+      "type": "AREA",
+      "position": [
+        18.899999618530273,
+        0.3400000035762787,
+        5.059999942779541
+      ],
+      "forward": [
+        -9.300758563313138e-08,
+        -0.49929845333099365,
+        0.8664300441741943
+      ],
+      "up": [
+        -1.4102033674134873e-07,
+        0.8664300441741943,
+        0.49929845333099365
+      ],
+      "color": [
+        1.0,
+        0.6800000071525574,
+        0.36000001430511475
+      ],
+      "blenderPower": 18.0,
+      "unit": "W",
+      "size": 0.07999999821186066,
+      "shape": "DISK",
+      "angularDiameter": null,
+      "zone": "terrace",
+      "switchable": true,
+      "enabled": true
+    },
+    {
+      "name": "Sun",
+      "type": "SUN",
+      "position": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "forward": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "color": [
+        1.0,
+        0.949999988079071,
+        0.8799999952316284
+      ],
+      "blenderPower": 4.5,
+      "angularDiameter": 0.01745329238474369,
+      "unit": "W/m²",
+      "zone": "environment",
+      "switchable": false,
+      "enabled": false
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cam_Front",
+      "position": [
+        8.600000381469727,
+        2.0,
+        36.0
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -0.9999999403953552
+      ],
+      "up": [
+        0.0,
+        0.9999999403953552,
+        -0.0
+      ],
+      "focalLengthMm": 34.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightMm": 24.0,
+      "shift": [
+        0.0,
+        0.11999999731779099
+      ]
+    },
+    {
+      "name": "Cam_Perspective",
+      "position": [
+        -14.0,
+        1.7999999523162842,
+        29.0
+      ],
+      "forward": [
+        0.5836360454559326,
+        0.0,
+        -0.8120152950286865
+      ],
+      "up": [
+        0.0,
+        1.0,
+        -1.4901161193847656e-08
+      ],
+      "focalLengthMm": 26.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightMm": 24.0,
+      "shift": [
+        0.0,
+        0.11999999731779099
+      ]
+    },
+    {
+      "name": "Cam_Aerial",
+      "position": [
+        -34.0,
+        13.0,
+        58.0
+      ],
+      "forward": [
+        0.5531200766563416,
+        -0.0754251480102539,
+        -0.8296802639961243
+      ],
+      "up": [
+        0.041838377714157104,
+        0.9971514940261841,
+        -0.06275749951601028
+      ],
+      "focalLengthMm": 26.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightMm": 24.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Cam_Detail",
+      "position": [
+        24.5,
+        2.4000000953674316,
+        16.5
+      ],
+      "forward": [
+        -0.6667948961257935,
+        -5.960464477539063e-08,
+        -0.7452413439750671
+      ],
+      "up": [
+        -2.9802322387695312e-08,
+        1.0,
+        -6.705522537231445e-08
+      ],
+      "focalLengthMm": 24.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightMm": 24.0,
+      "shift": [
+        0.0,
+        0.10000000149011612
+      ]
+    },
+    {
+      "name": "NK_Hero_Camera",
+      "position": [
+        -15.5,
+        11.600000381469727,
+        31.0
+      ],
+      "forward": [
+        0.585945725440979,
+        -0.22689786553382874,
+        -0.7779363989830017
+      ],
+      "up": [
+        0.13651031255722046,
+        0.9739185571670532,
+        -0.18123900890350342
+      ],
+      "focalLengthMm": 35.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightMm": 24.0,
+      "shift": [
+        0.0,
+        0.02800000086426735
+      ]
+    }
+  ],
+  "idleCamera": {
+    "interpolation": "smooth position interpolation; look at target; loop",
+    "sampledClearanceMeters": 13.634776116642934,
+    "poses": [
+      {
+        "timeSeconds": 0.0,
+        "position": [
+          -15.5,
+          11.600000381469727,
+          31.0
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 1.5,
+        "position": [
+          -15.179792404174805,
+          11.651256561279297,
+          31.23862648010254
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 3.0,
+        "position": [
+          -14.396820068359375,
+          11.77500057220459,
+          31.801132202148438
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 4.5,
+        "position": [
+          -13.600204467773438,
+          11.898743629455566,
+          32.34414291381836
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 6.0,
+        "position": [
+          -13.266353607177734,
+          11.950000762939453,
+          32.56327438354492
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 7.5,
+        "position": [
+          -13.600204467773438,
+          11.898743629455566,
+          32.34414291381836
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 9.0,
+        "position": [
+          -14.396820068359375,
+          11.77500057220459,
+          31.801132202148438
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 10.5,
+        "position": [
+          -15.179792404174805,
+          11.651256561279297,
+          31.23862648010254
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      },
+      {
+        "timeSeconds": 12.0,
+        "position": [
+          -15.5,
+          11.600000381469727,
+          31.0
+        ],
+        "target": [
+          8.0,
+          2.5,
+          -0.20000000298023224
+        ],
+        "focalLengthMm": 35.0
+      }
+    ]
+  },
+  "water": [
+    {
+      "name": "Pool_Water",
+      "surfaceLevel": -0.05000000074505806,
+      "mode": "horizontal",
+      "approxBasinDepthMeters": 1.4,
+      "color": [
+        0.9399999976158142,
+        0.9850000143051147,
+        0.9900000095367432
+      ],
+      "roughness": 0.09000000357627869,
+      "ior": 1.3329999446868896,
+      "transmission": 1.0,
+      "absorption": {
+        "mode": "none in source",
+        "coefficientPerMeter": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ripples": [
+        {
+          "scale": 3.4000000953674316,
+          "detail": 3.0,
+          "dimensions": "4D",
+          "roughness": 0.550000011920929,
+          "distortion": 0.0,
+          "normalStrength": 0.27000001072883606,
+          "normalDistance": 0.03099999949336052,
+          "animatedW": {
+            "from": 0,
+            "to": 2.4,
+            "durationSeconds": 9.958333333333334,
+            "sourceFps": 24
+          }
+        },
+        {
+          "scale": 0.6600000262260437,
+          "detail": 2.0,
+          "dimensions": "3D",
+          "roughness": 0.5,
+          "distortion": 0.0,
+          "normalStrength": 0.28999999165534973,
+          "normalDistance": 0.0820000022649765
+        }
+      ]
+    },
+    {
+      "name": "Pool_Overflow_Sheet",
+      "surfaceLevel": -0.05999999865889549,
+      "mode": "vertical overflow",
+      "approxBasinDepthMeters": 0.27,
+      "color": [
+        0.9399999976158142,
+        0.9850000143051147,
+        0.9900000095367432
+      ],
+      "roughness": 0.09000000357627869,
+      "ior": 1.3329999446868896,
+      "transmission": 1.0,
+      "absorption": {
+        "mode": "none in source",
+        "coefficientPerMeter": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ripples": [
+        {
+          "scale": 3.4000000953674316,
+          "detail": 3.0,
+          "dimensions": "4D",
+          "roughness": 0.550000011920929,
+          "distortion": 0.0,
+          "normalStrength": 0.27000001072883606,
+          "normalDistance": 0.03099999949336052,
+          "animatedW": {
+            "from": 0,
+            "to": 2.4,
+            "durationSeconds": 9.958333333333334,
+            "sourceFps": 24
+          }
+        },
+        {
+          "scale": 0.6600000262260437,
+          "detail": 2.0,
+          "dimensions": "3D",
+          "roughness": 0.5,
+          "distortion": 0.0,
+          "normalStrength": 0.28999999165534973,
+          "normalDistance": 0.0820000022649765
+        }
+      ]
+    },
+    {
+      "name": "HotTub_Water",
+      "surfaceLevel": 0.875,
+      "mode": "horizontal",
+      "approxBasinDepthMeters": 0.82,
+      "color": [
+        0.04800000041723251,
+        0.2800000011920929,
+        0.3100000023841858
+      ],
+      "roughness": 0.1899999976158142,
+      "ior": 1.3329999446868896,
+      "transmission": 0.3700000047683716,
+      "absorption": {
+        "mode": "none in source",
+        "coefficientPerMeter": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ripples": [
+        {
+          "scale": 11.0,
+          "detail": 3.0,
+          "dimensions": "4D",
+          "roughness": 0.550000011920929,
+          "distortion": 0.0,
+          "normalStrength": 0.27000001072883606,
+          "normalDistance": 0.03099999949336052,
+          "animatedW": {
+            "from": 0,
+            "to": 2.4,
+            "durationSeconds": 9.958333333333334,
+            "sourceFps": 24
+          }
+        },
+        {
+          "scale": 0.6600000262260437,
+          "detail": 2.0,
+          "dimensions": "3D",
+          "roughness": 0.5,
+          "distortion": 0.0,
+          "normalStrength": 0.28999999165534973,
+          "normalDistance": 0.0820000022649765
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "NK | Handmade ceramic": {
+      "material": "NK | Handmade ceramic Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/nk_handmade_ceramic_baseColor.png",
+        "normal": "textures/nk_handmade_ceramic_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.15000000596046448,
+          0.12999999523162842,
+          0.10999999940395355,
+          1.0
+        ],
+        "Roughness": 0.5600000023841858,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Soil": {
+      "material": "NK | Soil Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.04500000178813934,
+          0.027000000700354576,
+          0.014000000432133675,
+          1.0
+        ],
+        "Roughness": 0.949999988079071,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Foliage": {
+      "material": "NK | Foliage Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.07000000029802322,
+          0.1599999964237213,
+          0.03799999877810478,
+          1.0
+        ],
+        "Roughness": 0.6399999856948853,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Alpine grass 2": {
+      "material": "Alpine grass 2 Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.18000000715255737,
+          0.20499999821186066,
+          0.06499999761581421,
+          1.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Alpine grass 1": {
+      "material": "Alpine grass 1 Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.10999999940395355,
+          0.14499999582767487,
+          0.04100000113248825,
+          1.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Alpine grass 0": {
+      "material": "Alpine grass 0 Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.04800000041723251,
+          0.07900000363588333,
+          0.017000000923871994,
+          1.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Alpine grass 4": {
+      "material": "Alpine grass 4 Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.0729999989271164,
+          0.11299999803304672,
+          0.02500000037252903,
+          1.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Alpine grass 3": {
+      "material": "Alpine grass 3 Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.23999999463558197,
+          0.2199999988079071,
+          0.09600000083446503,
+          1.0
+        ],
+        "Roughness": 0.8600000143051147,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Rock": {
+      "material": "Rock Web",
+      "kind": "pbr",
+      "maps": {
+        "normal": "textures/rock_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.33000001311302185,
+          0.3199999928474426,
+          0.30000001192092896,
+          1.0
+        ],
+        "Roughness": 0.8500000238418579,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Timber grain": {
+      "material": "NK | Timber grain Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/nk_timber_grain_baseColor.png",
+        "normal": "textures/nk_timber_grain_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.11999999731779099,
+          0.054999999701976776,
+          0.02199999988079071,
+          1.0
+        ],
+        "Roughness": 0.4300000071525574,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Ivory bedding": {
+      "material": "Ivory bedding Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/ivory_bedding_baseColor.png",
+        "normal": "textures/ivory_bedding_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.47999998927116394,
+          0.4399999976158142,
+          0.3799999952316284,
+          1.0
+        ],
+        "Roughness": 0.8500000238418579,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Woven linen": {
+      "material": "NK | Woven linen Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/nk_woven_linen_baseColor.png",
+        "normal": "textures/nk_woven_linen_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.4300000071525574,
+          0.38999998569488525,
+          0.33000001311302185,
+          1.0
+        ],
+        "Roughness": 0.8799999952316284,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Olive woven cushions": {
+      "material": "Olive woven cushions Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/olive_woven_cushions_baseColor.png",
+        "normal": "textures/olive_woven_cushions_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.10999999940395355,
+          0.12999999523162842,
+          0.0729999989271164,
+          1.0
+        ],
+        "Roughness": 0.9100000262260437,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Powder-coated aluminium": {
+      "material": "NK | Powder-coated aluminium Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.03500000014901161,
+          0.03799999877810478,
+          0.041999999433755875,
+          1.0
+        ],
+        "Roughness": 0.2800000011920929,
+        "Metallic": 0.6499999761581421,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Mineral plaster": {
+      "material": "NK | Mineral plaster Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/nk_mineral_plaster_baseColor.png",
+        "normal": "textures/nk_mineral_plaster_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.49000000953674316,
+          0.4699999988079071,
+          0.4399999976158142,
+          1.0
+        ],
+        "Roughness": 0.6800000071525574,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Split-face alpine stone": {
+      "material": "Split-face alpine stone Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/split_face_alpine_stone_baseColor.png",
+        "normal": "textures/split_face_alpine_stone_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.17000000178813934,
+          0.14499999582767487,
+          0.11999999731779099,
+          1.0
+        ],
+        "Roughness": 0.7200000286102295,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Interior_Wall": {
+      "material": "Interior_Wall Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.6200000047683716,
+          0.6000000238418579,
+          0.5699999928474426,
+          1.0
+        ],
+        "Roughness": 0.8500000238418579,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Clear architectural glazing": {
+      "material": "NK | Clear architectural glazing Web",
+      "kind": "glass",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.9599999785423279,
+          0.9850000143051147,
+          0.9900000095367432,
+          1.0
+        ],
+        "Roughness": 0.03500000014901161,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 1.0
+      }
+    },
+    "Frame_Anthracite": {
+      "material": "Frame_Anthracite Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.02199999988079071,
+          0.023000000044703484,
+          0.026000000536441803,
+          1.0
+        ],
+        "Roughness": 0.3499999940395355,
+        "Metallic": 0.6000000238418579,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Terrain_Alpine": {
+      "material": "Terrain_Alpine Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/terrain_alpine_baseColor.png",
+        "normal": "textures/terrain_alpine_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Honed limestone paving": {
+      "material": "Honed limestone paving Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/honed_limestone_paving_baseColor.png",
+        "normal": "textures/honed_limestone_paving_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.3100000023841858,
+          0.27000001072883606,
+          0.2199999988079071,
+          1.0
+        ],
+        "Roughness": 0.7200000286102295,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Natural limestone": {
+      "material": "NK | Natural limestone Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/nk_natural_limestone_baseColor.png",
+        "normal": "textures/nk_natural_limestone_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.2199999988079071,
+          0.20000000298023224,
+          0.17000000178813934,
+          1.0
+        ],
+        "Roughness": 0.7200000286102295,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Glazed petrol pool mosaic": {
+      "material": "Glazed petrol pool mosaic Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/glazed_petrol_pool_mosaic_baseColor.png",
+        "normal": "textures/glazed_petrol_pool_mosaic_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.027000000700354576,
+          0.1599999964237213,
+          0.17000000178813934,
+          1.0
+        ],
+        "Roughness": 0.7200000286102295,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "NK | Clear animated water": {
+      "material": "NK | Clear animated water Web",
+      "kind": "water",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.9399999976158142,
+          0.9850000143051147,
+          0.9900000095367432,
+          1.0
+        ],
+        "Roughness": 0.09000000357627869,
+        "Metallic": 0.0,
+        "IOR": 1.3329999446868896,
+        "Transmission Weight": 1.0
+      }
+    },
+    "Spa water with bright aerated ripples": {
+      "material": "Spa water with bright aerated ripples Web",
+      "kind": "water",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.04800000041723251,
+          0.2800000011920929,
+          0.3100000023841858,
+          1.0
+        ],
+        "Roughness": 0.1899999976158142,
+        "Metallic": 0.0,
+        "IOR": 1.3329999446868896,
+        "Transmission Weight": 0.3700000047683716
+      }
+    },
+    "Wood_Cladding": {
+      "material": "Wood_Cladding Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/wood_cladding_baseColor.png",
+        "normal": "textures/wood_cladding_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.41999998688697815,
+          0.25,
+          0.11999999731779099,
+          1.0
+        ],
+        "Roughness": 0.6000000238418579,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Bark": {
+      "material": "Bark Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.10000000149011612,
+          0.07000000029802322,
+          0.05000000074505806,
+          1.0
+        ],
+        "Roughness": 0.949999988079071,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Spruce_Needles": {
+      "material": "Spruce_Needles Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/spruce_needles_baseColor.png",
+        "normal": "textures/spruce_needles_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Larch_Needles": {
+      "material": "Larch_Needles Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/larch_needles_baseColor.png",
+        "normal": "textures/larch_needles_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Birch_Bark": {
+      "material": "Birch_Bark Web",
+      "kind": "pbr",
+      "maps": {},
+      "parameters": {
+        "Base Color": [
+          0.75,
+          0.7300000190734863,
+          0.6800000071525574,
+          1.0
+        ],
+        "Roughness": 0.800000011920929,
+        "Metallic": 0.0,
+        "IOR": 1.4500000476837158,
+        "Transmission Weight": 0.0
+      }
+    },
+    "Birch_Leaves": {
+      "material": "Birch_Leaves Web",
+      "kind": "pbr",
+      "maps": {
+        "baseColor": "textures/birch_leaves_baseColor.png",
+        "normal": "textures/birch_leaves_normal.png"
+      },
+      "parameters": {
+        "Base Color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "Roughness": 0.550000011920929,
+        "Metallic": 0.0,
+        "IOR": 1.5,
+        "Transmission Weight": 0.0
+      }
+    }
+  },
+  "objectMapping": {
+    "NK_Pot_Door": "vegetation",
+    "NK_Soil_Pot_Door": "vegetation",
+    "NK_Pot_Leg": "vegetation",
+    "NK_Soil_Pot_Leg": "vegetation",
+    "NK_Pot_Left": "vegetation",
+    "NK_Soil_Pot_Left": "vegetation",
+    "NK_Pot_Sofa": "vegetation",
+    "NK_Soil_Pot_Sofa": "vegetation",
+    "NK_Bush_Door": "vegetation",
+    "NK_Topiary_Leg": "vegetation",
+    "NK_Bush_Left": "vegetation",
+    "NK_Bush_Sofa": "vegetation",
+    "Alpine meadow blades": "vegetation",
+    "Meadow boulder": "vegetation",
+    "Meadow boulder.001": "vegetation",
+    "Meadow boulder.002": "vegetation",
+    "Meadow boulder.003": "vegetation",
+    "Meadow boulder.004": "vegetation",
+    "Meadow boulder.005": "vegetation",
+    "Meadow boulder.006": "vegetation",
+    "Meadow boulder.007": "vegetation",
+    "Meadow boulder.008": "vegetation",
+    "Meadow boulder.009": "vegetation",
+    "Meadow boulder.010": "vegetation",
+    "Meadow boulder.011": "vegetation",
+    "Meadow boulder.012": "vegetation",
+    "Meadow boulder.013": "vegetation",
+    "Meadow boulder.014": "vegetation",
+    "Meadow boulder.015": "vegetation",
+    "Meadow boulder.016": "vegetation",
+    "Meadow boulder.017": "vegetation",
+    "Meadow boulder.018": "vegetation",
+    "Meadow boulder.019": "vegetation",
+    "Meadow boulder.020": "vegetation",
+    "Meadow boulder.021": "vegetation",
+    "Meadow boulder.022": "vegetation",
+    "Meadow boulder.023": "vegetation",
+    "Meadow boulder.024": "vegetation",
+    "Meadow boulder.025": "vegetation",
+    "Meadow boulder.026": "vegetation",
+    "Meadow boulder.027": "vegetation",
+    "Meadow boulder.028": "vegetation",
+    "Meadow boulder.029": "vegetation",
+    "Meadow boulder.030": "vegetation",
+    "Meadow boulder.031": "vegetation",
+    "Meadow boulder.032": "vegetation",
+    "Meadow boulder.033": "vegetation",
+    "Meadow boulder.034": "vegetation",
+    "Meadow boulder.035": "vegetation",
+    "Meadow boulder.036": "vegetation",
+    "Meadow boulder.037": "vegetation",
+    "Upper bedroom bed frame": "furniture",
+    "Upper bedroom mattress": "furniture",
+    "Upper bedroom quilt": "furniture",
+    "Upper bedroom headboard": "furniture",
+    "Bedroom pillow": "furniture",
+    "Bedroom pillow.001": "furniture",
+    "Terrace scatter cushion": "furniture",
+    "Terrace scatter cushion.001": "furniture",
+    "Terrace bollard": "furniture",
+    "Terrace bollard.001": "furniture",
+    "Terrace bollard.002": "furniture",
+    "Forest_TL_0_Spruce_A": "vegetation",
+    "Forest_TL_1_Spruce_B": "vegetation",
+    "Forest_TL_2_Fir_C": "vegetation",
+    "Forest_TL_3_Larch": "vegetation",
+    "Forest_TL_5_Rock_A": "vegetation",
+    "Forest_TL_6_Rock_B": "vegetation",
+    "Forest_TL_7_Rock_C": "vegetation",
+    "Floor_Band": "slab",
+    "Upper_Back_Wall": "wall",
+    "Ground_Left_Wall": "wall",
+    "Ground_Back_Wall": "wall",
+    "Roof_Slab": "roof",
+    "Roof_Soffit": "roof",
+    "Timber_Wall_Right": "wall",
+    "Timber_Wall_Left": "wall",
+    "Upper_Back_Gable": "roof",
+    "Timber_Fins": "wall",
+    "Left_Slab": "slab",
+    "Ground_Stone_Front": "wall",
+    "Stone_Volume": "wall",
+    "Int_SV_Back": "wall",
+    "Stone_Volume_Cap": "wall",
+    "Chimney": "roof",
+    "Chimney_Cap": "roof",
+    "Int_Floor_G": "slab",
+    "Int_Floor_U": "slab",
+    "Int_Wall_G": "wall",
+    "Int_Wall_U": "wall",
+    "UF_Front_Glass": "window",
+    "UF_Front_Frame": "window",
+    "Curtain_U0": "furniture",
+    "Curtain_U1": "furniture",
+    "Curtain_U2": "furniture",
+    "Curtain_U3": "furniture",
+    "Curtain_U4": "furniture",
+    "UF_Clerestory_Glass": "window",
+    "UF_Clerestory_Frame": "window",
+    "Slab_Balustrade_Glass": "window",
+    "Slab_Balustrade_Channel": "window",
+    "Entrance_Frame": "door",
+    "Entrance_Door": "door",
+    "Entrance_Grooves": "door",
+    "Entrance_Handle": "door",
+    "GF_Main_Glass": "window",
+    "GF_Main_Frame": "window",
+    "SV_Slot_Glass": "window",
+    "SV_Slot_Frame": "window",
+    "Side_Window_Glass": "window",
+    "Side_Window_Frame": "window",
+    "Terrain": "vegetation",
+    "Plinth_Walls": "wall",
+    "Mountains": "vegetation",
+    "Terrace": "slab",
+    "Pool_Coping": "slab",
+    "Pool_Basin": "slab",
+    "Pool_Steps": "slab",
+    "Pool_Water": "water",
+    "Pool_Overflow_Edge": "water",
+    "Pool_Overflow_Sheet": "water",
+    "Plinth_Coping": "slab",
+    "HotTub_Shell": "slab",
+    "HotTub_Rim": "slab",
+    "HotTub_Water": "water",
+    "HotTub_Step": "slab",
+    "Deck": "slab",
+    "Dining_Table": "furniture",
+    "Dining_Chair_0": "furniture",
+    "Dining_Chair_1": "furniture",
+    "Dining_Chair_2": "furniture",
+    "Dining_Chair_3": "furniture",
+    "Dining_Chair_4": "furniture",
+    "Dining_Chair_5": "furniture",
+    "Sofa_A_Base": "furniture",
+    "Sofa_A_Cushions": "furniture",
+    "Sofa_B_Base": "furniture",
+    "Sofa_B_Cushions": "furniture",
+    "Sofa_Arm": "furniture",
+    "Sofa_Pillows": "furniture",
+    "Coffee_Table": "furniture",
+    "Lounger_0_Back": "furniture",
+    "Lounger_0_Pad": "furniture",
+    "Lounger_0_Frame": "furniture",
+    "Lounger_1_Back": "furniture",
+    "Lounger_1_Pad": "furniture",
+    "Lounger_1_Frame": "furniture",
+    "Railing_Glass": "window",
+    "Railing_Channel": "window"
+  },
+  "mobileObjectMapping": {
+    "NK_Pot_Door": "vegetation",
+    "NK_Soil_Pot_Door": "vegetation",
+    "NK_Pot_Leg": "vegetation",
+    "NK_Soil_Pot_Leg": "vegetation",
+    "NK_Pot_Left": "vegetation",
+    "NK_Soil_Pot_Left": "vegetation",
+    "NK_Pot_Sofa": "vegetation",
+    "NK_Soil_Pot_Sofa": "vegetation",
+    "NK_Bush_Door": "vegetation",
+    "NK_Topiary_Leg": "vegetation",
+    "NK_Bush_Left": "vegetation",
+    "NK_Bush_Sofa": "vegetation",
+    "Alpine meadow blades": "vegetation",
+    "Meadow boulder": "vegetation",
+    "Meadow boulder.001": "vegetation",
+    "Meadow boulder.002": "vegetation",
+    "Meadow boulder.003": "vegetation",
+    "Meadow boulder.004": "vegetation",
+    "Meadow boulder.005": "vegetation",
+    "Meadow boulder.006": "vegetation",
+    "Meadow boulder.007": "vegetation",
+    "Meadow boulder.008": "vegetation",
+    "Meadow boulder.009": "vegetation",
+    "Meadow boulder.010": "vegetation",
+    "Meadow boulder.011": "vegetation",
+    "Meadow boulder.012": "vegetation",
+    "Meadow boulder.013": "vegetation",
+    "Meadow boulder.014": "vegetation",
+    "Meadow boulder.015": "vegetation",
+    "Meadow boulder.016": "vegetation",
+    "Meadow boulder.017": "vegetation",
+    "Meadow boulder.018": "vegetation",
+    "Meadow boulder.019": "vegetation",
+    "Meadow boulder.020": "vegetation",
+    "Meadow boulder.021": "vegetation",
+    "Meadow boulder.022": "vegetation",
+    "Meadow boulder.023": "vegetation",
+    "Meadow boulder.024": "vegetation",
+    "Meadow boulder.025": "vegetation",
+    "Meadow boulder.026": "vegetation",
+    "Meadow boulder.027": "vegetation",
+    "Meadow boulder.028": "vegetation",
+    "Meadow boulder.029": "vegetation",
+    "Meadow boulder.030": "vegetation",
+    "Meadow boulder.031": "vegetation",
+    "Meadow boulder.032": "vegetation",
+    "Meadow boulder.033": "vegetation",
+    "Meadow boulder.034": "vegetation",
+    "Meadow boulder.035": "vegetation",
+    "Meadow boulder.036": "vegetation",
+    "Meadow boulder.037": "vegetation",
+    "Upper bedroom bed frame": "furniture",
+    "Upper bedroom mattress": "furniture",
+    "Upper bedroom quilt": "furniture",
+    "Upper bedroom headboard": "furniture",
+    "Bedroom pillow": "furniture",
+    "Bedroom pillow.001": "furniture",
+    "Terrace scatter cushion": "furniture",
+    "Terrace scatter cushion.001": "furniture",
+    "Terrace bollard": "furniture",
+    "Terrace bollard.001": "furniture",
+    "Terrace bollard.002": "furniture",
+    "Forest_TL_0_Spruce_A": "vegetation",
+    "Forest_TL_1_Spruce_B": "vegetation",
+    "Forest_TL_2_Fir_C": "vegetation",
+    "Forest_TL_3_Larch": "vegetation",
+    "Forest_TL_5_Rock_A": "vegetation",
+    "Forest_TL_6_Rock_B": "vegetation",
+    "Forest_TL_7_Rock_C": "vegetation",
+    "Floor_Band": "slab",
+    "Upper_Back_Wall": "wall",
+    "Ground_Left_Wall": "wall",
+    "Ground_Back_Wall": "wall",
+    "Roof_Slab": "roof",
+    "Roof_Soffit": "roof",
+    "Timber_Wall_Right": "wall",
+    "Timber_Wall_Left": "wall",
+    "Upper_Back_Gable": "roof",
+    "Timber_Fins": "wall",
+    "Left_Slab": "slab",
+    "Ground_Stone_Front": "wall",
+    "Stone_Volume": "wall",
+    "Int_SV_Back": "wall",
+    "Stone_Volume_Cap": "wall",
+    "Chimney": "roof",
+    "Chimney_Cap": "roof",
+    "Int_Floor_G": "slab",
+    "Int_Floor_U": "slab",
+    "Int_Wall_G": "wall",
+    "Int_Wall_U": "wall",
+    "UF_Front_Glass": "window",
+    "UF_Front_Frame": "window",
+    "Curtain_U0": "furniture",
+    "Curtain_U1": "furniture",
+    "Curtain_U2": "furniture",
+    "Curtain_U3": "furniture",
+    "Curtain_U4": "furniture",
+    "UF_Clerestory_Glass": "window",
+    "UF_Clerestory_Frame": "window",
+    "Slab_Balustrade_Glass": "window",
+    "Slab_Balustrade_Channel": "window",
+    "Entrance_Frame": "door",
+    "Entrance_Door": "door",
+    "Entrance_Grooves": "door",
+    "Entrance_Handle": "door",
+    "GF_Main_Glass": "window",
+    "GF_Main_Frame": "window",
+    "SV_Slot_Glass": "window",
+    "SV_Slot_Frame": "window",
+    "Side_Window_Glass": "window",
+    "Side_Window_Frame": "window",
+    "Terrain": "vegetation",
+    "Plinth_Walls": "wall",
+    "Mountains": "vegetation",
+    "Terrace": "slab",
+    "Pool_Coping": "slab",
+    "Pool_Basin": "slab",
+    "Pool_Steps": "slab",
+    "Pool_Water": "water",
+    "Pool_Overflow_Edge": "water",
+    "Pool_Overflow_Sheet": "water",
+    "Plinth_Coping": "slab",
+    "HotTub_Shell": "slab",
+    "HotTub_Rim": "slab",
+    "HotTub_Water": "water",
+    "HotTub_Step": "slab",
+    "Deck": "slab",
+    "Dining_Table": "furniture",
+    "Dining_Chair_0": "furniture",
+    "Dining_Chair_1": "furniture",
+    "Dining_Chair_2": "furniture",
+    "Dining_Chair_3": "furniture",
+    "Dining_Chair_4": "furniture",
+    "Dining_Chair_5": "furniture",
+    "Sofa_A_Base": "furniture",
+    "Sofa_A_Cushions": "furniture",
+    "Sofa_B_Base": "furniture",
+    "Sofa_B_Cushions": "furniture",
+    "Sofa_Arm": "furniture",
+    "Sofa_Pillows": "furniture",
+    "Coffee_Table": "furniture",
+    "Lounger_0_Back": "furniture",
+    "Lounger_0_Pad": "furniture",
+    "Lounger_0_Frame": "furniture",
+    "Lounger_1_Back": "furniture",
+    "Lounger_1_Pad": "furniture",
+    "Lounger_1_Frame": "furniture",
+    "Railing_Glass": "window",
+    "Railing_Channel": "window"
+  },
+  "lods": [
+    {
+      "file": "villa.glb",
+      "bytes": 60769976,
+      "trianglesIncludingInstances": 269264,
+      "gpuInstances": 286,
+      "meshNodes": 149,
+      "materialsUsed": 29,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "KHR_lights_punctual",
+        "EXT_mesh_gpu_instancing"
+      ],
+      "cameras": 5,
+      "lights": 14
+    },
+    {
+      "file": "villa_mobile.glb",
+      "bytes": 14778408,
+      "trianglesIncludingInstances": 150387,
+      "gpuInstances": 143,
+      "meshNodes": 149,
+      "materialsUsed": 29,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "KHR_lights_punctual",
+        "EXT_mesh_gpu_instancing"
+      ],
+      "cameras": 5,
+      "lights": 14,
+      "reducedEmbeddedPngs": 29
+    }
+  ],
+  "textureChecks": {
+    "nonconstantPngs": 31,
+    "images": [
+      {
+        "file": "birch_leaves_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "birch_leaves_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "glazed_petrol_pool_mosaic_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "glazed_petrol_pool_mosaic_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "honed_limestone_paving_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "honed_limestone_paving_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "ivory_bedding_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "ivory_bedding_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "larch_needles_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "larch_needles_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "nk_handmade_ceramic_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "nk_handmade_ceramic_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "nk_mineral_plaster_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_mineral_plaster_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_natural_limestone_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_natural_limestone_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_timber_grain_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_timber_grain_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "nk_woven_linen_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "nk_woven_linen_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "olive_woven_cushions_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "olive_woven_cushions_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "rock_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "split_face_alpine_stone_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "split_face_alpine_stone_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "spruce_needles_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "spruce_needles_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "terrain_alpine_baseColor.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "terrain_alpine_normal.png",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "file": "wood_cladding_baseColor.png",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "file": "wood_cladding_normal.png",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ]
+  }
+}
