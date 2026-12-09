@@ -17,11 +17,34 @@
 <meta property="og:locale" content="de_DE">
 
 <link rel="preload" href="../assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/fonts.css?v=1796820277">
-<link rel="stylesheet" href="../assets/css/gallery3d.css?v=1796820277">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=1796821214">
+<link rel="stylesheet" href="../assets/css/gallery3d.css?v=1796821214">
 <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
 </head>
 <body>
+<div id="page-fade" aria-hidden="true"></div>
+<script>
+/* Dieselbe Blende wie auf den uebrigen Seiten. Der Raum laedt main.js
+   nicht, deshalb stehen die paar Zeilen hier. */
+document.documentElement.className += ' js';
+(function () {
+  const html = document.documentElement;
+  /* Der Aufraeumer zuerst, aus demselben Grund wie in main.js. */
+  addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving'); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    const href = a.getAttribute('href');
+    if (!href || !/^\.\.\//.test(href)) return;   // nur zurueck auf die eigene Seite
+    e.preventDefault();
+    html.classList.add('is-leaving');
+    setTimeout(() => { location.href = new URL(href, location.href).href; }, 210);
+  });
+})();
+</script>
 
 <div id="xr-stage"></div>
 <div id="xr-lens" aria-hidden="true"></div>
@@ -99,7 +122,7 @@ window.NKD_GALLERY = {"base": "../", "hint": "Scrollen dreht den Raum \u00b7 Pro
   }
 }
 </script>
-<script type="module" src="../assets/js/gallery3d.js?v=1796820277"></script>
+<script type="module" src="../assets/js/gallery3d.js?v=1796821214"></script>
 <script>
 /* Ein Browser ohne Modul-Unterstützung führt das obige Script nie aus —
    dann bleibt die Ladezeile stehen. Also nach fünf Sekunden umschalten. */

@@ -164,3 +164,17 @@ body.xr-failed #xr-hud,body.xr-failed #xr-lens,body.xr-failed #xr-loading{displa
 .xr-links{display:flex;gap:.6rem;}
 .xr-brand .wm-neo{font-weight:300;font-size:.66em;color:var(--muted);}
 .xr-brand .wm-main{font-weight:700;color:var(--white);}
+
+
+/* ---------- Seitenwechsel, wie im Rest der Seite ----------
+   Aufblenden als Animation, damit keine Schicht liegen bleibt, wenn
+   das Skript nicht laeuft. Ausblenden uebernimmt das kleine Skript
+   unten in der Seite. */
+#page-fade{position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--bg);opacity:0;}
+.js #page-fade{opacity:1;animation:nkd-aufblenden 280ms var(--ease-out) 40ms forwards;}
+@keyframes nkd-aufblenden{to{opacity:0;}}
+html.is-leaving #page-fade{animation:none;opacity:1;transition:opacity 220ms var(--ease-out);}
+@media (prefers-reduced-motion: reduce){
+  .js #page-fade{animation:none;opacity:0;}
+  html.is-leaving #page-fade{transition:none;opacity:0;}
+}

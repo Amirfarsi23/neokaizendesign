@@ -618,3 +618,49 @@ p  { font-family: var(--ui); }
 @media (hover: hover) and (pointer: fine) {
   .link-list a:hover { color: var(--white); border-bottom-color: var(--teal); }
 }
+
+
+/* ===========================================================
+   Seitenwechsel: ausblenden, wechseln, aufblenden
+
+   Ein Klick auf eine der drei Tueren fuehrt die Kamera noch ein Stueck
+   auf das Bild zu, dann wird es kurz dunkel, dann steht die neue Seite
+   da. Zusammen knapp unter einer halben Sekunde — lang genug, dass es
+   wie eine Bewegung aussieht, kurz genug, dass niemand wartet.
+
+   Das Aufblenden ist eine CSS-Animation, kein Skript: eine Schicht,
+   die erst ein Skript wieder wegnimmt, bleibt liegen, sobald dieses
+   Skript einen Fehler hat — und dann ist die Seite schwarz. So kann
+   das nicht passieren. Nur das Ausblenden braucht JavaScript, und
+   wenn das ausfaellt, folgt eben der normale Sprung.
+   =========================================================== */
+#page-fade {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: var(--bg-primary); opacity: 0;
+}
+.js #page-fade { opacity: 1; animation: nkd-aufblenden 280ms var(--ease-out) 40ms forwards; }
+@keyframes nkd-aufblenden { to { opacity: 0; } }
+
+html.is-leaving #page-fade {
+  animation: none; opacity: 1;
+  transition: opacity 220ms var(--ease-out);
+}
+
+/* Die angeklickte Tuer kommt noch etwas naeher, die beiden anderen
+   treten zurueck — daher der Eindruck, dass man hineingeht. */
+.page-gate .portal.is-entering { z-index: 4; }
+.page-gate .portal.is-entering .portal-poster,
+.page-gate .portal.is-entering .portal-motion {
+  transform: scale(1.16);
+  transition: transform 560ms cubic-bezier(.4, 0, .2, 1);
+}
+.page-gate .portal.is-weichend { opacity: 0; transition: opacity 300ms var(--ease-out); }
+
+/* Wer weniger Bewegung eingestellt hat, wechselt ohne alles. */
+@media (prefers-reduced-motion: reduce) {
+  .js #page-fade { animation: none; opacity: 0; }
+  html.is-leaving #page-fade { transition: none; opacity: 0; }
+  .page-gate .portal.is-entering .portal-poster,
+  .page-gate .portal.is-entering .portal-motion,
+  .page-gate .portal.is-weichend { transition: none; transform: none; opacity: 1; }
+}

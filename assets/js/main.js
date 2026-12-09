@@ -289,3 +289,61 @@ if (contactForm) {
   }, { threshold: 0.35 });
   for (const card of cards) io.observe(card);
 })();
+
+
+/* ===========================================================
+   Seitenwechsel ohne Sprung
+
+   Ein Klick auf eine eigene Seite wird abgefangen: erst die Bewegung,
+   dann der Wechsel. Bei einer der drei Tueren faehrt die Kamera noch
+   ein Stueck hinein, sonst wird nur weich abgeblendet.
+
+   Abgefangen wird nur, was auch wirklich ein normaler Seitenwechsel
+   ist. Ein Klick mit Strg oder der mittleren Taste oeffnet weiterhin
+   einen neuen Tab, ein Download bleibt ein Download, und alles, was
+   nach aussen fuehrt, geht ohne Umweg.
+   =========================================================== */
+(function () {
+  const html = document.documentElement;
+  const blende = document.getElementById('page-fade');
+  if (!blende) return;
+
+  /* Zurueck-Taste: der Browser zeigt die Seite aus dem Speicher, samt
+     der Blende, die beim Weggehen zu war. Die muss wieder auf.
+
+     Das steht bewusst VOR der Abfrage auf "weniger Bewegung": eine
+     Seite, die zugeblendet im Speicher liegt und deren Aufraeumer nie
+     registriert wurde, kommt schwarz zurueck. Der Aufraeumer kostet
+     nichts und laeuft deshalb immer. */
+  addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving'); });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const a = e.target.closest('a');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+
+    const href = a.getAttribute('href');
+    if (!href || !/^\/(?!\/)/.test(href)) return;        // nur eigene Seiten
+    const ziel = new URL(href, location.href);
+    if (ziel.pathname === location.pathname) return;      // schon hier
+
+    e.preventDefault();
+
+    const tuer = a.closest('.portal');
+    if (tuer) {
+      tuer.classList.add('is-entering');
+      for (const p of document.querySelectorAll('.portal')) {
+        if (p !== tuer) p.classList.add('is-weichend');
+      }
+    }
+    html.classList.add('is-leaving');
+
+    /* Die Tuer bekommt etwas mehr Zeit, weil die Kamerafahrt vor dem
+       Dunkelwerden noch zu sehen sein soll. */
+    setTimeout(() => { location.href = ziel.href; }, tuer ? 430 : 210);
+  });
+})();

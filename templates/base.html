@@ -80,6 +80,7 @@
    Bildmitte in die Leiste. Überall sonst steht die Leiste einfach da. #}
 <body class="{{ 'has-story' if story else 'has-bar' }}">
 
+<div id="page-fade" aria-hidden="true"></div>
 <a href="#page" class="skip-link">Zum Inhalt springen</a>
 <h1 class="visually-hidden">{{ page.h1 | default(page.title) }}</h1>
 <div id="cursor-glow" aria-hidden="true"></div>
