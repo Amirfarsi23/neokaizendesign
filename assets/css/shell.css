@@ -10,38 +10,52 @@
    =========================================================== */
 
 :root {
-  /* Markenfarbe ist Teal #009688. Kein Limettengrün, kein fremdes Blau.
-     Die alten Namen bleiben bestehen und zeigen auf die neuen Werte,
-     damit jede vorhandene Regel weiterhin die richtige Farbe bekommt. */
-  --bg:        #101817;
-  --bg2:       #1C2927;
-  --bg3:       #243330;
+  /* Alpine Cinema. Teal bleibt unveraendert die Marke; die Hintergruende
+     sind neutrales Anthrazit statt des fruehreren Dunkelgruens, und ein
+     warmes Licht kommt dazu — fuer das, was in der Architektur das
+     Kunstlicht ist: Beschriftungen, Zierlinien, Akzente. Nicht fuer
+     Knoepfe. Die alten Namen bleiben bestehen und zeigen auf die neuen
+     Werte, damit jede vorhandene Regel die richtige Farbe bekommt. */
+  --brand-primary: #009688;
+  --bg-primary:    #17191C;
+  --bg-secondary:  #2E343B;
+  --accent-warm:   #D5B48A;
+  --text-primary:  #F1EFEB;
 
-  --teal:      #009688;
-  --teal-lift: #4DB6AC;
+  --bg:        var(--bg-primary);     /* Obsidian  */
+  --bg2:       var(--bg-secondary);   /* Slate     */
+  --bg3:       #3A414A;               /* eine Stufe heller, fuer Flaechen in Flaechen */
+
+  --teal:      var(--brand-primary);
+  --teal-lift: #4DB6AC;               /* 7.2:1 auf Obsidian — fuer Links auf dunklem Grund */
   --teal-deep: #00796B;
 
-  /* Es gab einmal ein zweites, blaues Markensignal. Die Marke hat jetzt
-     eine Farbe; der Verlauf bleibt, läuft aber innerhalb der Teal-Familie. */
+  --warm:      var(--accent-warm);    /* 9.0:1 auf Obsidian, 6.4:1 auf Slate */
+
+  /* Es gab einmal ein zweites, blaues Markensignal. Die Marke hat eine
+     Farbe; der Verlauf bleibt, laeuft aber innerhalb der Teal-Familie. */
   --blue:      #00796B;
   --blue-lift: #4DB6AC;
   --blue-deep: #00453C;
 
-  --white:     #F5F7F6;
-  --muted:     #B0BEBA;
-  --border:    #344744;
-  /* Für Ränder, die etwas bedeuten — Eingabefelder, Fokus —, reicht
-     --border nicht: gemessen 1,83:1. Dieser Wert liegt bei 3,35:1. */
-  --border-ui: #54706A;
+  --white:     var(--text-primary);   /* 15.3:1 auf Obsidian */
+  --muted:     #9EA5AD;               /* 7.1:1 auf Obsidian, 5.1:1 auf Slate */
+  --border:    #3C444D;               /* nur Trennlinie, kein Text */
+  /* Fuer Raender, die etwas bedeuten — Eingabefelder, Fokus —, reicht
+     --border nicht: gemessen 1.78:1. Dieser Wert liegt bei 3.25:1. */
+  --border-ui: #616B76;
   --edge-live: rgba(0,150,136,.32);
 
   --gold:      var(--teal);
   --gold2:     var(--teal-lift);
 
-  /* Auf #009688 ist weißer Text mit 3,41:1 zu schwach. Dunkel darauf
-     ergibt 5,25:1 — deshalb steht auf jedem tealfarbenen Knopf
-     dunkler Text, nie weißer. */
-  --on-teal:   #06100E;
+  /* Auf #009688 ist heller Text mit 3.2:1 zu schwach. Das Obsidian der
+     Palette darauf ergibt 4.8:1 — deshalb steht auf jedem tealfarbenen
+     Knopf dunkler Text, nie heller. Auf Warm sind es 9.0:1.
+     Teal als Textfarbe gehoert nur auf Obsidian (4.8:1); auf Slate
+     faellt es auf 3.42:1 und damit durch. Dort steht --teal-lift. */
+  --on-teal:   var(--bg-primary);
+  --on-warm:   var(--bg-primary);
 
   --ease-out:  cubic-bezier(.23, 1, .32, 1);
   --radius:    8px;
@@ -68,8 +82,8 @@ p  { font-family: var(--ui); }
 
 /* Die kleinen technischen Marken bleiben Monospace — sie waren schon da
    und tragen den Ingenieur-Ton, ohne eine weitere Schrift zu laden. */
-.section-label { font-family: 'DM Mono', monospace; color: var(--teal-lift); }
-.section-label::before { background: var(--teal-lift); }
+.section-label { font-family: 'DM Mono', monospace; color: var(--warm); }
+.section-label::before { background: var(--warm); }
 .section-sub { color: var(--muted); max-width: 58ch; }
 
 /* ---------- Ohne JavaScript bleibt nichts unsichtbar ---------- */
@@ -111,7 +125,7 @@ p  { font-family: var(--ui); }
 }
 .has-bar #topbar-bg {
   position: fixed; top: 0; left: 0; right: 0; height: 62px; z-index: 55;
-  opacity: 1; background: rgba(16,24,23,.88); backdrop-filter: blur(14px);
+  opacity: 1; background: rgba(23,25,28,.88); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 .has-bar #site-nav > * { pointer-events: auto; }
@@ -266,8 +280,8 @@ p  { font-family: var(--ui); }
   .page-gate .portal-media::after {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom,
-      rgba(16,24,23,.88) 0%, rgba(16,24,23,.55) 28%,
-      rgba(16,24,23,.55) 68%, rgba(16,24,23,.88) 100%);
+      rgba(23,25,28,.88) 0%, rgba(23,25,28,.55) 28%,
+      rgba(23,25,28,.55) 68%, rgba(23,25,28,.88) 100%);
     transition: opacity 480ms var(--ease-out);
   }
   .page-gate .portal:hover .portal-media::after,
@@ -360,7 +374,7 @@ p  { font-family: var(--ui); }
 .consult-lead {
   font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 600;
   color: var(--white); line-height: 1.4; letter-spacing: -0.015em;
-  border-left: 2px solid var(--teal); padding-left: 1.2rem;
+  border-left: 2px solid var(--warm); padding-left: 1.2rem;
 }
 .consult-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .consult-steps li {
@@ -370,7 +384,7 @@ p  { font-family: var(--ui); }
 }
 .consult-steps li::before {
   content: counter(step, decimal-leading-zero);
-  font-family: 'DM Mono', monospace; font-size: .68rem; color: var(--teal-lift); letter-spacing: .1em;
+  font-family: 'DM Mono', monospace; font-size: .68rem; color: var(--warm); letter-spacing: .1em;
 }
 .consult-step-k { font-weight: 650; color: var(--white); }
 .consult-step-v { color: var(--muted); font-size: .92rem; line-height: 1.6; }
@@ -393,7 +407,7 @@ p  { font-family: var(--ui); }
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .aim-list li {
   padding: .9rem 1.1rem; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius); border-left: 2px solid var(--teal);
+  border-radius: var(--radius); border-left: 2px solid var(--warm);
   color: var(--white); font-weight: 500;
 }
 
@@ -479,7 +493,7 @@ p  { font-family: var(--ui); }
   display: inline-flex; align-items: center; gap: .45rem;
   font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .12em;
   text-transform: uppercase; text-decoration: none;
-  color: var(--white); background: rgba(16,24,23,.82); backdrop-filter: blur(10px);
+  color: var(--white); background: rgba(23,25,28,.82); backdrop-filter: blur(10px);
   border: 1px solid var(--border-ui); border-radius: 999px; padding: .6rem 1.2rem;
   transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
@@ -500,7 +514,7 @@ p  { font-family: var(--ui); }
 .foot-brand .wordmark { font-size: 1.1rem; }
 .foot-note { color: var(--muted); font-size: .84rem; line-height: 1.65; margin-top: .7rem; max-width: 36ch; }
 .foot-head { font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .18em;
-             text-transform: uppercase; color: var(--teal-lift); font-weight: 400; margin-bottom: .8rem; }
+             text-transform: uppercase; color: var(--warm); font-weight: 400; margin-bottom: .8rem; }
 .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .foot-col a, .foot-col span { color: var(--muted); text-decoration: none; font-size: .88rem; }
 .foot-base { max-width: 1200px; margin: clamp(2rem, 4vw, 3rem) auto 0; padding-top: 1.2rem;

@@ -59,7 +59,7 @@ const MAX_PITCH       = Math.PI / 11;
 const HOVER_SCALE     = 1.06;
 const FOCUS_DIST      = 4.2;     // wie nah ein angeklicktes Bild kommt
 
-const BG = 0x05060a;
+const BG = 0x17191C;   // Obsidian, wie der Rest der Seite
 
 /* ---------- Grundgerüst ---------- */
 const stage    = document.getElementById('xr-stage');
@@ -118,7 +118,7 @@ addEventListener('resize', () => {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   rig.add(new THREE.Points(g, new THREE.PointsMaterial({
-    color: 0x1C39BB, size: 0.055, transparent: true, opacity: 0.5, depthWrite: false,
+    color: 0xD5B48A, size: 0.055, transparent: true, opacity: 0.5, depthWrite: false,
   })));
 })();
 
@@ -185,7 +185,7 @@ function makePanel(tex, height, aspect) {
   /* dünner Rand, damit die Tafel im Schwarz eine Kante hat */
   const edge = new THREE.LineSegments(
     new THREE.EdgesGeometry(geo),
-    new THREE.LineBasicMaterial({ color: 0x1C39BB, transparent: true, opacity: 0 })
+    new THREE.LineBasicMaterial({ color: 0xD5B48A, transparent: true, opacity: 0 })
   );
   mesh.add(edge);
   mesh.userData.edge = edge;
@@ -207,7 +207,7 @@ function labelTexture(text) {
   const x = c.getContext('2d');
   x.clearRect(0, 0, c.width, c.height);
   x.font = '600 62px Syne, sans-serif';
-  x.fillStyle = '#dce4f0';
+  x.fillStyle = '#F1EFEB';
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillText(text, c.width / 2, c.height / 2, c.width - 40);
@@ -225,11 +225,11 @@ function coverLabel(title, location, width) {
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.font = '600 56px Syne, sans-serif';
-  x.fillStyle = '#dce4f0';
+  x.fillStyle = '#F1EFEB';
   x.fillText(title, c.width / 2, 48, c.width - 40);
   if (location) {
     x.font = '400 34px "DM Mono", monospace';
-    x.fillStyle = '#00A896';
+    x.fillStyle = '#D5B48A';
     x.fillText(location.toUpperCase(), c.width / 2, 112, c.width - 40);
   }
   const tex = new THREE.CanvasTexture(c);
@@ -524,7 +524,7 @@ for (const i of [0, 1]) {
   /* Strahl, damit man sieht, worauf man zeigt */
   const ray = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -6)]),
-    new THREE.LineBasicMaterial({ color: 0x00A896, transparent: true, opacity: 0.6 })
+    new THREE.LineBasicMaterial({ color: 0x009688, transparent: true, opacity: 0.6 })
   );
   controller.add(ray);
   scene.add(controller);

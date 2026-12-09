@@ -34,7 +34,7 @@
 
 #topbar-bg {
   position: fixed; top: 0; left: 0; right: 0; height: 76px;
-  background: rgba(6,8,16,.72); backdrop-filter: blur(14px);
+  background: rgba(23,25,28,.72); backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255,255,255,.06);
   opacity: 0; z-index: 55; pointer-events: none;
 }
@@ -88,13 +88,13 @@
 .cap-service {
   display: inline-block; margin-top: 1.1rem;
   padding: .42rem .85rem;
-  border: 1px solid rgba(201,168,76,.45);
+  border: 1px solid rgba(213,180,138,.45);
   border-radius: 3px;
   font-family: 'DM Mono', monospace;
   font-size: clamp(.62rem, .78vw, .72rem);
   letter-spacing: .1em; text-transform: uppercase;
   color: var(--gold2, #e8c97a);
-  background: rgba(201,168,76,.07);
+  background: rgba(213,180,138,.07);
   text-shadow: none;
 }
 @media (max-width: 700px) {
@@ -157,7 +157,7 @@
     top: calc(14px + env(safe-area-inset-top, 0px));
     right: calc(14px + env(safe-area-inset-right, 0px));
     width: 46px; height: 46px;            /* nie unter 44px: Daumenbreite */
-    background: rgba(6,8,16,.55); border: 1px solid var(--border, rgba(28,57,187,.28));
+    background: rgba(23,25,28,.55); border: 1px solid var(--border, rgba(28,57,187,.28));
     backdrop-filter: blur(10px); cursor: pointer; padding: 0;
     transition: background .2s ease, transform 160ms cubic-bezier(.23,1,.32,1);
   }
@@ -166,7 +166,7 @@
   .nav-toggle-bars { position: relative; width: 20px; height: 12px; display: block; }
   .nav-toggle-bars span {
     position: absolute; left: 0; width: 100%; height: 1.5px;
-    background: var(--white, #dce4f0);
+    background: var(--white, #F1EFEB);
     transition: transform 220ms cubic-bezier(.23,1,.32,1), opacity 160ms ease;
   }
   .nav-toggle-bars span:first-child { top: 0; }
@@ -191,7 +191,7 @@
     padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
     /* Deckend, nicht fast deckend: bei .97 schimmerte der Schriftzug
        hinter dem Menü durch und sah aus wie ein Fehler. */
-    background: #05060a;
+    background: #17191C;
     /* scroll.js setzt hier jeden Frame ein transform per style-Attribut;
        offen muss das Feld stillstehen, also schlägt !important es. */
     transform: none !important;
@@ -202,9 +202,9 @@
     display: flex; align-items: center; justify-content: center;
     min-height: 56px; padding: .4rem 1.5rem;
     font-size: 1.05rem; letter-spacing: .12em;
-    color: var(--white, #dce4f0);
+    color: var(--white, #F1EFEB);
   }
-  #navmenu.is-open a.is-tool { color: var(--teal, #00A896); }
+  #navmenu.is-open a.is-tool { color: var(--teal, #009688); }
   /* Der Unterstrich ist für die waagerechte Leiste gebaut; in der
      Spalte stand er quer über dem halben Bildschirm. */
   #navmenu.is-open a.is-tool::after { display: none; }
@@ -224,5 +224,5 @@
    hell. Darum stehen alle Hover-Regeln hier drin.
    =========================================================== */
 @media (hover: hover) and (pointer: fine) {
-  #navmenu a:hover { color: var(--gold, #c9a84c); }
+  #navmenu a:hover { color: var(--gold, #D5B48A); }
 }

@@ -7,10 +7,14 @@
    =========================================================== */
 
 :root{
-  --bg:#05060a;--bg2:#0a0e18;
-  --blue:#1C39BB;--teal:#00A896;--teal-lift:#3ad8c2;
-  --white:#dce4f0;--muted:#66748f;
-  --border:rgba(28,57,187,0.28);
+  /* Dieselbe Palette wie die uebrige Seite (Alpine Cinema), damit der
+     Raum nicht wie eine fremde Anwendung wirkt. Geaendert sind nur die
+     Farben — Kameraführung, Anordnung und Bedienung bleiben, wie sie
+     waren. Das Blau von frueher ist weg; warm ist jetzt das Licht. */
+  --bg:#17191C;--bg2:#2E343B;
+  --warm:#D5B48A;--teal:#009688;--teal-lift:#4DB6AC;
+  --white:#F1EFEB;--muted:#9EA5AD;
+  --border:rgba(213,180,138,0.22);
 
   /* Die eingebauten CSS-Kurven sind zu brav. Diese beiden haben den
      Zug, den eine Bewegung braucht, damit sie gewollt aussieht. */

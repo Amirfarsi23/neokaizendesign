@@ -29,7 +29,7 @@ a, button, input, textarea, select, .hamburger {
 .proj-info { position: sticky; top: 22vh; align-self: start; }
 .proj-idx {
   font-family: 'DM Mono', monospace; font-size: .72rem;
-  letter-spacing: .2em; color: var(--gold, #c9a84c);
+  letter-spacing: .2em; color: var(--gold, #D5B48A);
   display: block; margin-bottom: .9rem;
 }
 .proj-title {
@@ -59,8 +59,8 @@ a, button, input, textarea, select, .hamburger {
 .yt-thumb { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.7); }
 .yt-play {
   position: absolute; inset: 0; margin: auto; width: 56px; height: 56px;
-  border-radius: 50%; border: 1px solid rgba(201,168,76,.6);
-  background: rgba(6,8,16,.55); backdrop-filter: blur(4px);
+  border-radius: 50%; border: 1px solid rgba(213,180,138,.6);
+  background: rgba(23,25,28,.55); backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
   padding: 0; cursor: pointer; transition: transform .2s ease, background .2s ease;
 }
@@ -109,7 +109,7 @@ a, button, input, textarea, select, .hamburger {
   width: 50px; height: 50px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: rgba(10,13,26,.78);
-  border: 1px solid rgba(201,168,76,.4);
+  border: 1px solid rgba(213,180,138,.4);
   backdrop-filter: blur(10px);
   opacity: 0; pointer-events: none;
   transition: opacity .3s ease, transform .3s ease, background .2s ease;
@@ -354,11 +354,11 @@ a, button, input, textarea, select, .hamburger {
    hell. Darum stehen alle Hover-Regeln hier drin.
    =========================================================== */
 @media (hover: hover) and (pointer: fine) {
-  .yt-facade:hover .yt-play { transform: scale(1.08); background: rgba(201,168,76,.25); }
-  #to-top:hover { background: rgba(201,168,76,.18); }
+  .yt-facade:hover .yt-play { transform: scale(1.08); background: rgba(213,180,138,.25); }
+  #to-top:hover { background: rgba(213,180,138,.18); }
   .lb-nav:hover, .lb-close:hover {
-  background: rgba(201,168,76,.2);
-  border-color: rgba(201,168,76,.6);
+  background: rgba(213,180,138,.2);
+  border-color: rgba(213,180,138,.6);
   }
   .tool-cta:hover { background: var(--teal); border-color: var(--teal-lift); color: #00201c; }
   .tool-ghost:hover { border-color: var(--teal); color: var(--teal-lift); }
