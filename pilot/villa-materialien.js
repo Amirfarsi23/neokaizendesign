@@ -61,16 +61,27 @@ const GLSL_HILFE = `
 
 /* Haengt die Weltlage an einen Standard-Shader und ersetzt das Lesen der
  * Farb-, Rauheits- und Normalenkarte durch die drei Projektionen. */
-// Jeder uebersetzte Shader kommt hierher, damit sich der Schnee spaeter
-// an allen zugleich stellen laesst.
+// Jeder uebersetzte Shader kommt hierher, zusammen mit dem Namen seines
+// Materials — nur so laesst sich der Schnee auf einzelne Flaechen begrenzen.
 const shaderListe = [];
 
-/* Schnee liegt dort, wo die Flaeche nach oben zeigt — auf Gelaende, Dach
- * und Terrasse, nicht an der Wand. Die Weltnormale steht im Shader schon
- * fuer die drei Projektionen bereit, also kostet das nichts extra. */
+/* Welche Flaechen ueberhaupt Schnee annehmen. Das Haus nicht: Dach und
+ * Terrasse werden geraeumt, und eine zugeschneite Terrasse laedt niemanden
+ * ein. Nur die Landschaft ringsum. */
+export const SCHNEEFLAECHEN = new Set(['Terrain_Alpine']);
+
+/* Innerhalb dieser Flaechen liegt der Schnee dort, wo sie nach oben zeigen.
+ * Die Weltnormale steht im Shader schon fuer die drei Projektionen bereit,
+ * also kostet das nichts extra. */
 export function schnee(wieviel) {
-  for (const sh of shaderListe) if (sh.uniforms.uSchnee) sh.uniforms.uSchnee.value = wieviel;
-  return shaderListe.length;
+  let gesetzt = 0;
+  for (const { shader, material } of shaderListe) {
+    if (!shader.uniforms.uSchnee) continue;
+    const nimmt = SCHNEEFLAECHEN.has((material.name || '').replace(/ Web$/, ''));
+    shader.uniforms.uSchnee.value = nimmt ? wieviel : 0;
+    if (nimmt) gesetzt++;
+  }
+  return gesetzt;
 }
 
 function dreiflachMachen(material, skala, normalStaerke) {
@@ -78,7 +89,7 @@ function dreiflachMachen(material, skala, normalStaerke) {
     shader.uniforms.uSkala = { value: skala };
     shader.uniforms.uNormStaerke = { value: normalStaerke };
     shader.uniforms.uSchnee = { value: 0 };
-    shaderListe.push(shader);
+    shaderListe.push({ shader, material });
 
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
