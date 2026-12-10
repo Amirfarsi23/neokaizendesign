@@ -263,13 +263,17 @@ const filter = new Bauteilfilter({
   scene, zuordnung: (await (await fetch('./villa/villa_metadata.json')).json()).objectMapping });
 befund.bauteile = filter.bestand();
 
+// Dieselben Fassadenmaterialien, die auch der Regler in der Brille kennt.
+const fassadeNetze = ['Timber_Wall_Right','Timber_Wall_Left','Timber_Fins','Roof_Soffit'];
+
 // Welche Materialien traegt die Fassade? Nur die Zuordnung weiss das.
 const fassade = new Set();
-for (const netz of ['Timber_Wall_Right','Timber_Wall_Left','Timber_Fins','Roof_Soffit']) {
+for (const netz of fassadeNetze) {
   const o = scene.getObjectByName(netz);
   if (o && o.material) fassade.add(o.material);
 }
 xr.fassadenMaterialien([...fassade]);
+befund.fassadenMaterialien = filter.fassade([...fassade]);
 
 // Schnee geht an alle dreifach projizierten Shader zugleich; nur die nach
 // oben gerichteten Flaechen nehmen ihn an.

@@ -133,3 +133,8 @@ body:has(.tueren.hoch) .weiterlesen{bottom:calc(var(--leiste-unten, 10rem) + 3.9
   border-radius:50%;background:#F1EFEB;border:3px solid #009688;cursor:grab}
 body:has(.sw-regler.an) .tueren{bottom:var(--leiste-unten, 8rem)}
 body:has(.sw-regler.an) .weiterlesen{bottom:calc(var(--leiste-unten, 8rem) + 3.9rem)}
+
+/* Zwei Werkzeuge im Software-Feld: nebeneinander, solange Platz ist. */
+.sw-regler{display:flex;gap:1.3rem;flex-wrap:wrap;align-items:flex-end;
+  justify-content:center}
+@media (max-width:620px){ .sw-regler{gap:.9rem} }
