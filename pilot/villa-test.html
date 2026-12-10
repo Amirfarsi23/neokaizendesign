@@ -51,6 +51,8 @@ import { GLTFLoader }    from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader }     from 'three/addons/loaders/EXRLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky }           from 'three/addons/objects/Sky.js';
+import * as Mat          from './villa-materialien.js';
 
 // Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
 // ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben
@@ -78,7 +80,21 @@ const t0 = performance.now();
 const umgebung = await new EXRLoader().loadAsync('./villa/environment.exr');
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ibl = pmrem.fromEquirectangular(umgebung).texture;
-scene.environment = ibl; scene.background = ibl;
+scene.environment = ibl;
+
+// Der EXR ist als Lichtquelle gedacht, nicht als Bild: als Hintergrund ist
+// er eine fast weisse Flaeche. Die Beleuchtung bleibt bei ihm, zu sehen
+// gibt es aber einen echten Himmel, dessen Sonne dort steht, wo die
+// Sonne der Szene steht — sonst kaeme das Licht aus der falschen Ecke.
+const himmel = new Sky();
+himmel.scale.setScalar(20000);
+Object.assign(himmel.material.uniforms, {
+  turbidity:       { value: 2.2 },
+  rayleigh:        { value: 1.1 },
+  mieCoefficient:  { value: 0.004 },
+  mieDirectionalG: { value: 0.8 },
+});
+scene.add(himmel);
 umgebung.dispose(); pmrem.dispose();
 befund.exrMs = Math.round(performance.now() - t0);
 
@@ -114,6 +130,20 @@ if (sonne) {
 }
 
 const meta = await (await fetch('./villa/villa_metadata.json')).json();
+
+const sonnenDaten = meta.lights.find(l => l.name === 'NK_Sun');
+if (sonnenDaten) {
+  // forward zeigt, wohin das Licht faellt; die Sonne steht entgegengesetzt.
+  himmel.material.uniforms.sunPosition.value
+    .fromArray(sonnenDaten.forward).negate().normalize();
+}
+
+// Die Texturen des Exports sind ein Bake-Atlas des prozeduralen Blender-
+// Materials. Hier kommen stattdessen die kachelbaren Saetze aus den
+// eigenen Werkzeugen, ueber die Weltlage projiziert.
+const stand_mat = Mat.anwenden(gltf.scene);
+befund.ersetzt = stand_mat.ersetzt;
+befund.nochBake = stand_mat.gelassen;
 const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
 const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
 
