@@ -10,10 +10,14 @@ import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader }     from 'three/addons/loaders/EXRLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky }           from 'three/addons/objects/Sky.js';
-import * as Mat          from '/assets/js/villa/villa-materialien.js';
-import { XrSzene }       from '/assets/js/villa/villa-xr.js';
-import * as Garten       from '/assets/js/villa/villa-garten.js';
-import { Bauteilfilter } from '/assets/js/villa/villa-software.js';
+
+const VERSION = new URL(import.meta.url).searchParams.get('v') || '';
+const mitVersion = (p) => p + (VERSION ? '?v=' + VERSION : '');
+const Mat = await import(mitVersion('/assets/js/villa/villa-materialien.js'));
+const { XrSzene } = await import(mitVersion('/assets/js/villa/villa-xr.js'));
+const { Bauteilfilter } = await import(mitVersion('/assets/js/villa/villa-software.js'));
+
+
 
 // Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
 // ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben

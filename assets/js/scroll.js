@@ -204,3 +204,11 @@
   addEventListener('load', schedule);
   frame();
 })();
+
+/* Der Scroll-Hinweis verschwindet, sobald jemand wirklich gescrollt hat. */
+addEventListener('scroll', function weg() {
+  if (scrollY > 40) {
+    document.body.classList.add('gescrollt');
+    removeEventListener('scroll', weg);
+  }
+}, { passive: true });

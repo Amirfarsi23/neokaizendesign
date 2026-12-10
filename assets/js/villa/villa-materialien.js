@@ -417,18 +417,36 @@ export function wasserBeleben(wurzel) {
     if (!/water|Wasser/i.test(name)) return;
 
     const alt = o.material;
+    const wanne = /HotTub/i.test(o.name);
+    // Die Beckentiefe steht in den Metadaten; ohne sie faerbt sich nichts.
+    const tief = wanne ? 0.82 : 1.4;
+
+    // Der Export gibt dem Whirlpool eine eigene Wasserfarbe und laesst nur
+    // gut ein Drittel Licht hindurch — darum sieht er aus wie Wasser. Das
+    // Becken bekam dagegen fast weisses, voll durchlaessiges Material und
+    // damit das Aussehen einer Glasscheibe. Es bekommt hier dieselbe
+    // Behandlung: eine eigene Farbe und weniger Durchlass, damit man einen
+    // Koerper Wasser sieht statt einer Scheibe darueber.
+    const farbe = wanne ? alt.color.clone() : new THREE.Color(0.10, 0.42, 0.48);
+    const durch = wanne ? (alt.transmission ?? .37) : 0.62;
     const m = new THREE.MeshPhysicalMaterial({
-      color: alt.color.clone(),
-      // Zwei Lagen derselben Welle, gegenlaeufig und verschieden gross —
-      // eine allein sieht aus wie ein Foerderband.
+      color: farbe,
       normalMap: welle.clone(),
-      normalScale: new THREE.Vector2(.32, .32),
-      roughness: 0.06,
+      // Deutlich staerker als zuvor: bei .32 fing die Oberflaeche kaum
+      // Licht und blieb eine dunkle Scheibe.
+      normalScale: new THREE.Vector2(.85, .85),
+      roughness: 0.035,
       metalness: 0,
-      transmission: alt.transmission ?? 1,
+      transmission: durch,
       ior: alt.ior ?? 1.333,
-      thickness: 0.6,
-      envMapIntensity: 1.2,
+      // Tiefe statt eines festen Werts: so viel Wasser steht wirklich
+      // darin, und so weit faerbt es.
+      thickness: tief,
+      attenuationColor: new THREE.Color(0.26, 0.72, 0.74),
+      attenuationDistance: tief * 1.6,
+      envMapIntensity: 2.0,
+      clearcoat: 1,
+      clearcoatRoughness: 0.02,
       transparent: true,
       side: THREE.FrontSide,
     });
@@ -436,9 +454,21 @@ export function wasserBeleben(wurzel) {
     m.normalMap.wrapS = m.normalMap.wrapT = THREE.RepeatWrapping;
     // Das Becken ist 14 m lang und 3,4 m breit: die Kachel soll etwa
     // meterweise sitzen, sonst wird die Welle zum Teppichmuster.
+    // Gleicher Massstab in beide Richtungen, sonst werden die Wellen
+    // gezerrt: beim 14 x 3,4 m langen Becken war eine Welle viermal so
+    // lang wie breit, und gezerrte Wellen sehen nach Stoff aus, nicht
+    // nach Wasser. Eine Kachel je 2,2 m.
     const k = new THREE.Box3().setFromObject(o), g = new THREE.Vector3(); k.getSize(g);
-    m.normalMap.repeat.set(Math.max(2, g.x / 3), Math.max(2, g.z / 3));
+    m.normalMap.repeat.set(Math.max(1.5, g.x / 2.2), Math.max(1.5, g.z / 2.2));
     m.normalMap.needsUpdate = true;
+
+    // Eine zweite Wellenlage, gegenlaeufig und anders gross, ueber den
+    // Klarlack. Eine Lage allein zieht sichtbar in eine Richtung.
+    m.clearcoatNormalMap = welle.clone();
+    m.clearcoatNormalMap.wrapS = m.clearcoatNormalMap.wrapT = THREE.RepeatWrapping;
+    m.clearcoatNormalMap.repeat.set(m.normalMap.repeat.x * 1.7, m.normalMap.repeat.y * 1.7);
+    m.clearcoatNormalScale = new THREE.Vector2(.4, .4);
+    m.clearcoatNormalMap.needsUpdate = true;
 
     o.material = m;
     becken.push(m);
@@ -448,7 +478,10 @@ export function wasserBeleben(wurzel) {
   // gewaehlt, damit sich das Muster nicht sichtbar wiederholt.
   return (t) => {
     for (const m of becken) {
-      m.normalMap.offset.set(t * 0.013, t * 0.019);
+      // Schraeg und langsam. Teilerfremde Geschwindigkeiten, damit sich
+      // das Muster nicht sichtbar wiederholt.
+      m.normalMap.offset.set(t * 0.017, t * 0.011);
+      if (m.clearcoatNormalMap) m.clearcoatNormalMap.offset.set(-t * 0.009, t * 0.014);
     }
     return becken.length;
   };

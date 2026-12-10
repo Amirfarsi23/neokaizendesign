@@ -226,3 +226,28 @@
 @media (hover: hover) and (pointer: fine) {
   #navmenu a:hover { color: var(--gold, #D5B48A); }
 }
+
+/* Der Hinweis, dass die Sequenz am Scrollen hängt.
+   Er steht unter dem Menü, wo die Seite sonst nur schwarz ist, und geht
+   beim ersten Scrollen weg — er hat dann seine Arbeit getan. */
+#scroll-hinweis{position:fixed;z-index:6;left:50%;translate:-50% 0;
+  top:clamp(8rem,22vh,13rem);
+  display:grid;justify-items:center;gap:.5rem;
+  color:#9EA5AD;pointer-events:none;
+  font:600 .64rem/1 Inter,system-ui,sans-serif;
+  letter-spacing:.24em;text-transform:uppercase;
+  transition:opacity .5s ease}
+#scroll-hinweis svg{opacity:.8}
+/* Der Punkt im Rad wandert nach unten und fängt von vorn an — dieselbe
+   Bewegung, die der Besucher machen soll. */
+#scroll-hinweis .rad{animation:rad 1.9s ease-in-out infinite}
+@keyframes rad{
+  0%{transform:translateY(0);opacity:0}
+  28%{opacity:1}
+  70%{transform:translateY(7px);opacity:0}
+  100%{transform:translateY(7px);opacity:0}
+}
+body.gescrollt #scroll-hinweis{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  #scroll-hinweis .rad{animation:none;opacity:1}
+}
