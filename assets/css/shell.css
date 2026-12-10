@@ -867,3 +867,19 @@ html.is-leaving #page-fade {
   .hero-standbild{transition:none}
   .leistung,.hero-tuer{transition:none}
 }
+
+/* Auf einem hohen, schmalen Schirm nimmt der Textblock die halbe Höhe ein
+   und liegt damit mitten im Bild statt an seinem dunklen Rand. Der
+   Verlauf allein reicht dort nicht — der Text bekommt seine eigene
+   Unterlage, damit er lesbar bleibt, egal was die Kamera gerade zeigt. */
+@media (max-width:860px){
+  .villa-hero::after{
+    background:linear-gradient(to top,
+      #0b0d10f2 0%, #0b0d10e0 34%, #0b0d1099 54%, #0b0d1000 76%),
+      linear-gradient(to bottom, #0b0d1080 0%, #0b0d1000 18%)}
+  .hero-wort{
+    padding:.9rem 1rem 1rem;margin-left:-1rem;margin-right:-1rem;
+    border-radius:var(--radius-xs,12px);
+    background:linear-gradient(to bottom,#0b0d1000,#0b0d10cc 22%,#0b0d10e6)}
+  .hero-wort .gate-sub{color:#b4bac1}
+}
