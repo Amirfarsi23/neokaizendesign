@@ -1,8 +1,8 @@
 {# Geteilte Fußzeile für alle Seiten, die base.html verwenden.
    Impressum und Datenschutz gehören nach §5 DDG auf jede öffentliche
    Seite — sie stehen deshalb hier und nicht nur auf der Startseite.
-   Solange site.legal.ready false ist, tragen die beiden Zielseiten
-   noindex und einen sichtbaren Hinweis, dass Angaben fehlen. #}
+   Jede der beiden hat ihren eigenen Schalter: verlinkt wird nur, was
+   der Bau auch erzeugt hat. #}
 <footer class="site-footer">
   <div class="foot-wrap">
 
@@ -31,12 +31,19 @@
       </ul>
     </div>
 
-    {% if site.legal.ready %}
+    {% if site.legal.impressum_ready or site.legal.datenschutz_ready %}
     <nav class="foot-col" aria-label="Rechtliches">
       <h2 class="foot-head">Rechtliches</h2>
       <ul>
+        {# Jede Seite wird einzeln verlinkt, sobald ihre eigenen Angaben
+           stehen. Ein Link auf eine Seite, die der Bau uebersprungen hat,
+           waere ein Verweis ins Leere. #}
+        {% if site.legal.impressum_ready %}
         <li><a href="/{{ site.legal.impressum_href }}">Impressum</a></li>
+        {% endif %}
+        {% if site.legal.datenschutz_ready %}
         <li><a href="/{{ site.legal.datenschutz_href }}">Datenschutz</a></li>
+        {% endif %}
       </ul>
     </nav>
     {% endif %}

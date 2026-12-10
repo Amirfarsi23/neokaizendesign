@@ -245,8 +245,9 @@
     "notice": "Die gezeigten Anwendungen dienen ausschließlich der Veranschaulichung und dem Test technischer Möglichkeiten. Sie sind keine standardisierten Kaufprodukte. Bei individuellen Kundenprojekten werden Funktionsumfang, Gestaltung, technische Umsetzung und Qualitätsniveau auf die konkreten Anforderungen abgestimmt."
   },
   "legal": {
-    "ready": false,
     "impressum_href": "impressum/",
-    "datenschutz_href": "datenschutz/"
+    "datenschutz_href": "datenschutz/",
+    "impressum_ready": true,
+    "datenschutz_ready": false
   }
 }

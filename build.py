@@ -340,7 +340,14 @@ def build():
         default=0,
     ))
 
-    legal_ready = bool(site.get("legal", {}).get("ready"))
+    # Jede Rechtsseite hat ihren eigenen Schalter. Das Impressum kann
+    # fertig sein, waehrend die Datenschutzerklaerung noch Angaben
+    # braucht. `ready` bleibt als gemeinsamer Rueckfallwert gueltig.
+    _recht = site.get("legal", {})
+    _beide = bool(_recht.get("ready"))
+    impressum_ready   = bool(_recht.get("impressum_ready", _beide))
+    datenschutz_ready = bool(_recht.get("datenschutz_ready", _beide))
+    legal_ready = impressum_ready and datenschutz_ready
     common = dict(asset_v=stamp, site=site, services=services,
                   projects=projects, videos=videos, year=date.today().year)
 
@@ -401,13 +408,13 @@ def build():
              h1="Kontakt und Projektanfrage"),
 
         dict(path="impressum/",  out="impressum/index.html", template="legal.html", legal=True,
-             nav=None, noindex=not legal_ready,
+             nav=None, noindex=not impressum_ready, bereit=impressum_ready,
              title="Impressum | neoKaizen Design",
              description="Impressum und Anbieterkennzeichnung.",
              heading=legal["impressum"]["heading"], blocks=legal["impressum"]["blocks"]),
 
         dict(path="datenschutz/", out="datenschutz/index.html", template="legal.html", legal=True,
-             nav=None, noindex=not legal_ready,
+             nav=None, noindex=not datenschutz_ready, bereit=datenschutz_ready,
              title="Datenschutzerklärung | neoKaizen Design",
              description="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
              heading=legal["datenschutz"]["heading"], blocks=legal["datenschutz"]["blocks"]),
@@ -420,7 +427,7 @@ def build():
         # Eine Rechtsseite mit [ ]-Lücken darf nicht ins Netz. Solange
         # legal.ready false ist, entsteht sie gar nicht erst — und die
         # Fusszeile verlinkt sie auch nicht (siehe partials/footer.html).
-        if page.get("legal") and not legal_ready:
+        if page.get("legal") and not page.get("bereit", legal_ready):
             print(f"  · {page['path']:<14} uebersprungen — Angaben fehlen")
             continue
         write_page(env, page["template"], page["out"],
@@ -451,10 +458,13 @@ def build():
     if missing:
         print(f"\n  i  Noch ohne Bewegtbild (Standbild wird gezeigt): {', '.join(missing)}")
     if not legal_ready:
-        print("\n  !  Impressum und Datenschutz sind NICHT ausgefuellt.")
-        print("     Beide Seiten tragen noindex und fehlen in der sitemap.")
-        print("     Vor einer Veroeffentlichung: data/legal.json fuellen,")
-        print("     danach in data/site.json legal.ready auf true setzen.")
+        fehlt = [n for n, ok in (("Impressum", impressum_ready),
+                                 ("Datenschutz", datenschutz_ready)) if not ok]
+        print("\n  !  " + " und ".join(fehlt) + " nicht veroeffentlicht.")
+        print("     Wird nicht erzeugt, nicht verlinkt und fehlt in der")
+        print("     sitemap, solange Angaben offen sind. Zum Freigeben:")
+        print("     data/legal.json fuellen, dann in data/site.json den")
+        print("     passenden Schalter auf true setzen.")
 
 
 def watched_files():

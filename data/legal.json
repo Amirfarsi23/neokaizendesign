@@ -5,66 +5,46 @@
       {
         "h": "Angaben gemäß § 5 DDG",
         "lines": [
-          "[ Vollständige Firmierung, wie sie im Register bzw. in der Gewerbeanmeldung steht ]",
-          "[ Straße und Hausnummer ]",
-          "[ PLZ und Ort ]",
+          "NeoKaizen Design",
+          "Inhaber: Amirhossein Farsinejad",
+          "Fischergasse 3",
+          "84307 Eggenfelden",
           "Deutschland"
         ]
       },
       {
         "h": "Vertreten durch",
         "lines": [
-          "[ Vor- und Nachname der vertretungsberechtigten Person ]"
+          "Amirhossein Farsinejad"
         ]
       },
       {
         "h": "Kontakt",
         "lines": [
           "E-Mail: info@neokaizendesign.com",
-          "[ Telefonnummer — nach § 5 DDG ist ein zweiter, unmittelbarer Kontaktweg neben der E-Mail erforderlich ]"
-        ]
-      },
-      {
-        "h": "Registereintrag",
-        "lines": [
-          "[ Registergericht und Registernummer — entfällt bei einem nicht eingetragenen Einzelunternehmen ]"
-        ]
-      },
-      {
-        "h": "Umsatzsteuer-Identifikationsnummer",
-        "lines": [
-          "[ USt-IdNr. nach § 27 a UStG — entfällt bei Kleinunternehmerregelung ]"
-        ]
-      },
-      {
-        "h": "Berufsbezeichnung und berufsrechtliche Regelungen",
-        "lines": [
-          "[ Nur auszufüllen, falls eine geschützte Berufsbezeichnung geführt wird, z. B. Ingenieur oder Architekt — dann mit zuständiger Kammer, verleihendem Staat und Fundstelle der Regelungen ]"
+          "Telefon: +49 1590 6158817"
         ]
       },
       {
         "h": "Verantwortlich für den Inhalt",
         "lines": [
-          "[ Name und Anschrift der verantwortlichen Person ]"
-        ]
-      },
-      {
-        "h": "Hinweis",
-        "lines": [
-          "Diese Seite wurde technisch vorbereitet, aber inhaltlich noch nicht ausgefüllt und nicht rechtlich geprüft. Die Angaben sind vor der Veröffentlichung durch den Inhaber zu ergänzen und zu prüfen."
+          "Amirhossein Farsinejad",
+          "Fischergasse 3",
+          "84307 Eggenfelden"
         ]
       }
     ]
   },
-
   "datenschutz": {
     "heading": "Datenschutzerklärung",
     "blocks": [
       {
         "h": "Verantwortlicher",
         "lines": [
-          "[ Name, Anschrift und E-Mail-Adresse der verantwortlichen Stelle gemäß Art. 4 Nr. 7 DSGVO ]",
-          "[ Falls benannt: Kontaktdaten des Datenschutzbeauftragten ]"
+          "NeoKaizen Design, Inhaber: Amirhossein Farsinejad",
+          "Fischergasse 3",
+          "84307 Eggenfelden, Deutschland",
+          "E-Mail: info@neokaizendesign.com"
         ]
       },
       {
@@ -104,7 +84,10 @@
       {
         "h": "Ihre Rechte",
         "lines": [
-          "[ Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde — mit Nennung der zuständigen Aufsichtsbehörde. ]"
+          "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.",
+          "Zuständige Aufsichtsbehörde:",
+          "Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)",
+          "Promenade 18, 91522 Ansbach"
         ]
       },
       {
