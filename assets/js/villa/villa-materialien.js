@@ -209,7 +209,7 @@ const E = '/tools/eicha-kuchl/assets/textures';
 // nicht quadratisch. werkzeug/nahtlos.py schneidet den Rand weg und zieht
 // die Naht zusammen; der Kantensprung sank dabei von 38 auf 15 (Stein),
 // von 12 auf 0,6 (Beton) und von 10 auf 2,4 (Holz).
-const T = '/pilot/texturen';
+const T = '/assets/villa/texturen';
 
 
 /* Welches Material des Exports bekommt welchen Satz.

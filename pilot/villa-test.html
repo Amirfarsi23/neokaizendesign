@@ -30,7 +30,7 @@
     border:1px solid #4DB6AC66;border-radius:8px;padding:.2rem .7rem}
   button:hover{border-color:#4DB6AC}
 </style>
-<link rel="stylesheet" href="./villa-xr.css">
+<link rel="stylesheet" href="/assets/css/villa.css">
 </head>
 <body>
 
@@ -66,10 +66,10 @@ import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader }     from 'three/addons/loaders/EXRLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky }           from 'three/addons/objects/Sky.js';
-import * as Mat          from './villa-materialien.js';
-import { XrSzene }       from './villa-xr.js';
-import * as Garten       from './villa-garten.js';
-import { Bauteilfilter } from './villa-software.js';
+import * as Mat          from '/assets/js/villa/villa-materialien.js';
+import { XrSzene }       from '/assets/js/villa/villa-xr.js';
+import * as Garten       from '/assets/js/villa/villa-garten.js';
+import { Bauteilfilter } from '/assets/js/villa/villa-software.js';
 
 // Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
 // ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben
@@ -100,7 +100,7 @@ const scene = new THREE.Scene();
 const uhr = new THREE.Clock();
 
 const t0 = performance.now();
-const umgebung = await new EXRLoader().loadAsync('./villa/environment.exr');
+const umgebung = await new EXRLoader().loadAsync('/assets/villa/environment.exr');
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ibl = pmrem.fromEquirectangular(umgebung).texture;
 scene.environment = ibl;
@@ -135,7 +135,7 @@ const draco = new DRACOLoader().setDecoderPath(
 // Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon
 // zaehlt jedes Megabyte und jede Textur im Speicher.
 const modell = klein ? 'villa_mobile.glb' : 'villa.glb';
-const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('./villa/' + modell);
+const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/assets/villa/' + modell);
 befund.modell = modell;
 befund.glbMs = Math.round(performance.now() - t1);
 scene.add(gltf.scene);
@@ -164,7 +164,7 @@ if (sonne) {
   sonne.shadow.bias = -0.0008;
 }
 
-const meta = await (await fetch('./villa/villa_metadata.json')).json();
+const meta = await (await fetch('/assets/villa/villa_metadata.json')).json();
 
 const sonnenDaten = meta.lights.find(l => l.name === 'NK_Sun');
 if (sonnenDaten) {
@@ -272,7 +272,7 @@ const xr = new XrSzene({ scene, kamera, renderer, himmel, steuerung });
 // Netzes zu seiner Bauteilgruppe liegt im Export bereit — daraus wird der
 // Bauteilfilter, ohne etwas zu erfinden.
 const filter = new Bauteilfilter({
-  scene, zuordnung: (await (await fetch('./villa/villa_metadata.json')).json()).objectMapping });
+  scene, zuordnung: (await (await fetch('/assets/villa/villa_metadata.json')).json()).objectMapping });
 befund.bauteile = filter.bestand();
 
 // Dieselben Fassadenmaterialien, die auch der Regler in der Brille kennt.

@@ -1,29 +1,98 @@
 {% extends "base.html" %}
 {% block content %}
 
-{# Die Startseite ist ein Eingang und sonst nichts. Drei Filme, drei
-   Namen, drei Ziele — wer hierherkommt, soll sehen, worum es geht, und
-   sich entscheiden. Alles Weitere steht hinter den Tafeln: die
-   XR-Sequenz unter /xr/, die Projekte unter /visualisierung/, die
-   Werkzeuge unter /software/. Über uns steht auf der Beratungsseite. #}
-<main id="page" class="page-gate">
+{# Die Startseite.
 
-<section class="hero-gate">
-  <div class="section-wrap">
-    <div class="gate-intro reveal">
+   Oben steht die Villa, und sie ist nicht Dekoration: die drei Türen
+   fahren die Kamera an die Stelle, die zum jeweiligen Dienst gehört, und
+   die vier Beratungsschritte in der Ecke sind vier Zustände desselben
+   Hauses — der Ort vor dem Bau, die Bauteile, die Varianten, das fertige
+   Haus. Wer sie durchgeht, sieht den Ablauf, statt ihn zu lesen.
+
+   Darunter steht alles noch einmal in Text und Bild. Das ist kein Doppel
+   aus Bequemlichkeit: auf dem Telefon gibt es kein Hover, acht Megabyte
+   brauchen ihre Zeit, und WebGL kann ausfallen. Was oben nur im
+   Zusammenspiel zu sehen ist, muss unten auch so dastehen.
+
+   Das Hauptmenü oben bleibt unangetastet — es ist der verlässliche Weg
+   in jeden Bereich, die Türen hier sind der zweite. #}
+
+<main id="page" class="page-villa">
+
+<section class="villa-hero" id="villa-hero" aria-label="Beispielprojekt Alpenvilla">
+
+  {# Steht sofort da und weicht erst, wenn die Szene wirklich zeichnet.
+     Fällt WebGL aus, bleibt es stehen und die Seite trägt trotzdem. #}
+  <img class="hero-standbild" src="/assets/img/villa/hero.webp"
+       srcset="/assets/img/villa/hero-klein.webp 640w,
+               /assets/img/villa/hero.webp 1280w"
+       sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
+  <canvas class="hero-leinwand" aria-hidden="true"></canvas>
+
+  <div class="hero-inhalt">
+    <div class="hero-wort reveal">
       <h2 class="gate-head">{{ site.home.headline }}</h2>
       <p class="gate-sub">{{ site.home.intro }}</p>
     </div>
 
-    <div class="portal-row reveal">
+    <nav class="hero-tueren" aria-label="Unsere drei Bereiche">
       {%- for portal in site.portals %}
-      {% set first = loop.first %}{% include "partials/portal.html" %}
+      <a class="hero-tuer" href="/{{ portal.href }}" data-tuer="{{ portal.id }}">
+        <span class="tuer-titel">{{ portal.title }}</span>
+        <span class="tuer-sub">{{ portal.desc }}</span>
+      </a>
+      {%- endfor %}
+    </nav>
+  </div>
+
+  <div class="hero-schritte">
+    <span class="schritte-kopf">{{ site.consult.kicker | default('Beratung') }}</span>
+    <ol>
+      {%- for s in site.consult.general.steps %}
+      <li>
+        <button type="button" data-schritt="{{ loop.index0 }}" aria-expanded="false">
+          <i aria-hidden="true">{{ "%02d"|format(loop.index) }}</i><span>{{ s.k }}</span>
+        </button>
+        <p class="schritt-text">{{ s.v }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="leistungen">
+  <div class="section-wrap">
+    <h2 class="abschnitt-kopf reveal">Drei Bereiche, ein Ansatz.</h2>
+    <div class="leistung-reihe reveal">
+      {%- for portal in site.portals %}
+      <article class="leistung">
+        <span class="leistung-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+        <h3><a href="/{{ portal.href }}">{{ portal.title }}</a></h3>
+        <p>{{ portal.desc }}</p>
+        <span class="leistung-mehr">{{ portal.cta | default('Mehr dazu') }}
+          <span aria-hidden="true">↗</span></span>
+      </article>
       {%- endfor %}
     </div>
   </div>
 </section>
 
+{% include "partials/demos.html" %}
+
 {% include "partials/consult.html" %}
 
 </main>
+
+{# Nur auf dieser Seite: die Landkarte für den Namen "three". Geladen wird
+   erst durch hero-start.js, und auch das erst, wenn der Kopf im Bild ist. #}
+<script type="importmap">
+{
+  "imports": {
+    "three": "/assets/vendor/three/build/three.module.js",
+    "three/addons/": "/assets/vendor/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="/assets/js/villa/hero-start.js?v={{ asset_v }}"></script>
+
 {% endblock %}
