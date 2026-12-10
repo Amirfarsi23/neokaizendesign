@@ -33,13 +33,11 @@ async function starte() {
 
   let szene = null;
 
-  // Erst laden, wenn der Kopf zu sehen ist.
-  await new Promise((fertig) => {
-    const w = new IntersectionObserver((e) => {
-      if (e.some(x => x.isIntersecting)) { w.disconnect(); fertig(); }
-    }, { rootMargin: '200px' });
-    w.observe(kopf);
-  });
+  // Kein Warten auf Sichtbarkeit mehr. Der Kopf steht ganz oben und ist
+  // immer im Bild; der Beobachter brachte nichts ein und konnte alles
+  // kosten: meldet sein erster Aufruf "nicht im Bild", weil die Seite
+  // noch nicht fertig gesetzt ist, und scrollt dann niemand, kommt nie
+  // ein zweiter — und das Standbild bleibt für immer stehen.
 
   try {
     // Die eigene Versionsnummer weitergeben. hero.js wird dynamisch

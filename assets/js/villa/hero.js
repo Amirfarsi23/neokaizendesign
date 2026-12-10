@@ -67,15 +67,20 @@ export async function villaHero(wurzel) {
   const klein = Math.min(innerWidth, innerHeight) < 640
              || matchMedia('(pointer: coarse)').matches;
 
+  // Eigene Leinwand statt der aus dem Markup, und setSize mit
+  // Stilanpassung — genauso wie im Piloten, der nachweislich läuft.
+  // Je weniger hier anders ist, desto weniger kann anders schiefgehen.
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: leinwand, antialias: !klein,
+    renderer = new THREE.WebGLRenderer({ antialias: !klein,
                                          powerPreference: 'high-performance' });
   } catch (e) {
     return null;                 // kein WebGL: das Standbild bleibt stehen
   }
+  renderer.domElement.className = 'hero-leinwand';
+  leinwand.replaceWith(renderer.domElement);
   renderer.setPixelRatio(Math.min(devicePixelRatio, klein ? 1.5 : 2));
-  renderer.setSize(wurzel.clientWidth, wurzel.clientHeight, false);
+  renderer.setSize(wurzel.clientWidth, wurzel.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.55;
   renderer.shadowMap.enabled = !klein;
@@ -149,7 +154,7 @@ export async function villaHero(wurzel) {
   kamera.position.fromArray(TUEREN.visualization.auge);
   blickfeld();
 
-  const steuerung = new OrbitControls(kamera, leinwand);
+  const steuerung = new OrbitControls(kamera, renderer.domElement);
   steuerung.target.fromArray(TUEREN.visualization.ziel);
   steuerung.enableDamping = true; steuerung.dampingFactor = 0.06;
   steuerung.minDistance = 16; steuerung.maxDistance = 85;
@@ -243,7 +248,7 @@ export async function villaHero(wurzel) {
   };
 
   addEventListener('resize', () => {
-    renderer.setSize(wurzel.clientWidth, wurzel.clientHeight, false);
+    renderer.setSize(wurzel.clientWidth, wurzel.clientHeight);
     blickfeld();
   });
 
