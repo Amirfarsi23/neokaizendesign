@@ -22,7 +22,10 @@ import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader }     from 'three/addons/loaders/EXRLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky }           from 'three/addons/objects/Sky.js';
-import * as Mat          from './villa-materialien.js';
+// Nicht statisch: ein fester Import kann keine Versionsnummer tragen,
+// und dann liefert der Browser die Fassung von damals, solange der Pfad
+// derselbe bleibt. Geladen wird gleich beim Start von villaHero().
+let Mat;
 
 const ORT = '/assets/villa';
 const LUMEN_JE_WATT = 683;        // siehe villa-materialien.js
@@ -51,6 +54,9 @@ const SCHRITTE = [
 ];
 
 export async function villaHero(wurzel) {
+  const v = new URL(import.meta.url).searchParams.get('v') || '';
+  Mat = await import('./villa-materialien.js' + (v ? '?v=' + v : ''));
+
   const leinwand = wurzel.querySelector('canvas');
   const standbild = wurzel.querySelector('.hero-standbild');
   if (!leinwand) return null;
@@ -75,6 +81,7 @@ export async function villaHero(wurzel) {
   renderer.shadowMap.enabled = !klein;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  wurzel.dataset.stand = 'renderer';
   const scene = new THREE.Scene();
   const uhr = new THREE.Clock();
 
@@ -85,6 +92,7 @@ export async function villaHero(wurzel) {
   scene.environmentIntensity = 0.3;
   umgebung.dispose(); pmrem.dispose();
 
+  wurzel.dataset.stand = 'exr';
   const himmel = new Sky();
   himmel.scale.setScalar(20000);
   Object.assign(himmel.material.uniforms, {
@@ -99,6 +107,7 @@ export async function villaHero(wurzel) {
     .loadAsync(`${ORT}/${klein ? 'villa_mobile.glb' : 'villa.glb'}`);
   scene.add(gltf.scene);
 
+  wurzel.dataset.stand = 'glb';
   gltf.scene.traverse(o => {
     if (o.isLight) o.intensity /= LUMEN_JE_WATT;
     if (o.isMesh) { o.castShadow = !klein; o.receiveShadow = !klein; }
@@ -117,6 +126,7 @@ export async function villaHero(wurzel) {
   if (sonneDaten) himmel.material.uniforms.sunPosition.value
     .fromArray(sonneDaten.forward).negate().normalize();
 
+  wurzel.dataset.stand = 'meta';
   Mat.anwenden(gltf.scene);
   const wasser = Mat.wasserBeleben(gltf.scene);
   Mat.fleckStaerke(0.62);
@@ -238,7 +248,9 @@ export async function villaHero(wurzel) {
   });
 
   // Erst uebersetzen, dann aufblenden: sonst ruckelt das erste Bild sichtbar.
+  wurzel.dataset.stand = 'uebersetzen';
   await renderer.compileAsync(scene, kamera);
+  wurzel.dataset.stand = 'uebersetzt';
 
   let bilder = 0;
   renderer.setAnimationLoop(() => {

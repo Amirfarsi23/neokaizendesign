@@ -42,11 +42,16 @@ async function starte() {
   });
 
   try {
-    const { villaHero } = await import('./hero.js');
+    // Die eigene Versionsnummer weitergeben. hero.js wird dynamisch
+    // geladen und traegt sonst keine — der Browser liefert dann ewig
+    // die Fassung von damals.
+    const v = new URL(import.meta.url).searchParams.get('v') || '';
+    const { villaHero } = await import('./hero.js' + (v ? '?v=' + v : ''));
     szene = await villaHero(kopf);
   } catch (e) {
     // Kein WebGL, kein Netz, kein Speicher: das Standbild trägt die Seite.
-    console.warn('Villa nicht geladen:', e.message);
+    console.warn('Villa nicht geladen:', e);
+    kopf.dataset.fehler = e.message || String(e);
     return;
   }
   if (!szene) return;
