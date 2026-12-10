@@ -82,7 +82,13 @@ const stand = document.getElementById('stand');
 const befund = {}; window.befund = befund;
 
 const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Auf dem Telefon kostet jedes Bild viermal so viel wie auf dem Rechner,
+// weil dort oft das doppelte Pixelverhaeltnis anliegt — 375 x 812 werden
+// dann 750 x 1624, also 1,2 Megapixel auf einer Handy-GPU. 1,5 reicht
+// voellig; das Auge sieht den Unterschied auf dieser Groesse nicht.
+const klein = Math.min(innerWidth, innerHeight) < 640
+           || matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, klein ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.55;
@@ -124,7 +130,13 @@ befund.exrMs = Math.round(performance.now() - t0);
 const t1 = performance.now();
 const draco = new DRACOLoader().setDecoderPath(
   'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
-const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('./villa/villa.glb');
+// Der Export bringt zwei Fassungen mit: 8,0 MB und 2,8 MB. Sie haben
+// dieselben 149 Netzknoten und dieselben Namen; verkleinert wurden nur
+// Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon
+// zaehlt jedes Megabyte und jede Textur im Speicher.
+const modell = klein ? 'villa_mobile.glb' : 'villa.glb';
+const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('./villa/' + modell);
+befund.modell = modell;
 befund.glbMs = Math.round(performance.now() - t1);
 scene.add(gltf.scene);
 
@@ -278,6 +290,11 @@ befund.fassadenMaterialien = filter.fassade([...fassade]);
 // Schnee geht an alle dreifach projizierten Shader zugleich; nur die nach
 // oben gerichteten Flaechen nehmen ihn an.
 xr.schneeSetzen = (v) => Mat.schnee(v);
+
+// Der Hang hinter der Terrasse brannte im flachen Licht weiss aus. Dort
+// liegt von Anfang an ein duenner Schnee — nicht viel, aber genug, dass
+// die Flaeche etwas traegt.
+befund.schneefleck = Mat.fleckStaerke(0.62);
 
 // Was durch das Tablet sichtbar wird und sonst nicht: Hinweise an Bauteilen,
 // an echten Punkten des Modells aufgehaengt.

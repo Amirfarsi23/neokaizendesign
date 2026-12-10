@@ -153,3 +153,17 @@ body:has(.sw-regler.an) .weiterlesen{bottom:calc(var(--leiste-unten, 8rem) + 3.9
 .sw-notiztext{font-style:normal;color:#9EA5AD;font-size:10.5px;max-width:30ch}
 .sw-wert i{color:#6b7279;font-style:normal;padding:0 .1rem}
 .sw-wert b{color:#4DB6AC;font-weight:600}
+
+/* Die Statuszeile ist ein Messwerkzeug, kein Teil der Gestaltung. Auf dem
+   Telefon nimmt sie drei Zeilen und schiebt sich unter die Tuerleiste —
+   dort verschwindet sie. */
+@media (max-width:620px){
+  #stand{font-size:10px;padding:.35rem .6rem;gap:.5rem;
+    max-height:2.6em;overflow:hidden}
+  #stand span:nth-of-type(1){display:none}
+  #hinweis{font-size:.68rem;padding:.4rem .7rem}
+  .tueren{bottom:calc(env(safe-area-inset-bottom, 0px) + .7rem)}
+}
+@media (max-width:420px){
+  #stand{display:none}
+}

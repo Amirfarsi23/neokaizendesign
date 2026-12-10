@@ -70,6 +70,33 @@ const shaderListe = [];
  * ein. Nur die Landschaft ringsum. */
 export const SCHNEEFLAECHEN = new Set(['Terrain_Alpine']);
 
+/* Der Hang gleich hinter der Terrasse. Die gebaute Plattform endet bei
+ * x 20.5, das Glasgelaender steht auf dieser Kante — die Wiese dahinter
+ * ist die Flaeche, die im flachen Abendlicht weiss ausbrennt. Dort liegt
+ * dauerhaft ein duenner Schnee, der dieselbe Flaeche traegt, statt sie
+ * dem Licht zu ueberlassen. Rund statt rechteckig, mit weichem Rand:
+ * Schnee hat keine geraden Kanten. */
+const FLECK = { x: 33, z: 4, r: 21, weich: 13 };
+
+// Der gewuenschte Wert wird gemerkt, nicht nur einmal gesetzt: Shader
+// werden erst beim ersten Zeichnen uebersetzt, und compileAsync legt
+// weitere an. Wer spaeter dazukommt, holt ihn sich hier ab.
+let fleckWunsch = 0;
+
+function fleckAnwenden(shader, material) {
+  if (!shader.uniforms.uFleckStaerke) return false;
+  const nimmt = SCHNEEFLAECHEN.has((material.name || '').replace(/ Web$/, ''));
+  shader.uniforms.uFleckStaerke.value = nimmt ? fleckWunsch : 0;
+  return nimmt;
+}
+
+export function fleckStaerke(wieviel) {
+  fleckWunsch = wieviel;
+  let n = 0;
+  for (const { shader, material } of shaderListe) if (fleckAnwenden(shader, material)) n++;
+  return n;
+}
+
 /* Innerhalb dieser Flaechen liegt der Schnee dort, wo sie nach oben zeigen.
  * Die Weltnormale steht im Shader schon fuer die drei Projektionen bereit,
  * also kostet das nichts extra. */
@@ -89,7 +116,12 @@ function dreiflachMachen(material, skala, normalStaerke) {
     shader.uniforms.uSkala = { value: skala };
     shader.uniforms.uNormStaerke = { value: normalStaerke };
     shader.uniforms.uSchnee = { value: 0 };
+    // Der dauerhafte Fleck: Mitte in xz, Halbmesser, Weichheit des Randes,
+    // Staerke. Er liegt immer, unabhaengig vom Jahreszeit-Regler.
+    shader.uniforms.uFleck = { value: new THREE.Vector4(FLECK.x, FLECK.z, FLECK.r, FLECK.weich) };
+    shader.uniforms.uFleckStaerke = { value: 0 };
     shaderListe.push({ shader, material });
+    fleckAnwenden(shader, material);
 
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
@@ -105,13 +137,26 @@ function dreiflachMachen(material, skala, normalStaerke) {
         uniform float uSkala;
         uniform float uNormStaerke;
         uniform float uSchnee;
+        uniform vec4  uFleck;
+        uniform float uFleckStaerke;
+
+        // Wie viel Schnee liegt hier? Der Jahreszeit-Regler gilt ueberall,
+        // der Fleck nur in seinem Umkreis — und es gilt der groessere Wert,
+        // damit der Fleck im Winter nicht als Insel stehenbleibt.
+        float schneeHier(vec3 ort) {
+          float d = distance(ort.xz, uFleck.xy);
+          float fleck = uFleckStaerke
+            * (1.0 - smoothstep(uFleck.z - uFleck.w, uFleck.z + uFleck.w, d));
+          return max(uSchnee, fleck);
+        }
         ${GLSL_HILFE}`)
       .replace('#include <map_fragment>', `
         vec3 dreiGew = dreiGewicht(normalize(vWeltNormale));
         #ifdef USE_MAP
           diffuseColor *= dreiLesen(map, vWeltOrt, dreiGew, uSkala);
         #endif
-        if (uSchnee > 0.001) {
+        float schneeMenge = schneeHier(vWeltOrt);
+        if (schneeMenge > 0.001) {
           vec3 wn = normalize(vWeltNormale);
           // Nur nach oben gerichtete Flaechen, und steile Haenge halten
           // weniger als flache — darum der weiche Uebergang statt einer Kante.
@@ -120,16 +165,17 @@ function dreiflachMachen(material, skala, normalStaerke) {
           // wie Farbe aussieht.
           float koernung = 0.86 + 0.14 * fract(sin(dot(vWeltOrt.xz, vec2(12.99, 78.23))) * 43758.5);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.97) * koernung,
-                                 uSchnee * liegt);
+                                 schneeMenge * liegt);
         }`)
       .replace('#include <roughnessmap_fragment>', `
         float roughnessFactor = roughness;
         #ifdef USE_ROUGHNESSMAP
           roughnessFactor *= dreiLesen(roughnessMap, vWeltOrt, dreiGew, uSkala).g;
         #endif
-        if (uSchnee > 0.001) {
+        float schneeR = schneeHier(vWeltOrt);
+        if (schneeR > 0.001) {
           float liegt = smoothstep(0.32, 0.78, normalize(vWeltNormale).y);
-          roughnessFactor = mix(roughnessFactor, 0.92, uSchnee * liegt);
+          roughnessFactor = mix(roughnessFactor, 0.92, schneeR * liegt);
         }`)
       .replace('#include <normal_fragment_maps>', `
         #ifdef USE_NORMALMAP
