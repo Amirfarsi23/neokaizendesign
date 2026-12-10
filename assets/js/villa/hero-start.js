@@ -52,9 +52,10 @@ async function starte() {
     // Kein WebGL, kein Netz, kein Speicher: das Standbild trägt die Seite.
     console.warn('Villa nicht geladen:', e);
     kopf.dataset.fehler = e.message || String(e);
+    kopf.classList.add('villa-ohne');
     return;
   }
-  if (!szene) return;
+  if (!szene) { kopf.classList.add('villa-ohne'); return; }
   window.__villa = szene;      // zum Nachmessen im Browser
 
   // ---- Die drei Türen ----

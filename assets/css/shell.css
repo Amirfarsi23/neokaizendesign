@@ -883,3 +883,14 @@ html.is-leaving #page-fade {
     background:linear-gradient(to bottom,#0b0d1000,#0b0d10cc 22%,#0b0d10e6)}
   .hero-wort .gate-sub{color:#b4bac1}
 }
+
+/* Der Ladehinweis. Er steht nur so lange, wie wirklich geladen wird —
+   läuft die Szene, blendet er weg; scheitert sie, verschwindet er auch,
+   denn dann ist das Standbild die Antwort und kein Warten mehr. */
+.hero-laden{position:absolute;z-index:3;left:50%;top:48%;translate:-50% -50%;
+  margin:0;padding:.5rem .95rem;border-radius:999px;
+  background:#0b0d10b3;backdrop-filter:blur(8px);
+  color:#9EA5AD;font-size:.76rem;letter-spacing:.04em;
+  transition:opacity .5s ease}
+.villa-laeuft .hero-laden,.villa-ohne .hero-laden{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){ .hero-laden{transition:none} }

@@ -24,10 +24,13 @@
   {# Steht sofort da und weicht erst, wenn die Szene wirklich zeichnet.
      Fällt WebGL aus, bleibt es stehen und die Seite trägt trotzdem. #}
   <img class="hero-standbild" src="/assets/img/villa/hero.webp"
-       srcset="/assets/img/villa/hero-klein.webp 640w,
-               /assets/img/villa/hero.webp 1280w"
+       srcset="/assets/img/villa/hero-klein.webp 480w,
+               /assets/img/villa/hero.webp 960w"
        sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
   <canvas class="hero-leinwand" aria-hidden="true"></canvas>
+  {# Sagt, dass etwas kommt, und verschwindet, sobald es da ist. Bleibt
+     es stehen, weiß man wenigstens, dass der Versuch läuft. #}
+  <p class="hero-laden" aria-live="polite">Villa wird geladen …</p>
 
   <div class="hero-inhalt">
     <div class="hero-wort reveal">
