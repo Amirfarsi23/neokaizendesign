@@ -93,10 +93,7 @@ document.documentElement.className += ' js';
     {%- endfor %}
   </div>
 </div>
-
-<noscript>
-  <style>#xr-fallback{display:block;}#xr-loading,#xr-hud{display:none;}</style>
-</noscript>
+  {# Ohne JavaScript greift die Regel in pieces.css über html:not(.js). #}
 
 <script>
 window.NKD_GALLERY = {{ gallery|tojson }};

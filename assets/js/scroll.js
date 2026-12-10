@@ -41,6 +41,8 @@
   const AHEAD = 10;
   function load(img) {
     if (!img.dataset.src) return;
+    // sizes erst setzen, wenn srcset da ist — vorher waere es ungueltig.
+    if (img.dataset.sizes) { img.sizes = img.dataset.sizes; delete img.dataset.sizes; }
     if (img.dataset.srcset) img.srcset = img.dataset.srcset;
     img.src = img.dataset.src;
     delete img.dataset.src; delete img.dataset.srcset;

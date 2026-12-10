@@ -413,3 +413,10 @@ a, button, input, textarea, select, .hamburger {
 .mgr-copy .tool-lead { max-width: 30ch; }
 .mgr-copy .tool-body { max-width: 62ch; }
 
+
+/* Ohne JavaScript gibt es keinen Projektraum. Die Regel stand bisher als
+   <style> in einem <noscript> mitten im Körper — dort ist sie ungültig.
+   Die js-Klasse auf <html> setzt base.html gleich im Kopf. */
+html:not(.js) #xr-fallback{display:block}
+html:not(.js) #xr-loading,
+html:not(.js) #xr-hud{display:none}
