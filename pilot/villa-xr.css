@@ -1,0 +1,64 @@
+/* Die Schicht liegt ueber dem Bild, faengt aber keine Klicks ab — nur die
+   Regler selbst tun das. */
+.xr-schicht{position:fixed;inset:0;z-index:4;pointer-events:none;
+  opacity:0;transition:opacity .7s ease}
+.xr-schicht.an{opacity:1}
+
+.xr-brille,.xr-tablet{position:absolute;inset:0;width:100%;height:100%;
+  transition:opacity .8s ease}
+.xr-brille{opacity:1}
+.xr-tablet{opacity:0}
+/* Beim Wechsel tauschen Brille und Tablet die Plaetze. Das Tablet kommt
+   dabei ein Stueck von unten, als wuerde es hochgehalten. */
+.xr-schicht.tablet .xr-brille{opacity:0}
+.xr-schicht.tablet .xr-tablet{opacity:1}
+.xr-tablet{transform:translateY(5%) scale(1.04);
+  transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.3,1)}
+.xr-schicht.tablet .xr-tablet{transform:none}
+
+/* Hinweise sitzen auf Bauteilen und sind nur im Tablet zu sehen. */
+.xr-hinweise{position:absolute;inset:0}
+.xr-hinweis{position:absolute;top:0;left:0;display:flex;align-items:center;
+  gap:.4rem;margin:-.7rem 0 0 .6rem;padding:.2rem .6rem .2rem .45rem;
+  border:1px solid #4DB6AC66;border-radius:999px;
+  background:#0d1013d9;color:#F1EFEB;
+  font:500 11px/1.6 Inter,system-ui,sans-serif;white-space:nowrap;
+  opacity:0;transition:opacity .45s ease}
+.xr-hinweis i{width:6px;height:6px;border-radius:50%;background:#4DB6AC;
+  box-shadow:0 0 0 3px #4DB6AC33}
+
+.xr-regler{position:absolute;left:50%;bottom:clamp(1.6rem,7vh,4.5rem);
+  translate:-50% 0;pointer-events:auto;
+  display:flex;align-items:flex-end;gap:1.3rem;flex-wrap:wrap;
+  justify-content:center;
+  padding:.75rem 1.1rem;border-radius:18px;
+  background:#12151add;border:1px solid #ffffff1f;
+  backdrop-filter:blur(14px);
+  font:500 11px/1.5 Inter,system-ui,sans-serif;color:#F1EFEB;
+  opacity:0;translate:-50% 14px;transition:opacity .6s .5s ease, translate .6s .5s ease}
+.xr-schicht.an .xr-regler{opacity:1;translate:-50% 0}
+
+.xr-regler label{display:grid;gap:.3rem;justify-items:start}
+.xr-regler span{color:#9EA5AD;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.xr-regler em{font-style:normal;color:#D5B48A}
+.xr-regler input[type=range]{-webkit-appearance:none;appearance:none;
+  width:clamp(110px,22vw,168px);height:3px;border-radius:2px;
+  background:#ffffff26;outline:none;cursor:pointer}
+.xr-regler input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:#F1EFEB;
+  border:3px solid #009688;cursor:grab}
+.xr-regler input[type=range]::-moz-range-thumb{width:15px;height:15px;
+  border-radius:50%;background:#F1EFEB;border:3px solid #009688;cursor:grab}
+.xr-regler input[type=range]:focus-visible{outline:2px solid #4DB6AC;outline-offset:4px}
+
+.xr-weiter{pointer-events:auto;cursor:pointer;
+  padding:.45rem .9rem;border-radius:12px;
+  border:1px solid #4DB6AC66;background:#17191C;color:#F1EFEB;
+  font:500 11px/1.5 Inter,system-ui,sans-serif}
+.xr-weiter:hover{border-color:#4DB6AC;background:#1d2024}
+.xr-schicht.tablet .xr-weiter{opacity:.45;pointer-events:none}
+
+@media (max-width:620px){
+  .xr-regler{gap:.9rem;padding:.6rem .8rem}
+  .xr-regler input[type=range]{width:clamp(92px,38vw,150px)}
+}
