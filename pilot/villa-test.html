@@ -68,7 +68,7 @@ const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.75;
+renderer.toneMappingExposure = 0.55;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
@@ -81,6 +81,12 @@ const umgebung = await new EXRLoader().loadAsync('./villa/environment.exr');
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ibl = pmrem.fromEquirectangular(umgebung).texture;
 scene.environment = ibl;
+// Der EXR allein hob jede Schattenseite an: das fuenfte Perzentil lag bei 46
+// statt bei 3 wie in der Cycles-Vorlage, nichts wurde je richtig dunkel, und
+// die Farben verblassten. Gedaempft traegt die Sonne wieder die Richtung.
+// Gemessen ueber den Bereich 1.0 bis 0.25: Saettigung .138 -> .325,
+// Streuung 36.5 -> 44.6.
+scene.environmentIntensity = 0.3;
 
 // Der EXR ist als Lichtquelle gedacht, nicht als Bild: als Hintergrund ist
 // er eine fast weisse Flaeche. Die Beleuchtung bleibt bei ihm, zu sehen

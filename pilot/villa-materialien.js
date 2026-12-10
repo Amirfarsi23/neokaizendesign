@@ -138,7 +138,7 @@ export const ZUORDNUNG = {
     rauheit: `${G}/white_stucco_rough_1k.jpg`, skala: .35, normalStaerke: .6 },
 
   'Interior_Wall': {
-    farbe: `${G}/white_stucco_diff_1k.jpg`, skala: .35, grundfarbe: 0xeceae6 },
+    farbe: `${G}/white_stucco_diff_1k.jpg`, skala: .35, grundfarbe: 0xf6f5f3 },
 
   // Terrasse und Plattenbelag.
   'Honed limestone paving': {
@@ -154,10 +154,13 @@ export const ZUORDNUNG = {
 
   // Holz: Fassadenlattung und Moebel.
   'Wood_Cladding': {
-    farbe: `${T}/holz.jpg`, skala: .45, rau: .6, grundfarbe: 0xe3d3bb },
+    farbe: `${T}/holz.jpg`, skala: .45, rau: .6, grundfarbe: 0xffffff },
 
+  // Was nach der Aufteilung oben uebrig bleibt — Moebel, Bettgestell —
+  // bekommt dieselbe Eiche, aber feiner, damit die Maserung zur
+  // Moebelgroesse passt und nicht zur Wand.
   'NK | Timber grain': {
-    farbe: `${T}/holz.jpg`, skala: .8, rau: .52, grundfarbe: 0xdcc8ab },
+    farbe: `${T}/holz.jpg`, skala: 1.1, rau: .48, grundfarbe: 0xf2e6d2 },
 
   // Wiese und Waldboden.
   'Terrain_Alpine': {
@@ -187,13 +190,56 @@ export const NACH_MESH = {
   'Ground_Left_Wall':  'beton',
   // Die Stuetzmauer unter der Terrasse: Natursteinmauerwerk.
   'Plinth_Walls':      'naturstein',
+
+  // 'NK | Timber grain' traegt im Export fast alles Hoelzerne zugleich:
+  // Fassadenlattung, Dachuntersicht, Innenboeden, Tuer, Deck, Whirlpool
+  // und Moebel. Darum wirkt alles gleich. Hier wird es in vier Flaechen
+  // getrennt, die im Bau auch verschiedene Hoelzer waeren.
+  'Timber_Wall_Right': 'fassadenholz',
+  'Timber_Wall_Left':  'fassadenholz',
+  'Timber_Fins':       'fassadenholz',
+  'Roof_Soffit':       'fassadenholz',
+  'Entrance_Door':     'fassadenholz',
+  'Entrance_Grooves':  'fassadenholz',
+
+  'Deck':              'deckholz',
+  'HotTub_Shell':      'deckholz',
+  'HotTub_Step':       'deckholz',
+
+  'Int_Floor_G':       'innenholz',
+  'Int_Floor_U':       'innenholz',
+
+  // Die Sofagestelle: anthrazit statt Holz, damit sie sich vom Deck
+  // absetzen, auf dem sie stehen. Die hellen Polster bleiben.
+  'Sofa_A_Base':       'anthrazit',
+  'Sofa_B_Base':       'anthrazit',
+  'Sofa_Arm':          'anthrazit',
+  'Coffee_Table':      'anthrazit',
 };
 
 export const SAETZE = {
   beton: {
-    farbe: `${T}/beton.jpg`, skala: .14, rau: .88, grundfarbe: 0xe8e7e4 },
+    farbe: `${T}/beton.jpg`, skala: .14, rau: .88, grundfarbe: 0xffffff },
   naturstein: {
-    farbe: `${T}/naturstein.jpg`, skala: .55, rau: .93, grundfarbe: 0xcfc9c0 },
+    farbe: `${T}/naturstein.jpg`, skala: .95, rau: .93, grundfarbe: 0xffffff },
+
+  // Vier verschiedene Hoelzer statt einem.
+  fassadenholz: {
+    farbe: `${T}/holz.jpg`, skala: .45, rau: .6, grundfarbe: 0xffffff },
+  deckholz: {
+    farbe: `${G}/wood_floor_deck_diff_1k.jpg`,
+    normale: `${G}/wood_floor_deck_nor_gl_1k.jpg`,
+    rauheit: `${G}/wood_floor_deck_rough_1k.jpg`,
+    skala: .55, normalStaerke: .7, grundfarbe: 0xb08b63 },
+  innenholz: {
+    farbe: `${E}/wood/hinoki-planks.jpg`, skala: .5, rau: .45,
+    grundfarbe: 0xf0e2cc },
+
+  anthrazit: {
+    farbe: `${G}/grey_cartago_03_diff_1k.jpg`,
+    rauheit: `${G}/grey_cartago_03_rough_1k.jpg`,
+    normale: `${G}/grey_cartago_03_nor_gl_1k.jpg`,
+    skala: 1.6, normalStaerke: .4, rau: .62, grundfarbe: 0x6d6f73 },
 };
 
 /* Ersetzt im geladenen Modell jedes zugeordnete Material.
