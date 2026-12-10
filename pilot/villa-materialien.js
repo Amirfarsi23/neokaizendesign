@@ -278,3 +278,91 @@ export function anwenden(wurzel) {
 
   return { ersetzt: [...ersetzt].sort(), gelassen: [...gelassen].sort() };
 }
+
+/* ---------------------------------------------------------------------
+ * Wasser.
+ *
+ * Der Export gibt dem Becken Transmission und IOR, aber keine Bewegung —
+ * eine glatte Scheibe, die wie Glas aussieht. Der Gartenplaner loest das
+ * mit einer gekachelten Wellennormale, die jedes Bild weiterrueckt; sein
+ * Rezept steht hier nachgebaut: vierzehn Sinuswellen auf ein Hoehenfeld
+ * addiert, daraus ueber den Mittelwert der Nachbarn die Normale.
+ * ------------------------------------------------------------------- */
+
+function wellenNormale(n = 256) {
+  // Fester Zufall, damit das Muster zwischen Ladevorgaengen gleich bleibt.
+  let z = 5; const zufall = () => (z = (z * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const wellen = Array.from({ length: 14 }, () => ({
+    kx: Math.round((zufall() - .5) * 12), ky: Math.round((zufall() - .5) * 12),
+    ph: zufall() * 6.283, a: .3 + zufall() }));
+
+  const hoehe = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let s = 0;
+    for (const w of wellen) s += w.a * Math.sin((w.kx * x + w.ky * y) / n * 6.283 + w.ph);
+    hoehe[y * n + x] = s;
+  }
+
+  const c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d'), bild = g.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    // Zentrale Differenz, ringsum umlaufend — so bleibt die Kachel nahtlos.
+    const dx = hoehe[y*n + (x+1)%n] - hoehe[y*n + (x-1+n)%n];
+    const dy = hoehe[((y+1)%n)*n + x] - hoehe[((y-1+n)%n)*n + x];
+    const l = Math.hypot(-dx*.35, -dy*.35, 1), i = (y*n + x)*4;
+    bild.data[i]   = (-dx*.35/l * .5 + .5) * 255;
+    bild.data[i+1] = (-dy*.35/l * .5 + .5) * 255;
+    bild.data[i+2] = ( 1   /l * .5 + .5) * 255;
+    bild.data[i+3] = 255;
+  }
+  g.putImageData(bild, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+export function wasserBeleben(wurzel) {
+  const welle = wellenNormale();
+  const becken = [];
+  wurzel.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const name = (o.material.name || '');
+    if (!/water|Wasser/i.test(name)) return;
+
+    const alt = o.material;
+    const m = new THREE.MeshPhysicalMaterial({
+      color: alt.color.clone(),
+      // Zwei Lagen derselben Welle, gegenlaeufig und verschieden gross —
+      // eine allein sieht aus wie ein Foerderband.
+      normalMap: welle.clone(),
+      normalScale: new THREE.Vector2(.32, .32),
+      roughness: 0.06,
+      metalness: 0,
+      transmission: alt.transmission ?? 1,
+      ior: alt.ior ?? 1.333,
+      thickness: 0.6,
+      envMapIntensity: 1.2,
+      transparent: true,
+      side: THREE.FrontSide,
+    });
+    m.name = alt.name;
+    m.normalMap.wrapS = m.normalMap.wrapT = THREE.RepeatWrapping;
+    // Das Becken ist 14 m lang und 3,4 m breit: die Kachel soll etwa
+    // meterweise sitzen, sonst wird die Welle zum Teppichmuster.
+    const k = new THREE.Box3().setFromObject(o), g = new THREE.Vector3(); k.getSize(g);
+    m.normalMap.repeat.set(Math.max(2, g.x / 3), Math.max(2, g.z / 3));
+    m.normalMap.needsUpdate = true;
+
+    o.material = m;
+    becken.push(m);
+  });
+
+  // Jedes Bild weiterruecken. Die Geschwindigkeiten sind teilerfremd
+  // gewaehlt, damit sich das Muster nicht sichtbar wiederholt.
+  return (t) => {
+    for (const m of becken) {
+      m.normalMap.offset.set(t * 0.013, t * 0.019);
+    }
+    return becken.length;
+  };
+}

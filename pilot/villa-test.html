@@ -39,6 +39,13 @@
   Ohne Eingabe läuft der 12-Sekunden-Ruhepfad aus dem Export.</div>
 <div id="stand">—</div>
 
+<nav class="tueren" aria-label="Dienste">
+  <button type="button" data-tuer="software" disabled
+          title="Noch nicht Teil dieses Prototyps">Software &amp; Tools</button>
+  <button type="button" data-tuer="xr" aria-pressed="false">VR · AR · MR</button>
+  <button type="button" data-tuer="viz" aria-pressed="true">Visualisierung</button>
+</nav>
+
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -152,6 +159,11 @@ if (sonnenDaten) {
 const stand_mat = Mat.anwenden(gltf.scene);
 befund.ersetzt = stand_mat.ersetzt;
 befund.nochBake = stand_mat.gelassen;
+
+// Der Export gibt dem Becken Transmission, aber keine Bewegung — eine
+// glatte Scheibe. Dieselbe Wellennormale wie im Gartenplaner, jedes Bild
+// weitergerueckt, macht daraus Wasser.
+const wasserSchritt = Mat.wasserBeleben(gltf.scene);
 const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
 const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
 
@@ -193,9 +205,9 @@ steuerung.maxPolarAngle = Math.PI/2 - 0.04;   // nicht unter den Boden
 steuerung.update();
 
 const RUHETEXT = '<b>Prüfstand.</b> Ziehen dreht die Kamera, Rad zoomt. ' +
-  '<button id="xr-start">VR · AR · MR ansehen</button>';
-const XRTEXT = '<b>VR · AR · MR.</b> Augenhöhe 1,70 m. ' +
-  '<button id="xr-start">Zurück zur Außenansicht</button>';
+  'Unten die drei Türen.';
+const XRTEXT = '<b>VR · AR · MR.</b> Augenhöhe 1,70 m — ' +
+  'die Regler bleiben bedienbar.';
 const hinweis = document.getElementById('hinweis');
 hinweis.innerHTML = RUHETEXT;   // der Knopf steckt im Text, nicht im Markup
 let ruhe = true;
@@ -257,10 +269,21 @@ xr.hinweisePunkte([
   { ort: punkt('Int_Wall_G',    .18, .60), text: 'Kalkputz, diffusionsoffen' },
 ].filter(p => p.ort));
 
-hinweis.addEventListener('click', (e) => {
-  if (e.target.id !== 'xr-start') return;
-  if (xr.phase === 'aus') { ruhe = false; xr.starten(); hinweis.innerHTML = XRTEXT; }
-  else { xr.beenden(); ruhe = true; hinweis.innerHTML = RUHETEXT; }
+const tueren = document.querySelector('.tueren');
+const tuerKnopf = (t) => tueren.querySelector(`[data-tuer="${t}"]`);
+
+function tuerWaehlen(welche) {
+  const xrAn = welche === 'xr';
+  if (xrAn && xr.phase === 'aus') { ruhe = false; xr.starten(); }
+  if (!xrAn && xr.phase !== 'aus') { xr.beenden(); ruhe = true; }
+  tuerKnopf('xr').setAttribute('aria-pressed', String(xrAn));
+  tuerKnopf('viz').setAttribute('aria-pressed', String(!xrAn));
+  tueren.classList.toggle('hoch', xrAn);
+  hinweis.innerHTML = xrAn ? XRTEXT : RUHETEXT;
+}
+tueren.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tuer]');
+  if (b && !b.disabled) tuerWaehlen(b.dataset.tuer);
 });
 
 const AUFWAERMEN = 1.5;  // Sekunden, die nicht in die Messung zaehlen
@@ -270,6 +293,7 @@ renderer.setAnimationLoop(() => {
   const dt = uhr.getDelta();
   seit += dt;
 
+  wasserSchritt(seit);
   const xrFuehrt = xr.schritt(dt);
   if (ruhe && !xrFuehrt) {
     kamera.position.copy(pfad.getPointAt((seit % dauer) / dauer));

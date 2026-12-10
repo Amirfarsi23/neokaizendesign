@@ -14,11 +14,13 @@
  */
 import * as THREE from 'three';
 
-const AUGENHOEHE  = 1.70;
-const START_Z     = 5.6;    // wo der Betrachter auftaucht
-const ENDE_Z      = 2.9;    // wohin er vorgeht
-const STAND_X     = 10.0;   // mittig vor der Glasfront (x 6.4 bis 13.9)
-const BLICK       = new THREE.Vector3(10.0, 1.55, -4.2);
+// Der Blick geht ueber den Garten zum Haus, nicht in den Innenraum: dort
+// gibt es weder Moebel noch Materialien, und ein leerer Raum ist nichts,
+// was man jemandem zeigt. Der Standpunkt liegt auf der Terrasse beim
+// Becken, das Haus mit Essplatz und Deck im Bild.
+const START = new THREE.Vector3(19.4, 1.70, 11.6);
+const ENDE  = new THREE.Vector3(16.6, 1.70,  8.9);
+const BLICK = new THREE.Vector3(10.4, 1.55,  1.1);
 const ANFLUG_S    = 2.8;
 const VORGEHEN_S  = 9.0;
 
@@ -54,23 +56,24 @@ export class XrSzene {
     h.innerHTML = `
       <svg class="xr-brille" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <mask id="xr-maske">
-            <rect width="100" height="100" fill="white"/>
-            <rect x="7" y="9" width="86" height="82" rx="26" ry="30" fill="black"/>
-          </mask>
-          <filter id="xr-weich"><feGaussianBlur stdDeviation="1.4"/></filter>
+          <!-- Keine Maske mehr: eine Maske hat eine Kante, und genau die
+               war als Linie zu sehen. Ein Verlauf laeuft stattdessen von
+               aussen nach innen aus und hoert nirgends auf. -->
+          <radialGradient id="xr-verlauf" cx="50%" cy="50%" r="72%">
+            <stop offset="0%"  stop-color="#04060a" stop-opacity="0"/>
+            <stop offset="42%" stop-color="#04060a" stop-opacity="0"/>
+            <stop offset="58%" stop-color="#04060a" stop-opacity=".16"/>
+            <stop offset="72%" stop-color="#04060a" stop-opacity=".52"/>
+            <stop offset="85%" stop-color="#04060a" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#04060a" stop-opacity="1"/>
+          </radialGradient>
         </defs>
-        <rect width="100" height="100" fill="#05070a" mask="url(#xr-maske)" filter="url(#xr-weich)"/>
+        <rect width="100" height="100" fill="url(#xr-verlauf)"/>
       </svg>
 
       <svg class="xr-tablet" viewBox="0 0 1000 640" aria-hidden="true">
         <defs>
-          <mask id="xr-tabmaske">
-            <rect width="1000" height="640" fill="white"/>
-            <rect x="238" y="96" width="524" height="392" rx="12" fill="black"/>
-          </mask>
         </defs>
-        <rect width="1000" height="640" fill="#05070acc" mask="url(#xr-tabmaske)"/>
         <rect x="224" y="82" width="552" height="420" rx="26" fill="none"
               stroke="#1b1f24" stroke-width="22"/>
         <rect x="224" y="82" width="552" height="420" rx="26" fill="none"
@@ -224,7 +227,7 @@ export class XrSzene {
     if (this.phase === 'anflug') {
       const t = glatt(spann(this.laufzeit / ANFLUG_S));
       this.kamera.position.lerpVectors(
-        this.vonOrt, new THREE.Vector3(STAND_X, AUGENHOEHE, START_Z), t);
+        this.vonOrt, START, t);
       const z = this.hilfsZiel ||= new THREE.Vector3();
       z.lerpVectors(this.vonZiel, BLICK, t);
       this.kamera.lookAt(z);
@@ -235,7 +238,7 @@ export class XrSzene {
 
     // In Brille und Tablet geht der Betrachter langsam weiter nach vorn.
     const t = glatt(spann(this.laufzeit / VORGEHEN_S));
-    this.kamera.position.set(STAND_X, AUGENHOEHE, START_Z + (ENDE_Z - START_Z) * t);
+    this.kamera.position.lerpVectors(START, ENDE, t);
     this.kamera.lookAt(BLICK);
     if (this.steuerung) this.steuerung.target.copy(BLICK);
     this.#hinweiseZeichnen();
