@@ -54,8 +54,8 @@
 
 <script type="importmap">
 {"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  "three":"/assets/vendor/three/build/three.module.js",
+  "three/addons/":"/assets/vendor/three/examples/jsm/"
 }}
 </script>
 
@@ -129,7 +129,7 @@ befund.exrMs = Math.round(performance.now() - t0);
 
 const t1 = performance.now();
 const draco = new DRACOLoader().setDecoderPath(
-  'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
+  '/assets/vendor/three/examples/jsm/libs/draco/gltf/');
 // Der Export bringt zwei Fassungen mit: 8,0 MB und 2,8 MB. Sie haben
 // dieselben 149 Netzknoten und dieselben Namen; verkleinert wurden nur
 // Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon

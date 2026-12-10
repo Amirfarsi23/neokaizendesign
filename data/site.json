@@ -248,6 +248,6 @@
     "impressum_href": "impressum/",
     "datenschutz_href": "datenschutz/",
     "impressum_ready": true,
-    "datenschutz_ready": false
+    "datenschutz_ready": true
   }
 }
