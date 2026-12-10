@@ -16,7 +16,10 @@
 <main id="page" class="page-legal">
   <div class="section-wrap">
 
-    {% if not site.legal.ready %}
+    {# Der Schalter heisst jetzt je Seite anders — site.legal.ready gibt
+       es nicht mehr, und der Hinweis stand dadurch auf beiden fertigen
+       Seiten. Jede Seite bringt ihr eigenes `bereit` mit. #}
+    {% if not page.bereit %}
     <div class="legal-warn" role="note">
       <strong>Diese Seite ist noch nicht freigegeben.</strong>
       Die mit <code>[ ]</code> markierten Angaben muss der Inhaber ergänzen.
