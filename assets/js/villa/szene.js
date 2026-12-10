@@ -80,7 +80,7 @@ function zeigeFortschritt() {
 
 // Nur ein Rückfall: der Server meldet Content-Length, also kommt die
 // echte Größe mit dem ersten Fortschritt. Die Zahlen sind die wahren.
-const bytes = { exr: [0, 739125], glb: [0, klein ? 2923720 : 8401760] };
+const bytes = { exr: [0, 95592], glb: [0, klein ? 2923720 : 8401760] };
 const melden = (teil) => (e) => {
   if (e && e.total) bytes[teil] = [e.loaded, e.total];
   else if (e) bytes[teil][0] = e.loaded;
