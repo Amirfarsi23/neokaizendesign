@@ -56,13 +56,10 @@
 {% endif %}
 
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v={{ asset_v }}">
-<link rel="stylesheet" href="/assets/css/style.css?v={{ asset_v }}">
-<link rel="stylesheet" href="/assets/css/scroll.css?v={{ asset_v }}">
-<link rel="stylesheet" href="/assets/css/pieces.css?v={{ asset_v }}">
-<link rel="stylesheet" href="/assets/css/shell.css?v={{ asset_v }}">
-  {# Brille, Tablet, Regler und Bauteilfilter der Villa. #}
-  <link rel="stylesheet" href="/assets/css/villa.css?v={{ asset_v }}">
+{# Ein Bündel aus fonts, style, scroll, pieces, shell und villa.
+   build.py setzt es zusammen; die Quellen liegen weiter in
+   assets/css und werden dort bearbeitet. #}
+<link rel="stylesheet" href="/assets/css/gebaut.css?v={{ asset_v }}">
 <link rel="icon" type="image/png" href="/assets/img/brand/favicon.png">
 {% if preview %}
 {# Nur eine Landkarte für den Namen "three" — hier wird noch nichts geladen.
@@ -84,7 +81,13 @@
 
 <div id="page-fade" aria-hidden="true"></div>
 <a href="#page" class="skip-link">Zum Inhalt springen</a>
-<h1 class="visually-hidden">{{ page.h1 | default(page.title) }}</h1>
+  {# Die Überschrift lag als nacktes Kind von <body> ausserhalb jeder
+     Landmarke, und Vorlesesoftware zaehlt sie dann zu nichts. Ein
+     <header> direkt im Körper ist die banner-Landmarke. Es traegt die
+     Klasse, nicht die h1: absolut positioniert gehoert nur die Hülle. #}
+  <header class="visually-hidden">
+    <h1>{{ page.h1 | default(page.title) }}</h1>
+  </header>
 <div id="cursor-glow" aria-hidden="true"></div>
 <div id="topbar-bg"></div>
 <nav id="site-nav" aria-label="Hauptnavigation">

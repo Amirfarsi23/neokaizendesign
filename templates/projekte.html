@@ -46,23 +46,28 @@ document.documentElement.className += ' js';
 })();
 </script>
 
-<div id="xr-stage"></div>
+{# Die Bühne ist der Inhalt dieser Seite. Jede CSS-Regel geht über
+   die id, darum ändert der Elementname nichts am Aussehen. #}
+<main id="xr-stage"></main>
 <div id="xr-lens" aria-hidden="true"></div>
 <p id="xr-loading">Umgebung wird geladen …</p>
 
-<div id="xr-hud">
+{# Die Bedienung des Raums: Marke, Wege hinaus, Projekttafel und der
+   Hinweis unten. Zusammen ein Bereich - eine Rolle auf dem vorhandenen
+   div, also ohne jede Auswirkung auf das Aussehen. #}
+<div id="xr-hud" role="region" aria-label="Bedienung des Projektraums">
   <div class="xr-top">
-    <a class="xr-brand" href="../">
+    <a class="xr-brand" href="../" aria-label="neoKaizen Design — zur Startseite">
       <img src="../assets/img/brand/logo-64.png" alt="">
       <span><span class="wm-neo">neo</span><span class="wm-main">Kaizen</span></span>
     </a>
-    <span class="xr-links">
+    <span class="xr-links" role="navigation" aria-label="Weiter im Projektraum">
       <a class="xr-exit" href="../beratung/">Beratung</a>
       <a class="xr-exit" href="../visualisierung/">Zurück</a>
     </span>
   </div>
 
-  <aside id="xr-panel">
+  <aside id="xr-panel" aria-hidden="true">
     <h2 id="xr-title"></h2>
     <p id="xr-meta"></p>
     <div id="xr-text"></div>

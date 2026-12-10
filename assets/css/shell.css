@@ -548,7 +548,7 @@ p  { font-family: var(--ui); }
    =========================================================== */
 .field-label { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .12em;
                text-transform: uppercase; color: var(--muted); margin-bottom: -.4rem; }
-.field-label span { text-transform: none; letter-spacing: 0; opacity: .7; }
+.field-label span { text-transform: none; letter-spacing: 0; opacity: .76; }
 .contact-form input, .contact-form select, .contact-form textarea {
   border: 1px solid var(--border-ui); border-radius: var(--radius-sm);
   background: var(--bg); color: var(--white); font-family: var(--ui);
@@ -818,7 +818,7 @@ body:has(.hero-tueren button[aria-pressed=true]:not([data-tuer=viz])) .hero-wort
   border:1px solid #ffffff17;background:#101317c7;color:#C7CDD4;
   font:600 .76rem/1.3 Inter,system-ui,sans-serif;backdrop-filter:blur(8px);
   transition:border-color .25s, color .25s, background .25s}
-.hero-schritte button i{font-style:normal;font-size:.6rem;color:#6b7279;
+.hero-schritte button i{font-style:normal;font-size:.6rem;color:#788088;
   font-variant-numeric:tabular-nums}
 .hero-schritte button:hover,.hero-schritte button[aria-expanded=true]{
   border-color:var(--teal,#009688);color:var(--licht,#F1EFEB);background:#12181cdd}

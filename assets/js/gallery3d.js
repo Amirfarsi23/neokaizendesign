@@ -355,6 +355,7 @@ async function openProject(p, fromMesh) {
     tagsEl.appendChild(el);
   }
   panel.classList.add('is-open');
+  panel.removeAttribute('aria-hidden');
   hintEl.textContent = HINT_PROJECT;
   label.material.opacity = 0;
   labelFor = null;
@@ -404,6 +405,7 @@ function closeProject() {
   current = null;
   focused = null;
   panel.classList.remove('is-open');
+  panel.setAttribute('aria-hidden', 'true');
   hintEl.textContent = HINT_ROOM || DATA.hint;
   for (const m of shots) m.userData.fade = 'out';
   for (const c of covers) c.userData.fade = 'in';

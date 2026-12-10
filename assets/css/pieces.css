@@ -152,7 +152,7 @@ a, button, input, textarea, select, .hamburger {
 }
 .fact-k {
   font-family: 'DM Mono', monospace; font-size: .68rem;
-  letter-spacing: .12em; text-transform: uppercase; opacity: .45;
+  letter-spacing: .12em; text-transform: uppercase; opacity: .49;
 }
 .fact-v { font-family: 'DM Mono', monospace; font-size: .74rem; color: var(--gold2, #e8c97a); text-align: right; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }

@@ -11,6 +11,7 @@ Never edit index.html by hand — it is generated and will be overwritten.
 """
 
 import json, re, sys, time, shutil
+NEUZEILE = chr(10)
 from datetime import date
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -332,11 +333,27 @@ def build():
     videos   = prepare_videos()
     scroll   = load("scroll.json")
 
+    # Sechs Stylesheets waren sechs blockierende Anfragen, und bei 170 ms
+    # Umlaufzeit kostet jede davon spuerbar Zeit. Die Quellen bleiben
+    # getrennt, damit sie bearbeitbar bleiben; der Browser bekommt eine
+    # Datei. Die Reihenfolge ist die aus base.html und muss es bleiben:
+    # spaetere Regeln ueberschreiben fruehere.
+    TEILE = ['fonts', 'style', 'scroll', 'pieces', 'shell', 'villa']
+    GEBAUT = ASSETS / 'css' / 'gebaut.css'
+    stuecke = []
+    for name in TEILE:
+        datei = ASSETS / 'css' / (name + '.css')
+        stuecke.append('/* --- ' + datei.name + ' --- */')
+        stuecke.append(datei.read_text(encoding='utf-8'))
+    GEBAUT.write_text(NEUZEILE.join(stuecke) + NEUZEILE, encoding='utf-8')
+
     # GitHub Pages serves assets with max-age=600, so without a changing query
     # a visitor keeps the old CSS and JS for ten minutes after a deploy — long
     # enough to look like the change never happened.
     stamp = int(max(
-        (f.stat().st_mtime for f in list(ASSETS.rglob("*.css")) + list(ASSETS.rglob("*.js"))),
+        (f.stat().st_mtime
+         for f in list(ASSETS.rglob("*.css")) + list(ASSETS.rglob("*.js"))
+         if f != GEBAUT),
         default=0,
     ))
 
