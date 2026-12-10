@@ -841,3 +841,24 @@ body:has(.hero-tueren button[aria-pressed=true]:not([data-tuer=viz])) .hero-wort
   .hero-tueren{width:calc(100% - 1.6rem);justify-content:center;flex-wrap:wrap}
   .hero-tueren button{font-size:10.5px;padding:.45rem .6rem}
 }
+
+/* ---------- Die Wartezeit ----------
+   Drei Sekunden auf ein stehendes Bild zu schauen fühlt sich länger an als
+   drei Sekunden, in denen etwas vorangeht. Der Balken zeigt echte Bytes,
+   nicht eine erfundene Animation, und das Standbild driftet ganz langsam,
+   damit die Seite nicht eingefroren wirkt. Beides hört auf, sobald die
+   Villa zeichnet. Wer weniger Bewegung eingestellt hat, bekommt den
+   Balken, aber keine Drift. */
+.hero-balken{display:block;margin-top:.5rem;height:2px;border-radius:2px;
+  background:#ffffff1f;overflow:hidden}
+.hero-balken i{display:block;height:100%;width:0;border-radius:2px;
+  background:var(--teal,#00A896);transition:width .3s ease}
+
+@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hero-standbild{animation:hero-drift 20s ease-out forwards}
+.villa-laeuft .hero-standbild{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-standbild{animation:none}
+  .hero-balken i{transition:none}
+}

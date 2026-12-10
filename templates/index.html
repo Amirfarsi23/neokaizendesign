@@ -22,7 +22,11 @@
                /assets/img/villa/hero.webp 960w"
        sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
   <canvas class="hero-leinwand" aria-hidden="true"></canvas>
-  <p class="hero-laden" aria-live="polite">Villa wird geladen …</p>
+  {# Der Balken bekommt seine Breite aus den echten Bytes beider Dateien.
+     Er steht ausserhalb des gesprochenen Textes: eine Breite aendert
+     nichts am Text, also wird nichts wiederholt vorgelesen. #}
+  <p class="hero-laden" aria-live="polite">Villa wird geladen …
+    <span class="hero-balken" aria-hidden="true"><i></i></span></p>
 
   <div class="hero-wort">
     <h2 class="gate-head">{{ site.home.headline }}</h2>
@@ -35,7 +39,7 @@
     <button type="button" data-tuer="viz" aria-pressed="true">Visualisierung</button>
   </nav>
 
-  <a class="hero-weiter" href="/visualisierung/"><span></span>
+  <a class="hero-weiter" href="/visualisierung/"><span>Mehr über Visualisierung</span>
     <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
       <path d="M2 10 L10 2 M4.4 2 H10 V7.6" fill="none" stroke="currentColor"
             stroke-width="1.5" stroke-linecap="round"/></svg></a>

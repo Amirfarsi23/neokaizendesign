@@ -57,7 +57,44 @@ const scene = new THREE.Scene();
 const uhr = new THREE.Clock();
 
 const t0 = performance.now();
-const umgebung = await new EXRLoader().loadAsync('/assets/villa/environment.exr');
+
+// Der Entpacker und der Dateiname muessen stehen, bevor beides startet.
+const draco = new DRACOLoader().setDecoderPath(
+  '/assets/vendor/three/examples/jsm/libs/draco/gltf/');
+// Der Export bringt zwei Fassungen mit: 8,0 MB und 2,8 MB. Sie haben
+// dieselben 149 Netzknoten und dieselben Namen; verkleinert wurden nur
+// Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon
+// zaehlt jedes Megabyte und jede Textur im Speicher.
+const modell = klein ? 'villa_mobile.glb' : 'villa.glb';
+
+// Zwei Anfragen zur selben Zeit statt nacheinander.
+// Die Anzeige muss stehen, bevor der erste Fortschritt gemeldet wird.
+const ladenFeld = buehne.querySelector('.hero-laden');
+const balken    = ladenFeld?.querySelector('.hero-balken i');
+function zeigeFortschritt() {
+  if (!balken) return;
+  const [a, aGanz] = bytes.exr, [b, bGanz] = bytes.glb;
+  const teil = Math.min(1, (a + b) / Math.max(1, aGanz + bGanz));
+  balken.style.width = (teil * 100).toFixed(1) + '%';
+}
+
+// Nur ein Rückfall: der Server meldet Content-Length, also kommt die
+// echte Größe mit dem ersten Fortschritt. Die Zahlen sind die wahren.
+const bytes = { exr: [0, 739125], glb: [0, klein ? 2923720 : 8401760] };
+const melden = (teil) => (e) => {
+  if (e && e.total) bytes[teil] = [e.loaded, e.total];
+  else if (e) bytes[teil][0] = e.loaded;
+  zeigeFortschritt();
+};
+let exrMs = 0, glbMs = 0;
+const exrLaeuft = new EXRLoader()
+  .loadAsync('/assets/villa/environment.exr', melden('exr'))
+  .then((w) => { exrMs = Math.round(performance.now() - t0); return w; });
+const glbLaeuft = new GLTFLoader().setDRACOLoader(draco)
+  .loadAsync('/assets/villa/' + modell, melden('glb'))
+  .then((g) => { glbMs = Math.round(performance.now() - t0); return g; });
+
+const umgebung = await exrLaeuft;
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ibl = pmrem.fromEquirectangular(umgebung).texture;
 scene.environment = ibl;
@@ -82,19 +119,11 @@ Object.assign(himmel.material.uniforms, {
 });
 scene.add(himmel);
 umgebung.dispose(); pmrem.dispose();
-befund.exrMs = Math.round(performance.now() - t0);
+befund.exrMs = exrMs;
 
-const t1 = performance.now();
-const draco = new DRACOLoader().setDecoderPath(
-  '/assets/vendor/three/examples/jsm/libs/draco/gltf/');
-// Der Export bringt zwei Fassungen mit: 8,0 MB und 2,8 MB. Sie haben
-// dieselben 149 Netzknoten und dieselben Namen; verkleinert wurden nur
-// Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon
-// zaehlt jedes Megabyte und jede Textur im Speicher.
-const modell = klein ? 'villa_mobile.glb' : 'villa.glb';
-const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/assets/villa/' + modell);
+const gltf = await glbLaeuft;
 befund.modell = modell;
-befund.glbMs = Math.round(performance.now() - t1);
+befund.glbMs = glbMs;
 scene.add(gltf.scene);
 
 let netze = 0, dreiecke = 0;
