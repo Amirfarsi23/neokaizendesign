@@ -44,7 +44,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, klein ? 1.5 : 2));
 renderer.setSize(buehne.clientWidth, buehne.clientHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.55;
-renderer.shadowMap.enabled = true;
+// Schatten sind ein zweiter Durchgang ueber die ganze Szene, mit einer
+// 2048er Karte. Auf dem Telefon ist das der Unterschied zwischen warm und
+// heiss, und bei dieser Bildgroesse sieht man sie ohnehin kaum.
+renderer.shadowMap.enabled = !klein;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 buehne.querySelector('canvas')?.remove();
 renderer.domElement.className = 'hero-leinwand';
@@ -98,7 +101,7 @@ let netze = 0, dreiecke = 0;
 gltf.scene.traverse(o => {
   if (o.isLight) o.intensity /= LUMEN_JE_WATT;
   if (o.isMesh) {
-    o.castShadow = o.receiveShadow = true;
+    o.castShadow = o.receiveShadow = !klein;
     netze++;
     const g = o.geometry;
     dreiecke += (g.index ? g.index.count/3 : g.attributes.position.count/3)
@@ -110,7 +113,7 @@ gltf.scene.traverse(o => {
 // Punktlicht und kostet sechs Schattenbilder — das waere die Bildrate nicht wert.
 const sonne = gltf.scene.getObjectByName('NK_Sun');
 if (sonne) {
-  sonne.castShadow = true;
+  sonne.castShadow = !klein;
   sonne.shadow.mapSize.set(2048, 2048);
   Object.assign(sonne.shadow.camera,
     { left:-45, right:45, top:45, bottom:-45, near:1, far:160 });
@@ -138,6 +141,27 @@ befund.nochBake = stand_mat.gelassen;
 // glatte Scheibe. Dieselbe Wellennormale wie im Gartenplaner, jedes Bild
 // weitergerueckt, macht daraus Wasser.
 const wasserSchritt = Mat.wasserBeleben(gltf.scene);
+
+// Dasselbe fuer das Glas: jede durchscheinende Flaeche kostet einen
+// zweiten Durchgang ueber die ganze Szene. Auf dem Telefon wird daraus
+// gewoehnliches halbdurchsichtiges Glas — man sieht hindurch, aber die
+// Szene wird nur einmal gezeichnet.
+if (klein) {
+  let glas = 0;
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    for (const m of [o.material].flat()) {
+      if (!m || !(m.transmission > 0)) continue;
+      m.transmission = 0;
+      m.transparent = true;
+      m.opacity = 0.34;
+      m.depthWrite = false;
+      m.needsUpdate = true;
+      glas++;
+    }
+  });
+  befund.glasVereinfacht = glas;
+}
 const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
 const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
 
@@ -352,7 +376,39 @@ tuerWaehlen('viz');
 const AUFWAERMEN = 1.5;  // Sekunden, die nicht in die Messung zaehlen
 let seit = 0, bilder = 0, fenster = 0, zeit = 0;
 
-renderer.setAnimationLoop(() => {
+/* Zeichnen nur, solange es jemand sieht.
+ *
+ * Bis hierher lief die Schleife immer weiter — auch wenn die Villa aus
+ * dem Bild gescrollt war und auch, wenn der Tab im Hintergrund lag. Jedes
+ * Bild kostet die Szene zweimal, weil Wasser und Glas einen eigenen
+ * Durchgang brauchen; ununterbrochen hielt das die Grafikeinheit eines
+ * Telefons dauerhaft auf Anschlag, und das bremst das ganze Geraet, nicht
+ * nur den Browser.
+ */
+let sichtbar = true, imBild = true;
+function laufen() {
+  const soll = sichtbar && imBild;
+  if (soll && !laeuft) { uhr.getDelta(); renderer.setAnimationLoop(bild); laeuft = true; }
+  else if (!soll && laeuft) { renderer.setAnimationLoop(null); laeuft = false; }
+}
+let laeuft = false;
+
+document.addEventListener('visibilitychange', () => {
+  sichtbar = document.visibilityState === 'visible'; laufen();
+});
+new IntersectionObserver((e) => {
+  imBild = e.some(x => x.isIntersecting); laufen();
+}, { threshold: 0 }).observe(buehne);
+
+// Auf dem Telefon reichen dreissig Bilder je Sekunde. Das halbiert die
+// Arbeit, und bei dieser ruhigen Kamerafahrt sieht man es nicht.
+const MINDESTABSTAND = klein ? 1000 / 31 : 0;
+let zuletzt = 0;
+
+function bild() {
+  const jetzt = performance.now();
+  if (jetzt - zuletzt < MINDESTABSTAND) return;
+  zuletzt = jetzt;
   const dt = uhr.getDelta();
   seit += dt;
 
@@ -395,7 +451,9 @@ renderer.setAnimationLoop(() => {
         `${renderer.info.render.triangles.toLocaleString('de')} gezeichnet</span>`;
     }
   }
-});
+}
+
+laufen();
 
 /* Was die Beratungsschritte brauchen. Sie sitzen in einer eigenen Datei,
  * weil sie zur Seite gehören und nicht zur Szene — die Szene stellt nur

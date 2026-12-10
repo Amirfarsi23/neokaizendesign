@@ -408,6 +408,18 @@ function wellenNormale(n = 256) {
   return t;
 }
 
+/* Auf kleinen Geraeten ohne Durchsicht.
+ *
+ * three.js zeichnet fuer jedes durchscheinende Material die ganze Szene
+ * ein zweites Mal in einen eigenen Puffer. Das ist auf dem Rechner die
+ * Haelfte der Bildzeit und auf einem Telefon zu viel. Dort bekommt das
+ * Wasser stattdessen eine dichte Farbe mit kraeftiger Spiegelung — man
+ * sieht nicht mehr auf den Beckenboden, aber es sieht nach Wasser aus
+ * und kostet einen Durchgang statt zwei.
+ */
+const SCHWACH = Math.min(innerWidth, innerHeight) < 640
+             || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches);
+
 export function wasserBeleben(wurzel) {
   const welle = wellenNormale();
   const becken = [];
@@ -428,6 +440,7 @@ export function wasserBeleben(wurzel) {
     // Behandlung: eine eigene Farbe und weniger Durchlass, damit man einen
     // Koerper Wasser sieht statt einer Scheibe darueber.
     const farbe = wanne ? alt.color.clone() : new THREE.Color(0.10, 0.42, 0.48);
+    if (SCHWACH) farbe.multiplyScalar(0.62);   // dichtes Wasser statt Glas
     const durch = wanne ? (alt.transmission ?? .37) : 0.62;
     const m = new THREE.MeshPhysicalMaterial({
       color: farbe,
@@ -437,7 +450,7 @@ export function wasserBeleben(wurzel) {
       normalScale: new THREE.Vector2(.85, .85),
       roughness: 0.035,
       metalness: 0,
-      transmission: durch,
+      transmission: SCHWACH ? 0 : durch,
       ior: alt.ior ?? 1.333,
       // Tiefe statt eines festen Werts: so viel Wasser steht wirklich
       // darin, und so weit faerbt es.
@@ -447,7 +460,9 @@ export function wasserBeleben(wurzel) {
       envMapIntensity: 2.0,
       clearcoat: 1,
       clearcoatRoughness: 0.02,
-      transparent: true,
+      // Ohne Durchsicht traegt die Farbe allein, also dunkler und satter.
+      opacity: 1,
+      transparent: !SCHWACH,
       side: THREE.FrontSide,
     });
     m.name = alt.name;
