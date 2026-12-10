@@ -1,0 +1,449 @@
+/* Die Villa, wie sie im Prüfstand läuft — unverändert, nur in einem
+ * Abschnitt der Seite statt in einer eigenen Datei.
+ *
+ * Alles, was hier anders ist als im Piloten, steht als Kommentar dabei.
+ * Was funktioniert, wird nicht neu geschrieben.
+ */
+import * as THREE from 'three';
+import { GLTFLoader }    from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
+import { EXRLoader }     from 'three/addons/loaders/EXRLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky }           from 'three/addons/objects/Sky.js';
+import * as Mat          from '/assets/js/villa/villa-materialien.js';
+import { XrSzene }       from '/assets/js/villa/villa-xr.js';
+import * as Garten       from '/assets/js/villa/villa-garten.js';
+import { Bauteilfilter } from '/assets/js/villa/villa-software.js';
+
+// Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
+// ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben
+// Zahlen aber als blosse Faktoren — die Sonne traf die Szene also 683-fach und
+// 99 % des Bildes brannte aus. Geteilt steht sie wieder auf Blenders 2,25, und
+// das Verhaeltnis aller 14 Lichter zueinander bleibt unangetastet.
+const LUMEN_JE_WATT = 683;
+
+// Messzeile und Hinweiszeile gibt es nur im Pruefstand. Auf der Seite
+// fehlen sie — dann wird eben nichts hineingeschrieben.
+const stand = document.getElementById('stand');
+const schreib = (el, html) => { if (el) el.innerHTML = html; };
+const befund = {}; window.befund = befund;
+
+const buehne = document.getElementById('villa-hero');
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+// Auf dem Telefon kostet jedes Bild viermal so viel wie auf dem Rechner,
+// weil dort oft das doppelte Pixelverhaeltnis anliegt — 375 x 812 werden
+// dann 750 x 1624, also 1,2 Megapixel auf einer Handy-GPU. 1,5 reicht
+// voellig; das Auge sieht den Unterschied auf dieser Groesse nicht.
+const klein = Math.min(innerWidth, innerHeight) < 640
+           || matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, klein ? 1.5 : 2));
+renderer.setSize(buehne.clientWidth, buehne.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.55;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+buehne.querySelector('canvas')?.remove();
+renderer.domElement.className = 'hero-leinwand';
+buehne.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const uhr = new THREE.Clock();
+
+const t0 = performance.now();
+const umgebung = await new EXRLoader().loadAsync('/assets/villa/environment.exr');
+const pmrem = new THREE.PMREMGenerator(renderer);
+const ibl = pmrem.fromEquirectangular(umgebung).texture;
+scene.environment = ibl;
+// Der EXR allein hob jede Schattenseite an: das fuenfte Perzentil lag bei 46
+// statt bei 3 wie in der Cycles-Vorlage, nichts wurde je richtig dunkel, und
+// die Farben verblassten. Gedaempft traegt die Sonne wieder die Richtung.
+// Gemessen ueber den Bereich 1.0 bis 0.25: Saettigung .138 -> .325,
+// Streuung 36.5 -> 44.6.
+scene.environmentIntensity = 0.3;
+
+// Der EXR ist als Lichtquelle gedacht, nicht als Bild: als Hintergrund ist
+// er eine fast weisse Flaeche. Die Beleuchtung bleibt bei ihm, zu sehen
+// gibt es aber einen echten Himmel, dessen Sonne dort steht, wo die
+// Sonne der Szene steht — sonst kaeme das Licht aus der falschen Ecke.
+const himmel = new Sky();
+himmel.scale.setScalar(20000);
+Object.assign(himmel.material.uniforms, {
+  turbidity:       { value: 2.2 },
+  rayleigh:        { value: 1.1 },
+  mieCoefficient:  { value: 0.004 },
+  mieDirectionalG: { value: 0.8 },
+});
+scene.add(himmel);
+umgebung.dispose(); pmrem.dispose();
+befund.exrMs = Math.round(performance.now() - t0);
+
+const t1 = performance.now();
+const draco = new DRACOLoader().setDecoderPath(
+  '/assets/vendor/three/examples/jsm/libs/draco/gltf/');
+// Der Export bringt zwei Fassungen mit: 8,0 MB und 2,8 MB. Sie haben
+// dieselben 149 Netzknoten und dieselben Namen; verkleinert wurden nur
+// Umgebungsgeometrie, Streudichte und Texturaufloesung. Auf dem Telefon
+// zaehlt jedes Megabyte und jede Textur im Speicher.
+const modell = klein ? 'villa_mobile.glb' : 'villa.glb';
+const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/assets/villa/' + modell);
+befund.modell = modell;
+befund.glbMs = Math.round(performance.now() - t1);
+scene.add(gltf.scene);
+
+let netze = 0, dreiecke = 0;
+gltf.scene.traverse(o => {
+  if (o.isLight) o.intensity /= LUMEN_JE_WATT;
+  if (o.isMesh) {
+    o.castShadow = o.receiveShadow = true;
+    netze++;
+    const g = o.geometry;
+    dreiecke += (g.index ? g.index.count/3 : g.attributes.position.count/3)
+              * (o.isInstancedMesh ? o.count : 1);
+  }
+});
+
+// Nur die Sonne wirft Schatten. Jedes der zwoelf Innenlichter ist ein
+// Punktlicht und kostet sechs Schattenbilder — das waere die Bildrate nicht wert.
+const sonne = gltf.scene.getObjectByName('NK_Sun');
+if (sonne) {
+  sonne.castShadow = true;
+  sonne.shadow.mapSize.set(2048, 2048);
+  Object.assign(sonne.shadow.camera,
+    { left:-45, right:45, top:45, bottom:-45, near:1, far:160 });
+  sonne.shadow.camera.updateProjectionMatrix();
+  sonne.shadow.bias = -0.0008;
+}
+
+const meta = await (await fetch('/assets/villa/villa_metadata.json')).json();
+
+const sonnenDaten = meta.lights.find(l => l.name === 'NK_Sun');
+if (sonnenDaten) {
+  // forward zeigt, wohin das Licht faellt; die Sonne steht entgegengesetzt.
+  himmel.material.uniforms.sunPosition.value
+    .fromArray(sonnenDaten.forward).negate().normalize();
+}
+
+// Die Texturen des Exports sind ein Bake-Atlas des prozeduralen Blender-
+// Materials. Hier kommen stattdessen die kachelbaren Saetze aus den
+// eigenen Werkzeugen, ueber die Weltlage projiziert.
+const stand_mat = Mat.anwenden(gltf.scene);
+befund.ersetzt = stand_mat.ersetzt;
+befund.nochBake = stand_mat.gelassen;
+
+// Der Export gibt dem Becken Transmission, aber keine Bewegung — eine
+// glatte Scheibe. Dieselbe Wellennormale wie im Gartenplaner, jedes Bild
+// weitergerueckt, macht daraus Wasser.
+const wasserSchritt = Mat.wasserBeleben(gltf.scene);
+const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
+const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
+
+const kamera = new THREE.PerspectiveCamera(1, innerWidth/innerHeight, 0.5, 400);
+kamera.position.fromArray(held.position);
+
+// Blender gibt die Brennweite ueber die Sensorbreite an. Bei einem breiten
+// Fenster bleibt das waagerechte Blickfeld also fest und die Hoehe folgt;
+// bei einem hohen Fenster (Telefon) wuerde das den Blick zuschneiden, darum
+// wird dort stattdessen die Hoehe gehalten.
+function blickfeldSetzen() {
+  const seite = buehne.clientWidth / buehne.clientHeight;
+  const waagerecht = 2*Math.atan(held.sensorWidthMm/2/held.focalLengthMm);
+  const senkrecht  = 2*Math.atan(held.sensorHeightMm/2/held.focalLengthMm);
+  kamera.fov = seite >= 1
+    ? 2*Math.atan(Math.tan(waagerecht/2)/seite) * 180/Math.PI
+    : senkrecht * 180/Math.PI;
+  kamera.aspect = seite;
+  kamera.updateProjectionMatrix();
+}
+blickfeldSetzen();
+
+// Der Ruhepfad: neun Posen ueber zwoelf Sekunden, rund zwei Meter Weg, Ziel
+// fest. Die Posen laufen hin und wieder zurueck, der Kreis schliesst sich also
+// ohne Sprung. Catmull-Rom glaettet die Stuetzpunkte zu einer ruhigen Fahrt.
+const posen = meta.idleCamera.poses;
+const dauer = posen[posen.length-1].timeSeconds;
+const pfad = new THREE.CatmullRomCurve3(
+  posen.slice(0, -1).map(p => new THREE.Vector3().fromArray(p.position)),
+  true, 'catmullrom', 0.5);
+
+const steuerung = new OrbitControls(kamera, renderer.domElement);
+steuerung.target.copy(ziel);
+steuerung.enableDamping = true;
+steuerung.dampingFactor = 0.06;
+steuerung.minDistance = 16;
+steuerung.maxDistance = 85;
+steuerung.maxPolarAngle = Math.PI/2 - 0.06;   // nicht unter den Boden
+steuerung.minPolarAngle = 0.35;               // und nicht senkrecht von oben
+
+// Hinter dem Haus ist nichts gebaut: dort stehen Rueckseiten ohne Material
+// und die Waende haben keine Innenseite. Der Schwenk bleibt deshalb auf der
+// Schauseite. Die Heldenkamera steht auf -37.0 Grad; 130 Grad um sie
+// herum sind -102.0 bis 28.0.
+const SCHAU = -36.9872 * Math.PI / 180;
+const SPANNE = 130 * Math.PI / 180;
+steuerung.minAzimuthAngle = SCHAU - SPANNE / 2;
+steuerung.maxAzimuthAngle = SCHAU + SPANNE / 2;
+steuerung.update();
+
+const RUHETEXT = '<b>Prüfstand.</b> Ziehen dreht die Kamera, Rad zoomt. ' +
+  'Unten die drei Türen.';
+const XRTEXT = '<b>VR · AR · MR.</b> Augenhöhe 1,70 m — ' +
+  'die Regler bleiben bedienbar.';
+const hinweis = document.getElementById('hinweis');
+schreib(hinweis, RUHETEXT);
+let ruhe = true;
+
+steuerung.addEventListener('start', () => {
+  if (!ruhe) return;
+  ruhe = false;
+  schreib(hinweis, '<b>Prüfstand.</b> Kamera von Hand. ' +
+    '<button id="zurueck">Ruhepfad fortsetzen</button>');
+  document.getElementById('zurueck').onclick = () => {
+    ruhe = true; schreib(hinweis, RUHETEXT);
+  };
+});
+
+addEventListener('resize', () => {
+  renderer.setSize(buehne.clientWidth, buehne.clientHeight);
+  blickfeldSetzen();
+});
+
+// Alle Shader einmal uebersetzen, bevor gemessen wird. Sonst faellt genau das
+// in die ersten Sekunden und die Bildrate misst das Aufwaermen statt den Lauf.
+const tc = performance.now();
+await renderer.compileAsync(scene, kamera);
+befund.shaderMs = Math.round(performance.now() - tc);
+buehne.classList.add('villa-laeuft');
+buehne.querySelector('.hero-laden')?.remove();
+
+// Die dritte Tuer. Sie fuehrt die Kamera selbst, darum muss der Ruhepfad
+// zurueckstehen, solange sie laeuft.
+const xr = new XrSzene({ scene, kamera, renderer, himmel, steuerung, wurzel: buehne });
+
+// Software & Tools war bisher nur eine Beschriftung. Die Zuordnung jedes
+// Netzes zu seiner Bauteilgruppe liegt im Export bereit — daraus wird der
+// Bauteilfilter, ohne etwas zu erfinden.
+const filter = new Bauteilfilter({
+  wurzel: buehne, scene, zuordnung: (await (await fetch('/assets/villa/villa_metadata.json')).json()).objectMapping });
+befund.bauteile = filter.bestand();
+
+// Dieselben Fassadenmaterialien, die auch der Regler in der Brille kennt.
+const fassadeNetze = ['Timber_Wall_Right','Timber_Wall_Left','Timber_Fins','Roof_Soffit'];
+
+// Welche Materialien traegt die Fassade? Nur die Zuordnung weiss das.
+const fassade = new Set();
+for (const netz of fassadeNetze) {
+  const o = scene.getObjectByName(netz);
+  if (o && o.material) fassade.add(o.material);
+}
+xr.fassadenMaterialien([...fassade]);
+befund.fassadenMaterialien = filter.fassade([...fassade]);
+
+// Schnee geht an alle dreifach projizierten Shader zugleich; nur die nach
+// oben gerichteten Flaechen nehmen ihn an.
+xr.schneeSetzen = (v) => Mat.schnee(v);
+
+// Der Hang hinter der Terrasse brannte im flachen Licht weiss aus. Dort
+// liegt von Anfang an ein duenner Schnee — nicht viel, aber genug, dass
+// die Flaeche etwas traegt.
+befund.schneefleck = Mat.fleckStaerke(0.62);
+
+// Was durch das Tablet sichtbar wird und sonst nicht: Hinweise an Bauteilen,
+// an echten Punkten des Modells aufgehaengt.
+// Die Hinweise haengen an echten Punkten des Modells. Der Anteil sagt,
+// wie hoch im Bauteil: 0 unten, 1 oben. Auf Augenhoehe gelesen liegen sie
+// sonst ueber dem Rand des Ausschnitts.
+const punkt = (netz, anteil = .5, seite = .5) => {
+  const o = scene.getObjectByName(netz); if (!o) return null;
+  const k = new THREE.Box3().setFromObject(o);
+  return new THREE.Vector3(
+    k.min.x + (k.max.x - k.min.x) * seite,
+    k.min.y + (k.max.y - k.min.y) * anteil,
+    k.min.z + (k.max.z - k.min.z) * .5);
+};
+// Die Anteile sind gemessen, nicht geraten: bei Seite .30 liegt die
+// Glasfront auf x -0.54, bei .50 auf +0.06, also 3.0 je Einheit. Der
+// Ausschnitt des Tablets reicht bis ±0.26 in der Breite und ±0.31 in der
+// Hoehe — die drei Punkte liegen verteilt darin.
+// Der Esstisch des Gartenplaners, massgleich an den Platz des gebauten
+// gesetzt. Er wird nur hinter dem Schirm des Tablets gezeigt — die Villa
+// selbst bleibt, wie sie ist.
+try {
+  const gTisch = await Garten.laden('overlap_table');
+  const villaTisch = scene.getObjectByName('Dining_Table');
+  const k = new THREE.Box3().setFromObject(villaTisch);
+  const m = new THREE.Vector3(); k.getCenter(m);
+  Garten.stellen(gTisch, { x: m.x, y: k.min.y, z: m.z, breiteM: 2.0, gier: 0 });
+  gTisch.name = 'Gartenplaner_Tisch';
+  xr.tischModelle([villaTisch], gTisch);
+  befund.tischGeladen = true;
+} catch (e) {
+  // Ohne den Tisch bleibt alles andere bedienbar; nur der dritte Regler
+  // bewirkt dann nichts.
+  console.warn('Gartenplaner-Tisch nicht geladen:', e.message);
+  befund.tischGeladen = false;
+}
+
+xr.hinweisePunkte([
+  { ort: punkt('GF_Main_Glass', .70, .44), text: '3-fach verglast · Uw 0,7' },
+  { ort: punkt('GF_Main_Glass', .54, .57), text: 'Schiebeelement, 3,4 m' },
+  { ort: punkt('Int_Wall_G',    .18, .60), text: 'Kalkputz, diffusionsoffen' },
+].filter(p => p.ort));
+
+const tueren = buehne.querySelector('.hero-tueren');
+const tuerKnopf = (t) => tueren.querySelector(`[data-tuer="${t}"]`);
+
+const WEGE = {
+  software: ['/software/',       'Mehr über Software & Tools'],
+  xr:       ['/xr/',             'Mehr über VR, AR und MR'],
+  viz:      ['/visualisierung/', 'Mehr über Visualisierung'],
+};
+const weiter = buehne.querySelector('.hero-weiter');
+
+function tuerWaehlen(welche) {
+  const xrAn = welche === 'xr', swAn = welche === 'software';
+  if (xrAn && xr.phase === 'aus') { ruhe = false; xr.starten(); }
+  if (!xrAn && xr.phase !== 'aus') { xr.beenden(); ruhe = true; }
+  if (swAn && !filter.aktiv) filter.starten();
+  if (!swAn && filter.aktiv) filter.beenden();
+  for (const t of Object.keys(WEGE))
+    tuerKnopf(t)?.setAttribute('aria-pressed', String(t === welche));
+  tueren.classList.toggle('hoch', xrAn);
+  schreib(hinweis, xrAn ? XRTEXT : RUHETEXT);
+
+  const [ziel, text] = WEGE[welche];
+  weiter.href = ziel;
+  weiter.querySelector('span').textContent = text;
+  // Nach dem Umschalten steht ein anderes Reglerfeld da.
+  leistenStapeln(xrAn ? 'xr' : swAn ? 'software' : null);
+}
+tueren.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tuer]');
+  if (b && !b.disabled) tuerWaehlen(b.dataset.tuer);
+});
+/* Die Leisten stapeln sich: Reglerfeld unten, darueber die Tueren, darueber
+ * der Weg. Wie hoch das Reglerfeld ist, entscheidet sich erst zur Laufzeit —
+ * mit vier Reglern ist es fast doppelt so hoch wie mit zweien. Also messen
+ * statt schaetzen, und bei jeder Aenderung neu. */
+let welcheLeiste = null;
+function leistenStapeln(welche = welcheLeiste) {
+  welcheLeiste = welche;
+  const feld = welche === 'xr' ? document.querySelector('.xr-regler')
+             : welche === 'software' ? document.querySelector('.sw-regler') : null;
+  if (!feld) { document.body.style.removeProperty('--leiste-unten'); return 0; }
+  // offsetHeight gilt auch, solange das Feld noch durchsichtig einblendet —
+  // nach der Deckkraft zu fragen war zu frueh und ergab jedes Mal nichts.
+  const unten = parseFloat(getComputedStyle(feld).bottom) || 0;
+  const px = Math.round(unten + feld.offsetHeight + 14);   // 14 px Luft
+  document.body.style.setProperty('--leiste-unten', px + 'px');
+  return px;
+}
+// Kommt ein Regler dazu oder faellt weg, aendert sich die Hoehe.
+for (const e of document.querySelectorAll('.xr-regler, .sw-regler'))
+  new ResizeObserver(() => leistenStapeln()).observe(e);
+addEventListener('resize', () => leistenStapeln());
+
+// Einmal zum Start, damit der Weg nicht leer beschriftet dasteht.
+tuerWaehlen('viz');
+
+const AUFWAERMEN = 1.5;  // Sekunden, die nicht in die Messung zaehlen
+let seit = 0, bilder = 0, fenster = 0, zeit = 0;
+
+renderer.setAnimationLoop(() => {
+  const dt = uhr.getDelta();
+  seit += dt;
+
+  wasserSchritt(seit);
+  const xrFuehrt = xr.schritt(dt);
+  if (fahrt && !xrFuehrt) {
+    const t = (performance.now() - fahrt.start) / fahrt.dauer;
+    const e = Math.max(0, Math.min(1, t)); const g = e * e * (3 - 2 * e);
+    kamera.position.lerpVectors(fahrt.vonA, fahrt.nachA, g);
+    steuerung.target.lerpVectors(fahrt.vonZ, fahrt.nachZ, g);
+    if (t >= 1) fahrt = null;
+  } else if (ruhe && !xrFuehrt) {
+    kamera.position.copy(pfad.getPointAt((seit % dauer) / dauer));
+    steuerung.target.lerp(ziel, 0.1);
+  }
+  if (!xrFuehrt) steuerung.update();
+
+  // Die reine Zeichenzeit. Sie zaehlt mehr als die Bildrate: ein Fenster im
+  // Hintergrund bekommt weniger Bilder, aber jedes einzelne kostet gleich viel.
+  const tz = performance.now();
+  renderer.render(scene, kamera);
+  // Der Ausschnitt des Tablets zeigt dieselbe Villa mit anderen Teilen.
+  xr.tabletDurchgang();
+  zeit += performance.now() - tz;
+
+  if (seit > AUFWAERMEN) {
+    bilder++; fenster += dt;
+    if (fenster >= 0.5) {           // gleitend ueber eine halbe Sekunde
+      befund.bps = Math.round(bilder / fenster);
+      befund.msJeBild = +(zeit / bilder).toFixed(1);
+      befund.zeichenaufrufe = renderer.info.render.calls;
+      bilder = 0; fenster = 0; zeit = 0;
+      if (stand) stand.innerHTML =
+        `EXR <b>${befund.exrMs} ms</b> · GLB <b>${befund.glbMs} ms</b> · ` +
+        `Shader <b>${befund.shaderMs} ms</b>` +
+        `<span>${netze} Netze · ${Math.round(dreiecke).toLocaleString('de')} Dreiecke · ` +
+        `29 Texturen · 14 Lichter</span>` +
+        `<span><b>${befund.bps} Bilder/s</b> · <b>${befund.msJeBild} ms</b> je Bild · `+
+        `${befund.zeichenaufrufe} Zeichenaufrufe · ` +
+        `${renderer.info.render.triangles.toLocaleString('de')} gezeichnet</span>`;
+    }
+  }
+});
+
+/* Was die Beratungsschritte brauchen. Sie sitzen in einer eigenen Datei,
+ * weil sie zur Seite gehören und nicht zur Szene — die Szene stellt nur
+ * bereit, was sie zum Vorführen braucht. */
+const huelleMat = new THREE.MeshStandardMaterial({
+  color: 0x8d949c, roughness: .9, transparent: true, opacity: .14, depthWrite: false });
+const gruppeVon = new Map();
+for (const [n_, g_] of Object.entries(meta.objectMapping || {})) {
+  gruppeVon.set(n_, g_); gruppeVon.set(n_.replace(/[ .]/g, '_'), g_);
+}
+const bauteile = [];
+scene.traverse(o => {
+  if (o.isMesh && gruppeVon.has(o.name)) { o.userData.gruppe = gruppeVon.get(o.name); bauteile.push(o); }
+});
+function hervorheben(behalten) {
+  for (const o of bauteile) {
+    const bleibt = !behalten || behalten.has(o.userData.gruppe);
+    if (bleibt) { if (o.userData.echt) { o.material = o.userData.echt; o.userData.echt = null; } }
+    else if (!o.userData.echt) { o.userData.echt = o.material; o.material = huelleMat; }
+  }
+}
+const innenL = []; scene.traverse(o => { if (o.isPointLight) { o.userData.voll = o.intensity; innenL.push(o); } });
+const sonneL = scene.getObjectByName('NK_Sun');
+const sonneVollL = sonneL ? sonneL.intensity : 2.25;
+function tageszeit(t) {
+  if (sonneL) sonneL.intensity = sonneVollL * (0.02 + 0.98 * t);
+  scene.environmentIntensity = 0.3 * (0.06 + 0.94 * t);
+  for (const l of innenL) l.intensity = l.userData.voll * (1.25 - 0.95 * t);
+  renderer.toneMappingExposure = 0.55 * (0.62 + 0.38 * t);
+  const u = himmel.material.uniforms;
+  u.turbidity.value = 2.2 + 8 * (1 - t);
+  u.rayleigh.value = 1.1 * (0.12 + 0.88 * t);
+}
+
+// Eine geführte Fahrt, nach der Uhr statt nach der Zahl der Bilder.
+let fahrt = null;
+function fahreZu(auge, ziel, sek = 2.0) {
+  fahrt = { vonA: kamera.position.clone(), vonZ: steuerung.target.clone(),
+            nachA: new THREE.Vector3().fromArray(auge),
+            nachZ: new THREE.Vector3().fromArray(ziel),
+            start: performance.now(), dauer: sek * 1000 };
+  ruhe = false;
+}
+
+window.__villa = {
+  schritt(i, s) {
+    if (!s) return;
+    fahreZu(s.auge, s.ziel);
+    hervorheben(s.gruppe === 'nichts' ? new Set() : s.gruppe ? new Set([s.gruppe]) : null);
+    tageszeit(s.licht);
+  },
+  zuruecksetzen() { hervorheben(null); tageszeit(1); fahrt = null; ruhe = true; },
+};
+
+Object.assign(window, { scene, kamera, renderer, steuerung, meta, THREE });

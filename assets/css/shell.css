@@ -747,150 +747,97 @@ html.is-leaving #page-fade {
   .demo-card:hover, .proj-gate:hover { transform: none; }
 }
 
+
 /* ==================================================================
-   Die Villa als Kopf der Startseite
+   Die Villa als Startseite
    ================================================================== */
 
-.villa-hero{position:relative;width:100%;height:100svh;min-height:34rem;
-  overflow:hidden;background:var(--obsidian,#17191C);
-  display:grid;grid-template-rows:1fr auto}
+.page-villa{display:block}
+.villa-hero{position:relative;width:100%;
+  height:calc(100svh - var(--leiste-hoehe, 62px));min-height:30rem;
+  overflow:hidden;background:var(--obsidian,#17191C)}
 .hero-standbild,.hero-leinwand{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;display:block}
-/* Das Standbild liegt oben, bis die Szene zeichnet — dann blendet es weg
-   und gibt den Blick frei, ohne dass dazwischen Schwarz steht. */
 .hero-standbild{z-index:1;transition:opacity .9s ease}
-.hero-leinwand{z-index:0;touch-action:pan-y}
-.villa-laeuft .hero-leinwand{touch-action:none}
+.villa-laeuft .hero-standbild{opacity:0}
+.hero-leinwand{z-index:0;touch-action:none}
 
-/* Ein Verlauf von unten, damit die Schrift auf jedem Bildinhalt lesbar
-   bleibt — ohne das Haus hinter einer grauen Scheibe zu begraben. */
-.villa-hero::after{content:"";position:absolute;inset:0;z-index:2;
-  pointer-events:none;
-  background:linear-gradient(to top,
-    #0d0f12e6 0%, #0d0f1299 26%, #0d0f1200 56%),
-    linear-gradient(to bottom, #0d0f1266 0%, #0d0f1200 22%)}
-
-.hero-inhalt{position:relative;z-index:3;align-self:end;
-  display:grid;gap:clamp(1.2rem,3vh,2.2rem);
-  padding:0 clamp(1.1rem,5vw,4rem) clamp(1.4rem,4vh,2.6rem)}
-.hero-wort{max-width:46rem}
-.hero-wort .gate-head{margin:0 0 .5rem}
-.hero-wort .gate-sub{margin:0;max-width:40rem}
-
-/* Die drei Türen: Text, keine Kästen. Das Hauptmenü oben trägt die
-   Navigation; dies hier ist eine Einladung, kein zweites Menü. */
-.hero-tueren{display:flex;flex-wrap:wrap;gap:clamp(.6rem,2vw,1.6rem)}
-.hero-tuer{flex:1 1 13rem;min-width:11rem;max-width:21rem;
-  display:grid;gap:.2rem;padding:.75rem .95rem;
-  border-radius:var(--radius-xs,12px);text-decoration:none;color:inherit;
-  border:1px solid #ffffff1f;background:#0e1114a6;
-  backdrop-filter:blur(10px);
-  transition:border-color .3s, background .3s, transform .3s, opacity .4s}
-.tuer-titel{font-weight:650;font-size:clamp(.95rem,1.5vw,1.08rem);
-  color:var(--licht,#F1EFEB);line-height:1.25}
-.tuer-sub{font-size:.8rem;line-height:1.45;color:#9EA5AD}
-.hero-tuer:hover,.hero-tuer:focus-visible{border-color:var(--teal,#009688);
-  background:#121619d9;transform:translateY(-3px)}
-.hero-tuer:focus-visible{outline:2px solid var(--teal-hell,#4DB6AC);outline-offset:3px}
-/* Ist eine gewählt, treten die anderen zurück — wie im Modell. */
-.tuer-aktiv .hero-tuer{opacity:.4}
-.tuer-aktiv .hero-tuer.ist-aktiv{opacity:1;border-color:var(--teal,#009688)}
-
-/* Die vier Schritte, klein in der Ecke. */
-.hero-schritte{position:absolute;z-index:4;
-  top:clamp(4.6rem,11vh,7rem);right:clamp(1rem,4vw,2.6rem);
-  width:min(19rem,42vw);
-  font-size:.8rem}
-.schritte-kopf{display:block;margin-bottom:.5rem;
-  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--warm,#D5B48A)}
-.hero-schritte ol{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
-.hero-schritte button{width:100%;cursor:pointer;text-align:left;
-  display:flex;align-items:baseline;gap:.5rem;
-  padding:.42rem .62rem;border-radius:10px;
-  border:1px solid #ffffff17;background:#0e1114b3;color:#C7CDD4;
-  font:600 .78rem/1.3 inherit;backdrop-filter:blur(8px);
-  transition:border-color .25s, color .25s, background .25s}
-.hero-schritte button i{font-style:normal;font-size:.62rem;color:#6b7279;
-  font-variant-numeric:tabular-nums}
-.hero-schritte button:hover,.hero-schritte button[aria-expanded=true]{
-  border-color:var(--teal,#009688);color:var(--licht,#F1EFEB);background:#12181cd9}
-.hero-schritte button[aria-expanded=true] i{color:var(--teal-hell,#4DB6AC)}
-.hero-schritte button:focus-visible{outline:2px solid var(--teal-hell,#4DB6AC);
-  outline-offset:2px}
-/* Der Text steht erst da, wenn sein Schritt dran ist. */
-.schritt-text{margin:0;overflow:hidden;
-  max-height:0;opacity:0;
-  font-size:.74rem;line-height:1.5;color:#9EA5AD;
-  transition:max-height .45s ease, opacity .35s ease, padding .45s ease}
-[aria-expanded=true] + .schritt-text{max-height:11rem;opacity:1;
-  padding:.45rem .7rem .15rem}
-
-/* ---- Was unter dem Kopf steht ---- */
-.abschnitt-kopf{margin:0 0 clamp(1.4rem,4vh,2.4rem)}
-.leistungen{padding:clamp(3.5rem,9vh,6rem) 0}
-.leistung-reihe{display:grid;gap:clamp(1rem,2.5vw,1.8rem);
-  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.leistung{display:grid;gap:.5rem;align-content:start;
-  padding:clamp(1.1rem,2.5vw,1.6rem);
-  border:1px solid #ffffff14;border-radius:var(--radius,16px);
-  background:#ffffff06;transition:border-color .3s, transform .3s, background .3s}
-.leistung:hover{border-color:#4DB6AC55;background:#ffffff0a;transform:translateY(-4px)}
-.leistung-num{font:600 .68rem/1 inherit;letter-spacing:.14em;
-  color:var(--warm,#D5B48A);font-variant-numeric:tabular-nums}
-.leistung h3{margin:0;font-size:clamp(1.02rem,1.7vw,1.2rem)}
-.leistung h3 a{color:inherit;text-decoration:none}
-.leistung h3 a::after{content:"";position:absolute;inset:0}
-.leistung{position:relative}
-.leistung p{margin:0;font-size:.88rem;line-height:1.6;color:#9EA5AD}
-.leistung-mehr{margin-top:.3rem;font-size:.76rem;font-weight:600;
-  color:var(--teal-hell,#4DB6AC);text-decoration:none}
-
-@media (max-width:860px){
-  .hero-schritte{position:static;width:auto;
-    margin:0 clamp(1.1rem,5vw,4rem) clamp(1rem,3vh,1.6rem);
-    order:-1}
-  .villa-hero{grid-template-rows:1fr auto auto}
-  .hero-schritte ol{grid-template-columns:repeat(2,1fr);display:grid}
-  .hero-schritte li{min-width:0}
-  .schritt-text{grid-column:1 / -1}
-}
-@media (max-width:620px){
-  .villa-hero{height:92svh}
-  .hero-tueren{gap:.45rem}
-  .hero-tuer{flex:1 1 100%;padding:.6rem .8rem}
-  .tuer-sub{display:none}
-  .hero-schritte ol{grid-template-columns:1fr 1fr}
-}
-/* Wer Bewegung abbestellt hat, bekommt das Standbild und keine Fahrt. */
-@media (prefers-reduced-motion:reduce){
-  .hero-standbild{transition:none}
-  .leistung,.hero-tuer{transition:none}
-}
-
-/* Auf einem hohen, schmalen Schirm nimmt der Textblock die halbe Höhe ein
-   und liegt damit mitten im Bild statt an seinem dunklen Rand. Der
-   Verlauf allein reicht dort nicht — der Text bekommt seine eigene
-   Unterlage, damit er lesbar bleibt, egal was die Kamera gerade zeigt. */
-@media (max-width:860px){
-  .villa-hero::after{
-    background:linear-gradient(to top,
-      #0b0d10f2 0%, #0b0d10e0 34%, #0b0d1099 54%, #0b0d1000 76%),
-      linear-gradient(to bottom, #0b0d1080 0%, #0b0d1000 18%)}
-  .hero-wort{
-    padding:.9rem 1rem 1rem;margin-left:-1rem;margin-right:-1rem;
-    border-radius:var(--radius-xs,12px);
-    background:linear-gradient(to bottom,#0b0d1000,#0b0d10cc 22%,#0b0d10e6)}
-  .hero-wort .gate-sub{color:#b4bac1}
-}
-
-/* Der Ladehinweis. Er steht nur so lange, wie wirklich geladen wird —
-   läuft die Szene, blendet er weg; scheitert sie, verschwindet er auch,
-   denn dann ist das Standbild die Antwort und kein Warten mehr. */
-.hero-laden{position:absolute;z-index:3;left:50%;top:48%;translate:-50% -50%;
+.hero-laden{position:absolute;z-index:3;left:50%;top:46%;translate:-50% -50%;
   margin:0;padding:.5rem .95rem;border-radius:999px;
   background:#0b0d10b3;backdrop-filter:blur(8px);
-  color:#9EA5AD;font-size:.76rem;letter-spacing:.04em;
-  transition:opacity .5s ease}
-.villa-laeuft .hero-laden,.villa-ohne .hero-laden{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){ .hero-laden{transition:none} }
+  color:#9EA5AD;font-size:.76rem;letter-spacing:.04em}
+
+/* Der Einleitungstext: klein, links unten, und er tritt zurück, sobald
+   ein Bereich offen ist — dann soll das Haus sprechen. */
+.hero-wort{position:absolute;z-index:3;left:clamp(1rem,4vw,3rem);
+  bottom:clamp(5rem,14vh,7.5rem);max-width:min(34rem,58vw);
+  transition:opacity .4s ease}
+.hero-wort .gate-head{margin:0 0 .35rem;font-size:clamp(1.3rem,3vw,2.1rem)}
+.hero-wort .gate-sub{margin:0;font-size:clamp(.78rem,1.1vw,.9rem);
+  line-height:1.6;color:#9EA5AD}
+body:has(.hero-tueren button[aria-pressed=true]:not([data-tuer=viz])) .hero-wort{
+  opacity:0;pointer-events:none}
+
+/* Die drei Bereiche: klein, mittig, in der Szene — wie im Piloten. */
+.hero-tueren{position:absolute;z-index:5;left:50%;translate:-50% 0;
+  bottom:var(--leiste-unten, clamp(1rem,3.5vh,2rem));
+  transition:bottom .35s ease;
+  display:flex;gap:.3rem;padding:.32rem;
+  border-radius:15px;background:#101317e0;border:1px solid #ffffff1f;
+  backdrop-filter:blur(14px)}
+.hero-tueren button{cursor:pointer;white-space:nowrap;
+  padding:.5rem .9rem;border-radius:11px;border:1px solid transparent;
+  background:transparent;color:#C7CDD4;
+  font:600 11.5px/1.35 Inter,system-ui,sans-serif;
+  transition:background .25s, color .25s, border-color .25s}
+.hero-tueren button:hover{background:#ffffff14;color:var(--licht,#F1EFEB)}
+.hero-tueren button[aria-pressed=true]{background:#00968826;
+  border-color:var(--teal-hell,#4DB6AC);color:var(--licht,#F1EFEB)}
+.hero-tueren button:focus-visible{outline:2px solid var(--teal-hell,#4DB6AC);outline-offset:3px}
+
+.hero-weiter{position:absolute;z-index:5;left:50%;translate:-50% 0;
+  bottom:calc(var(--leiste-unten, clamp(1rem,3.5vh,2rem)) + 3.4rem);
+  transition:bottom .35s ease;
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.36rem .8rem;border-radius:999px;text-decoration:none;
+  border:1px solid #4DB6AC55;background:#101317e0;color:var(--warm,#D5B48A);
+  font:600 10.5px/1.4 Inter,system-ui,sans-serif;backdrop-filter:blur(12px)}
+.hero-weiter:hover{border-color:#4DB6AC;color:var(--licht,#F1EFEB)}
+
+/* Die vier Schritte: am Rechner in der Ecke der Szene, auf dem Telefon
+   darunter — dort nähmen sie dem Haus sonst die halbe Höhe. */
+.hero-schritte{position:absolute;z-index:5;
+  top:clamp(5rem,10vh,7rem);right:clamp(1rem,3vw,2.2rem);
+  width:min(18rem,34vw)}
+.schritte-kopf{display:block;margin-bottom:.45rem;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm,#D5B48A)}
+.hero-schritte ol{list-style:none;margin:0;padding:0;display:grid;gap:.28rem}
+.hero-schritte button{width:100%;cursor:pointer;text-align:left;
+  display:flex;align-items:baseline;gap:.5rem;
+  padding:.4rem .6rem;border-radius:10px;
+  border:1px solid #ffffff17;background:#101317c7;color:#C7CDD4;
+  font:600 .76rem/1.3 Inter,system-ui,sans-serif;backdrop-filter:blur(8px);
+  transition:border-color .25s, color .25s, background .25s}
+.hero-schritte button i{font-style:normal;font-size:.6rem;color:#6b7279;
+  font-variant-numeric:tabular-nums}
+.hero-schritte button:hover,.hero-schritte button[aria-expanded=true]{
+  border-color:var(--teal,#009688);color:var(--licht,#F1EFEB);background:#12181cdd}
+.hero-schritte button[aria-expanded=true] i{color:var(--teal-hell,#4DB6AC)}
+.hero-schritte button:focus-visible{outline:2px solid var(--teal-hell,#4DB6AC);outline-offset:2px}
+.schritt-text{margin:0;overflow:hidden;max-height:0;opacity:0;
+  font-size:.72rem;line-height:1.5;color:#9EA5AD;
+  transition:max-height .4s ease, opacity .3s ease, padding .4s ease}
+[aria-expanded=true] + .schritt-text{max-height:11rem;opacity:1;padding:.4rem .65rem .1rem}
+
+@media (max-width:900px){
+  /* Unter die Villa, nicht darüber. */
+  .hero-schritte{position:static;width:auto;
+    padding:clamp(1.4rem,5vw,2.4rem) clamp(1rem,5vw,2.4rem)}
+  .hero-schritte ol{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+  .schritt-text{grid-column:1 / -1}
+  .hero-wort{max-width:none;right:clamp(1rem,4vw,3rem);
+    bottom:clamp(4.6rem,13vh,6.4rem)}
+  .hero-wort .gate-sub{display:none}
+  .hero-tueren{width:calc(100% - 1.6rem);justify-content:center;flex-wrap:wrap}
+  .hero-tueren button{font-size:10.5px;padding:.45rem .6rem}
+}

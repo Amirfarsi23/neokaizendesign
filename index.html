@@ -41,11 +41,12 @@
 </script>
 
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=1796896568">
-<link rel="stylesheet" href="/assets/css/style.css?v=1796896568">
-<link rel="stylesheet" href="/assets/css/scroll.css?v=1796896568">
-<link rel="stylesheet" href="/assets/css/pieces.css?v=1796896568">
-<link rel="stylesheet" href="/assets/css/shell.css?v=1796896568">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=1796897462">
+<link rel="stylesheet" href="/assets/css/style.css?v=1796897462">
+<link rel="stylesheet" href="/assets/css/scroll.css?v=1796897462">
+<link rel="stylesheet" href="/assets/css/pieces.css?v=1796897462">
+<link rel="stylesheet" href="/assets/css/shell.css?v=1796897462">
+  <link rel="stylesheet" href="/assets/css/villa.css?v=1796897462">
 <link rel="icon" type="image/png" href="/assets/img/brand/favicon.png">
 </head>
 <body class="has-bar">
@@ -70,7 +71,7 @@
 
 <main id="page" class="page-villa">
 
-<section class="villa-hero" id="villa-hero" aria-label="Beispielprojekt Alpenvilla">
+<section class="villa-hero" id="villa-hero" aria-label="Alpenvilla — Beispielprojekt">
 
   <img class="hero-standbild" src="/assets/img/villa/hero.webp"
        srcset="/assets/img/villa/hero-klein.webp 480w,
@@ -79,164 +80,48 @@
   <canvas class="hero-leinwand" aria-hidden="true"></canvas>
   <p class="hero-laden" aria-live="polite">Villa wird geladen …</p>
 
-  <div class="hero-inhalt">
-    <div class="hero-wort reveal">
-      <h2 class="gate-head">Digitale Lösungen für Planung und Bau.</h2>
-      <p class="gate-sub">Wir verbinden Ingenieurwissen, Design und Technologie. Wir analysieren Ihre Arbeitsprozesse und entwickeln individuelle Software, immersive Anwendungen und Visualisierungen für Architektur, Ingenieurwesen und Bau.</p>
-    </div>
-
-    <nav class="hero-tueren" aria-label="Unsere drei Bereiche">      <a class="hero-tuer" href="/software/" data-tuer="software">
-        <span class="tuer-titel">Software &amp; Plugins</span>
-        <span class="tuer-sub">Individuelle Software, Revit-Plugins und Automation.</span>
-      </a>      <a class="hero-tuer" href="/xr/" data-tuer="xr">
-        <span class="tuer-titel">Virtual · Augmented · Mixed Reality</span>
-        <span class="tuer-sub">Immersive Technologien für Planung und Bau.</span>
-      </a>      <a class="hero-tuer" href="/visualisierung/" data-tuer="visualization">
-        <span class="tuer-titel">Architektur &amp; Visualisierung</span>
-        <span class="tuer-sub">3D-Visualisierung, Design und Animation.</span>
-      </a>    </nav>
+  <div class="hero-wort">
+    <h2 class="gate-head">Digitale Lösungen für Planung und Bau.</h2>
+    <p class="gate-sub">Wir verbinden Ingenieurwissen, Design und Technologie. Wir analysieren Ihre Arbeitsprozesse und entwickeln individuelle Software, immersive Anwendungen und Visualisierungen für Architektur, Ingenieurwesen und Bau.</p>
   </div>
 
-  <div class="hero-schritte">
-    <span class="schritte-kopf">Beratung</span>
-    <ol>      <li>
-        <button type="button" data-schritt="0" aria-expanded="false">
-          <i aria-hidden="true">01</i><span>Verstehen</span>
-        </button>
-        <p class="schritt-text">Wir hören uns Ihre bestehenden Abläufe an und erfassen, welche Aufgaben viel Zeit kosten.</p>
-      </li>      <li>
-        <button type="button" data-schritt="1" aria-expanded="false">
-          <i aria-hidden="true">02</i><span>Analysieren</span>
-        </button>
-        <p class="schritt-text">Wir prüfen Ihre Arbeitsprozesse – auch daraufhin, ob vorhandene Werkzeuge das Problem bereits lösen.</p>
-      </li>      <li>
-        <button type="button" data-schritt="2" aria-expanded="false">
-          <i aria-hidden="true">03</i><span>Lösungen entwickeln</span>
-        </button>
-        <p class="schritt-text">Wir schlagen praktikable technische Ansätze vor und besprechen Umfang und Machbarkeit.</p>
-      </li>      <li>
-        <button type="button" data-schritt="3" aria-expanded="false">
-          <i aria-hidden="true">04</i><span>Umsetzen</span>
-        </button>
-        <p class="schritt-text">Nach Beauftragung entwickeln und integrieren wir die vereinbarte Lösung und prüfen sie gemeinsam mit Ihnen.</p>
-      </li>    </ol>
-  </div>
+  <nav class="hero-tueren" aria-label="Unsere drei Bereiche">
+    <button type="button" data-tuer="software" aria-pressed="false">Software &amp; Tools</button>
+    <button type="button" data-tuer="xr" aria-pressed="false">VR · AR · MR</button>
+    <button type="button" data-tuer="viz" aria-pressed="true">Visualisierung</button>
+  </nav>
+
+  <a class="hero-weiter" href="/visualisierung/"><span></span>
+    <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+      <path d="M2 10 L10 2 M4.4 2 H10 V7.6" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round"/></svg></a>
 </section>
 
-<section class="leistungen">
-  <div class="section-wrap">
-    <h2 class="abschnitt-kopf reveal">Drei Bereiche, ein Ansatz.</h2>
-    <div class="leistung-reihe reveal">      <article class="leistung">
-        <span class="leistung-num" aria-hidden="true">01</span>
-        <h3><a href="/software/">Software &amp; Plugins</a></h3>
-        <p>Individuelle Software, Revit-Plugins und Automation.</p>
-        <span class="leistung-mehr">Software &amp; Plugins ansehen
-          <span aria-hidden="true">↗</span></span>
-      </article>      <article class="leistung">
-        <span class="leistung-num" aria-hidden="true">02</span>
-        <h3><a href="/xr/">Virtual · Augmented · Mixed Reality</a></h3>
-        <p>Immersive Technologien für Planung und Bau.</p>
-        <span class="leistung-mehr">VR, AR &amp; MR ansehen
-          <span aria-hidden="true">↗</span></span>
-      </article>      <article class="leistung">
-        <span class="leistung-num" aria-hidden="true">03</span>
-        <h3><a href="/visualisierung/">Architektur &amp; Visualisierung</a></h3>
-        <p>3D-Visualisierung, Design und Animation.</p>
-        <span class="leistung-mehr">Architektur &amp; Visualisierung ansehen
-          <span aria-hidden="true">↗</span></span>
-      </article>    </div>
-  </div>
+<section class="hero-schritte" aria-label="Beratung">
+  <span class="schritte-kopf">Beratung</span>
+  <ol>    <li>
+      <button type="button" data-schritt="0" aria-expanded="false">
+        <i aria-hidden="true">01</i><span>Verstehen</span>
+      </button>
+      <p class="schritt-text">Wir hören uns Ihre bestehenden Abläufe an und erfassen, welche Aufgaben viel Zeit kosten.</p>
+    </li>    <li>
+      <button type="button" data-schritt="1" aria-expanded="false">
+        <i aria-hidden="true">02</i><span>Analysieren</span>
+      </button>
+      <p class="schritt-text">Wir prüfen Ihre Arbeitsprozesse – auch daraufhin, ob vorhandene Werkzeuge das Problem bereits lösen.</p>
+    </li>    <li>
+      <button type="button" data-schritt="2" aria-expanded="false">
+        <i aria-hidden="true">03</i><span>Lösungen entwickeln</span>
+      </button>
+      <p class="schritt-text">Wir schlagen praktikable technische Ansätze vor und besprechen Umfang und Machbarkeit.</p>
+    </li>    <li>
+      <button type="button" data-schritt="3" aria-expanded="false">
+        <i aria-hidden="true">04</i><span>Umsetzen</span>
+      </button>
+      <p class="schritt-text">Nach Beauftragung entwickeln und integrieren wir die vereinbarte Lösung und prüfen sie gemeinsam mit Ihnen.</p>
+    </li>  </ol>
 </section>
 
-<section class="demos" id="demos">
-  <div class="section-header reveal">
-    <p class="section-label">Demonstratoren</p>
-    <h2>Interaktive Technologiedemonstratoren</h2>
-    <p class="section-sub">Die folgenden Anwendungen veranschaulichen beispielhaft, welche individuellen digitalen Werkzeuge wir entwickeln können.</p>
-  </div>
-
-  <ul class="demo-grid reveal">    <li class="demo-card">
-      <div class="demo-media">
-        <picture>
-          <source srcset="/assets/img/demos/eicha-kuchl.webp?v=1796896568" type="image/webp">
-          <img src="/assets/img/demos/eicha-kuchl.jpg?v=1796896568" alt="Bildschirmaufnahme aus Eicha Kuchl"
-               width="900" height="562" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="demo-body">
-        <h3 class="demo-name"><a class="demo-link" href="/tools/eicha-kuchl/">Eicha Kuchl</a></h3>
-        <p class="demo-lead">Türen aufmachen, bevor die Küche steht</p>
-        <span class="demo-cta" aria-hidden="true">
-          Demo ausprobieren
-          <svg viewBox="0 0 24 24" width="13" height="13"><polyline points="9,6 15,12 9,18"/></svg>
-        </span>
-      </div>
-    </li>    <li class="demo-card">
-      <div class="demo-media">
-        <picture>
-          <source srcset="/assets/img/demos/badplaner.webp?v=1796896568" type="image/webp">
-          <img src="/assets/img/demos/badplaner.jpg?v=1796896568" alt="Bildschirmaufnahme aus Badplaner 3D"
-               width="900" height="562" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="demo-body">
-        <h3 class="demo-name"><a class="demo-link" href="/tools/badplaner/">Badplaner 3D</a></h3>
-        <p class="demo-lead">Das Bad begehen, bevor es gefliest ist</p>
-        <span class="demo-cta" aria-hidden="true">
-          Demo ausprobieren
-          <svg viewBox="0 0 24 24" width="13" height="13"><polyline points="9,6 15,12 9,18"/></svg>
-        </span>
-      </div>
-    </li>    <li class="demo-card">
-      <div class="demo-media">
-        <picture>
-          <source srcset="/assets/img/demos/gartenplaner.webp?v=1796896568" type="image/webp">
-          <img src="/assets/img/demos/gartenplaner.jpg?v=1796896568" alt="Bildschirmaufnahme aus Gartenplaner 3D"
-               width="900" height="562" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="demo-body">
-        <h3 class="demo-name"><a class="demo-link" href="/tools/gartenplaner/">Gartenplaner 3D</a></h3>
-        <p class="demo-lead">Den Garten erleben, bevor der erste Spaten sticht</p>
-        <span class="demo-cta" aria-hidden="true">
-          Demo ausprobieren
-          <svg viewBox="0 0 24 24" width="13" height="13"><polyline points="9,6 15,12 9,18"/></svg>
-        </span>
-      </div>
-    </li>  </ul>
-
-  <p class="demo-notice reveal">Die gezeigten Anwendungen dienen ausschließlich der Veranschaulichung und dem Test technischer Möglichkeiten. Sie sind keine standardisierten Kaufprodukte. Bei individuellen Kundenprojekten werden Funktionsumfang, Gestaltung, technische Umsetzung und Qualitätsniveau auf die konkreten Anforderungen abgestimmt.</p>
-</section>
-<section class="consult" id="beratung">
-  <div class="section-wrap">
-    <div class="consult-grid reveal">
-
-      <div class="consult-copy">
-        <p class="section-label">Beratung</p>
-        <h2 class="consult-head">Ihre Herausforderung. Unsere Expertise.</h2>
-        <p class="consult-body">Sie wissen noch nicht, welche Technologie Sie benötigen? Gemeinsam identifizieren wir zeitaufwendige Aufgaben und Optimierungspotenziale in Ihren Arbeitsprozessen. Auf dieser Grundlage entwickeln wir passende Lösungsansätze und setzen diese auf Wunsch individuell um.</p>
-        <div class="tool-actions">
-          <a class="tool-cta" href="/kontakt/">Beratung anfragen</a>
-        </div>
-      </div>
-
-      <ol class="consult-steps">        <li>
-          <span class="consult-step-k">Verstehen</span>
-          <span class="consult-step-v">Wir hören uns Ihre bestehenden Abläufe an und erfassen, welche Aufgaben viel Zeit kosten.</span>
-        </li>        <li>
-          <span class="consult-step-k">Analysieren</span>
-          <span class="consult-step-v">Wir prüfen Ihre Arbeitsprozesse – auch daraufhin, ob vorhandene Werkzeuge das Problem bereits lösen.</span>
-        </li>        <li>
-          <span class="consult-step-k">Lösungen entwickeln</span>
-          <span class="consult-step-v">Wir schlagen praktikable technische Ansätze vor und besprechen Umfang und Machbarkeit.</span>
-        </li>        <li>
-          <span class="consult-step-k">Umsetzen</span>
-          <span class="consult-step-v">Nach Beauftragung entwickeln und integrieren wir die vereinbarte Lösung und prüfen sie gemeinsam mit Ihnen.</span>
-        </li>      </ol>
-
-    </div>
-  </div>
-</section>
 </main>
 
 <script type="importmap">
@@ -247,7 +132,8 @@
   }
 }
 </script>
-<script type="module" src="/assets/js/villa/hero-start.js?v=1796896568"></script>
+<script type="module" src="/assets/js/villa/szene.js?v=1796897462"></script>
+<script type="module" src="/assets/js/villa/schritte.js?v=1796897462"></script>
 
 
 <footer class="site-footer">
@@ -298,7 +184,7 @@
   if (to) location.replace(to);
 })();
 </script>
-<script src="/assets/js/pieces.js?v=1796896568"></script>
-<script src="/assets/js/main.js?v=1796896568"></script>
+<script src="/assets/js/pieces.js?v=1796897462"></script>
+<script src="/assets/js/main.js?v=1796897462"></script>
 </body>
 </html>
