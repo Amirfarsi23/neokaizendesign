@@ -43,7 +43,7 @@ const NOTIZEN = [
  * projizierte Shader liest sie ueber `map`, also genuegt es, dort ein
  * anderes Bild einzuhaengen. Der Massstab bleibt, wie er ist. */
 const VARIANTEN = [
-  { label: 'Eiche, sägerau',  bild: '/pilot/texturen/holz.jpg',
+  { label: 'Eiche, sägerau',  bild: '/assets/villa/texturen/holz.jpg',
     farbe: 0xffffff, rau: .60 },
   { label: 'Nussbaum geölt',  bild: '/tools/eicha-kuchl/assets/textures/wood/walnut-veneer.jpg',
     farbe: 0xb98f63, rau: .42 },
