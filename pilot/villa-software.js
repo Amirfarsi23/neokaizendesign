@@ -17,9 +17,25 @@ import * as THREE from 'three';
  * gross genug: 13 Decken, 18 Oeffnungen, 36 Einrichtungsteile. */
 const GRUPPEN = [
   { id: null,        label: 'Alles' },
-  { id: 'slab',      label: 'Decken' },
-  { id: 'window',    label: 'Öffnungen', auch: ['door'] },
-  { id: 'furniture', label: 'Einrichtung' },
+  { id: 'slab',      label: 'Decken',      ifc: 'IfcSlab' },
+  { id: 'window',    label: 'Öffnungen',   ifc: 'IfcWindow · IfcDoor', auch: ['door'] },
+  { id: 'furniture', label: 'Einrichtung', ifc: 'IfcFurnishingElement' },
+];
+
+/* Die Notizen aus dem urspruenglichen Piloten, mit seinen eigenen
+ * Beispieltexten. Sie zeigen, was das Werkzeug auf der Baustelle kann —
+ * aufgenommen oder gespeichert wird hier nichts, und das steht auch da. */
+const SYMBOLE = {
+  camera: '<rect x="2" y="4" width="12" height="9" rx="2"/><circle cx="8" cy="8.5" r="2.5"/><path d="m5 4 1-2h4l1 2"/>',
+  mic:    '<rect x="6" y="1" width="4" height="9" rx="2"/><path d="M3 7a5 5 0 0 0 10 0M8 12v3M5 15h6"/>',
+  text:   '<path d="M3 2h10v12H3zM5 5h6M5 8h6M5 11h4"/>',
+  file:   '<path d="M3 2h6l4 4v8H3zM9 2v4h4"/>',
+};
+const NOTIZEN = [
+  { id: 'photo', symbol: 'camera', name: 'Foto',       text: 'Beispiel: Fensteranschluss fotografieren.' },
+  { id: 'voice', symbol: 'mic',    name: 'Sprachnotiz', text: 'Beispiel: Montagehinweis als Sprachnotiz.' },
+  { id: 'text',  symbol: 'text',   name: 'Textnotiz',  text: 'Beispiel: Anschlussfuge vor Abnahme prüfen.' },
+  { id: 'file',  symbol: 'file',   name: 'Datei',      text: 'Beispiel: Technisches Datenblatt verknüpfen.' },
 ];
 
 /* Materialvarianten — das zweite Werkzeug aus dem urspruenglichen Piloten.
@@ -77,7 +93,18 @@ export class Bauteilfilter {
       <label><span>Material Fassade</span>
       <input type="range" min="0" max="${VARIANTEN.length - 1}" step="1" value="0"
              data-werkzeug="material">
-      <em class="sw-wert" data-fuer="material">${VARIANTEN[0].label}</em></label>`;
+      <em class="sw-wert" data-fuer="material">${VARIANTEN[0].label}</em></label>
+      <div class="sw-notizen">
+        <span>Notizen</span>
+        <div class="sw-knoepfe">${NOTIZEN.map(n => `
+          <button type="button" data-notiz="${n.id}" aria-pressed="false"
+                  title="${n.name}" aria-label="${n.name}">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="1.3" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">${SYMBOLE[n.symbol]}</svg>
+          </button>`).join('')}</div>
+        <em class="sw-notiztext">Beispielnotiz, ohne Aufnahme oder Speicherung.</em>
+      </div>`;
     this.wurzel.appendChild(d);
     this.schicht = d;
     this.regler = d.querySelector('[data-werkzeug=filter]');
@@ -86,11 +113,26 @@ export class Bauteilfilter {
     this.matWert = d.querySelector('[data-fuer=material]');
     this.regler.addEventListener('input', () => this.#setzen(+this.regler.value));
     this.matRegler.addEventListener('input', () => this.variante(+this.matRegler.value));
+
+    this.notizText = d.querySelector('.sw-notiztext');
+    d.querySelector('.sw-knoepfe').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-notiz]');
+      if (!b) return;
+      const n = NOTIZEN.find(x => x.id === b.dataset.notiz);
+      for (const k of d.querySelectorAll('[data-notiz]'))
+        k.setAttribute('aria-pressed', String(k === b));
+      // Es wird nichts aufgenommen. Gezeigt wird, was dort stuende.
+      this.notizText.textContent = n.text;
+    });
   }
 
   #setzen(i) {
     const g = GRUPPEN[Math.max(0, Math.min(GRUPPEN.length - 1, i))];
-    this.wert.textContent = g.label;
+    // Neben der Gruppe steht ihre IFC-Klasse: das ist es, was in einer
+    // IFC-Datei an dieser Stelle steht, und der Pfeil sagt, wohin das geht.
+    this.wert.innerHTML = g.ifc
+      ? `${g.label} <i aria-hidden="true">→</i> <b>${g.ifc}</b>`
+      : g.label;
     const behalten = g.id === null ? null : new Set([g.id, ...(g.auch || [])]);
 
     let hervor = 0;

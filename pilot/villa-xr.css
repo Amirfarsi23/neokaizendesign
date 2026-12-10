@@ -138,3 +138,18 @@ body:has(.sw-regler.an) .weiterlesen{bottom:calc(var(--leiste-unten, 8rem) + 3.9
 .sw-regler{display:flex;gap:1.3rem;flex-wrap:wrap;align-items:flex-end;
   justify-content:center}
 @media (max-width:620px){ .sw-regler{gap:.9rem} }
+
+/* Notizen: vier Schaltflaechen und eine Zeile, die sagt, was dort stuende. */
+.sw-notizen{display:grid;gap:.3rem;justify-items:start}
+.sw-notizen>span{color:#9EA5AD;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.sw-knoepfe{display:flex;gap:.3rem}
+.sw-knoepfe button{display:grid;place-items:center;width:30px;height:30px;
+  padding:0;border-radius:9px;cursor:pointer;
+  border:1px solid #ffffff22;background:#17191C;color:#9EA5AD;
+  transition:border-color .2s, color .2s, background .2s}
+.sw-knoepfe button:hover{border-color:#4DB6AC88;color:#F1EFEB}
+.sw-knoepfe button[aria-pressed=true]{border-color:#4DB6AC;color:#4DB6AC;background:#00968820}
+.sw-knoepfe button:focus-visible{outline:2px solid #4DB6AC;outline-offset:2px}
+.sw-notiztext{font-style:normal;color:#9EA5AD;font-size:10.5px;max-width:30ch}
+.sw-wert i{color:#6b7279;font-style:normal;padding:0 .1rem}
+.sw-wert b{color:#4DB6AC;font-weight:600}
