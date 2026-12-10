@@ -80,10 +80,56 @@
 .tueren button:focus-visible{outline:2px solid #4DB6AC;outline-offset:3px}
 /* Solange die Brille auf ist, sitzen die Regler unten — die Tueren weichen
    nach oben aus, damit sich beide nicht ueberlagern. */
-/* Gemessen: die Regler reichen bis 123 px Hoehe, die Tuerleiste ist 51 px
-   hoch. Bei 20vh ueberlappten beide um 28 px. */
-.tueren.hoch{bottom:clamp(10rem,26vh,14rem)}
+/* Die Leisten stapeln sich von unten. Wie hoch das Reglerfeld ist, haengt
+   davon ab, wie viele Regler gerade sichtbar sind — darum wird es gemessen
+   und in --leiste-unten geschrieben, statt hier geraten zu werden. */
+.tueren.hoch{bottom:var(--leiste-unten, 10rem)}
 @media (max-width:620px){
   .tueren{gap:.2rem;padding:.3rem;width:calc(100% - 1.6rem);justify-content:center}
   .tueren button{padding:.5rem .6rem;font-size:11px}
 }
+
+/* Der Tischregler gehoert ins Tablet und sonst nirgendwohin. */
+.xr-nur-tablet{display:none}
+.xr-schicht.tablet .xr-nur-tablet{display:grid}
+
+/* Der Weg auf die zugehoerige Seite. Er sitzt ueber der Tuerleiste, bleibt
+   immer sichtbar und wandert mit ihr nach oben, wenn die Brille auf ist. */
+.weiterlesen{position:fixed;left:50%;translate:-50% 0;
+  bottom:clamp(4.4rem,11vh,6.2rem);z-index:5;
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.4rem .9rem;border-radius:999px;text-decoration:none;
+  border:1px solid #4DB6AC55;background:#12151ad9;color:#D5B48A;
+  font:600 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;
+  backdrop-filter:blur(12px);
+  transition:border-color .25s, color .25s, background .25s, bottom .35s}
+.weiterlesen:hover{border-color:#4DB6AC;color:#F1EFEB;background:#1a1e23}
+.weiterlesen:focus-visible{outline:2px solid #4DB6AC;outline-offset:3px}
+.weiterlesen svg{flex:none}
+body:has(.tueren.hoch) .weiterlesen{bottom:calc(var(--leiste-unten, 10rem) + 3.9rem)}
+@media (max-width:620px){
+  .weiterlesen{font-size:10px;padding:.35rem .7rem}
+}
+
+/* Der Bauteilfilter sitzt wie die anderen Regler unten. */
+.sw-regler{position:fixed;left:50%;translate:-50% 14px;
+  bottom:clamp(1.6rem,7vh,4.5rem);z-index:4;pointer-events:auto;
+  padding:.75rem 1.1rem;border-radius:18px;
+  background:#12151add;border:1px solid #ffffff1f;backdrop-filter:blur(14px);
+  font:500 11px/1.5 Inter,system-ui,sans-serif;color:#F1EFEB;
+  opacity:0;visibility:hidden;
+  transition:opacity .5s ease, translate .5s ease, visibility .5s}
+.sw-regler.an{opacity:1;translate:-50% 0;visibility:visible}
+.sw-regler label{display:grid;gap:.3rem;justify-items:start}
+.sw-regler span{color:#9EA5AD;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.sw-regler em{font-style:normal;color:#D5B48A}
+.sw-regler input[type=range]{-webkit-appearance:none;appearance:none;
+  width:clamp(150px,30vw,230px);height:3px;border-radius:2px;
+  background:#ffffff26;outline:none;cursor:pointer}
+.sw-regler input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:#F1EFEB;
+  border:3px solid #009688;cursor:grab}
+.sw-regler input[type=range]::-moz-range-thumb{width:15px;height:15px;
+  border-radius:50%;background:#F1EFEB;border:3px solid #009688;cursor:grab}
+body:has(.sw-regler.an) .tueren{bottom:var(--leiste-unten, 8rem)}
+body:has(.sw-regler.an) .weiterlesen{bottom:calc(var(--leiste-unten, 8rem) + 3.9rem)}

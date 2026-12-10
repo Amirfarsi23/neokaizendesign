@@ -40,11 +40,17 @@
 <div id="stand">—</div>
 
 <nav class="tueren" aria-label="Dienste">
-  <button type="button" data-tuer="software" disabled
-          title="Noch nicht Teil dieses Prototyps">Software &amp; Tools</button>
+  <button type="button" data-tuer="software" aria-pressed="false">Software &amp; Tools</button>
   <button type="button" data-tuer="xr" aria-pressed="false">VR · AR · MR</button>
   <button type="button" data-tuer="viz" aria-pressed="true">Visualisierung</button>
 </nav>
+
+<!-- Wer hier etwas gesehen hat, soll weiterlesen koennen. Ein Weg je Tuer,
+     auf die Seite, die zu dem gehoert, was gerade zu sehen war. -->
+<a class="weiterlesen" href="/visualisierung/">
+  <span></span><svg viewBox="0 0 12 12" aria-hidden="true" width="11" height="11">
+    <path d="M2 10 L10 2 M4.4 2 H10 V7.6" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round"/></svg></a>
 
 <script type="importmap">
 {"imports":{
@@ -62,6 +68,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky }           from 'three/addons/objects/Sky.js';
 import * as Mat          from './villa-materialien.js';
 import { XrSzene }       from './villa-xr.js';
+import * as Garten       from './villa-garten.js';
+import { Bauteilfilter } from './villa-software.js';
 
 // Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
 // ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben
@@ -199,9 +207,19 @@ const steuerung = new OrbitControls(kamera, renderer.domElement);
 steuerung.target.copy(ziel);
 steuerung.enableDamping = true;
 steuerung.dampingFactor = 0.06;
-steuerung.minDistance = 12;
-steuerung.maxDistance = 120;
-steuerung.maxPolarAngle = Math.PI/2 - 0.04;   // nicht unter den Boden
+steuerung.minDistance = 16;
+steuerung.maxDistance = 85;
+steuerung.maxPolarAngle = Math.PI/2 - 0.06;   // nicht unter den Boden
+steuerung.minPolarAngle = 0.35;               // und nicht senkrecht von oben
+
+// Hinter dem Haus ist nichts gebaut: dort stehen Rueckseiten ohne Material
+// und die Waende haben keine Innenseite. Der Schwenk bleibt deshalb auf der
+// Schauseite. Die Heldenkamera steht auf -37.0 Grad; 130 Grad um sie
+// herum sind -102.0 bis 28.0.
+const SCHAU = -36.9872 * Math.PI / 180;
+const SPANNE = 130 * Math.PI / 180;
+steuerung.minAzimuthAngle = SCHAU - SPANNE / 2;
+steuerung.maxAzimuthAngle = SCHAU + SPANNE / 2;
 steuerung.update();
 
 const RUHETEXT = '<b>Prüfstand.</b> Ziehen dreht die Kamera, Rad zoomt. ' +
@@ -209,7 +227,7 @@ const RUHETEXT = '<b>Prüfstand.</b> Ziehen dreht die Kamera, Rad zoomt. ' +
 const XRTEXT = '<b>VR · AR · MR.</b> Augenhöhe 1,70 m — ' +
   'die Regler bleiben bedienbar.';
 const hinweis = document.getElementById('hinweis');
-hinweis.innerHTML = RUHETEXT;   // der Knopf steckt im Text, nicht im Markup
+hinweis.innerHTML = RUHETEXT;
 let ruhe = true;
 
 steuerung.addEventListener('start', () => {
@@ -238,6 +256,13 @@ document.getElementById('laden').classList.add('weg');
 // zurueckstehen, solange sie laeuft.
 const xr = new XrSzene({ scene, kamera, renderer, himmel, steuerung });
 
+// Software & Tools war bisher nur eine Beschriftung. Die Zuordnung jedes
+// Netzes zu seiner Bauteilgruppe liegt im Export bereit — daraus wird der
+// Bauteilfilter, ohne etwas zu erfinden.
+const filter = new Bauteilfilter({
+  scene, zuordnung: (await (await fetch('./villa/villa_metadata.json')).json()).objectMapping });
+befund.bauteile = filter.bestand();
+
 // Welche Materialien traegt die Fassade? Nur die Zuordnung weiss das.
 const fassade = new Set();
 for (const netz of ['Timber_Wall_Right','Timber_Wall_Left','Timber_Fins','Roof_Soffit']) {
@@ -245,6 +270,10 @@ for (const netz of ['Timber_Wall_Right','Timber_Wall_Left','Timber_Fins','Roof_S
   if (o && o.material) fassade.add(o.material);
 }
 xr.fassadenMaterialien([...fassade]);
+
+// Schnee geht an alle dreifach projizierten Shader zugleich; nur die nach
+// oben gerichteten Flaechen nehmen ihn an.
+xr.schneeSetzen = (v) => Mat.schnee(v);
 
 // Was durch das Tablet sichtbar wird und sonst nicht: Hinweise an Bauteilen,
 // an echten Punkten des Modells aufgehaengt.
@@ -263,6 +292,25 @@ const punkt = (netz, anteil = .5, seite = .5) => {
 // Glasfront auf x -0.54, bei .50 auf +0.06, also 3.0 je Einheit. Der
 // Ausschnitt des Tablets reicht bis ±0.26 in der Breite und ±0.31 in der
 // Hoehe — die drei Punkte liegen verteilt darin.
+// Der Esstisch des Gartenplaners, massgleich an den Platz des gebauten
+// gesetzt. Er wird nur hinter dem Schirm des Tablets gezeigt — die Villa
+// selbst bleibt, wie sie ist.
+try {
+  const gTisch = await Garten.laden('overlap_table');
+  const villaTisch = scene.getObjectByName('Dining_Table');
+  const k = new THREE.Box3().setFromObject(villaTisch);
+  const m = new THREE.Vector3(); k.getCenter(m);
+  Garten.stellen(gTisch, { x: m.x, y: k.min.y, z: m.z, breiteM: 2.0, gier: 0 });
+  gTisch.name = 'Gartenplaner_Tisch';
+  xr.tischModelle([villaTisch], gTisch);
+  befund.tischGeladen = true;
+} catch (e) {
+  // Ohne den Tisch bleibt alles andere bedienbar; nur der dritte Regler
+  // bewirkt dann nichts.
+  console.warn('Gartenplaner-Tisch nicht geladen:', e.message);
+  befund.tischGeladen = false;
+}
+
 xr.hinweisePunkte([
   { ort: punkt('GF_Main_Glass', .70, .44), text: '3-fach verglast · Uw 0,7' },
   { ort: punkt('GF_Main_Glass', .54, .57), text: 'Schiebeelement, 3,4 m' },
@@ -272,19 +320,58 @@ xr.hinweisePunkte([
 const tueren = document.querySelector('.tueren');
 const tuerKnopf = (t) => tueren.querySelector(`[data-tuer="${t}"]`);
 
+const WEGE = {
+  software: ['/software/',       'Mehr über Software & Tools'],
+  xr:       ['/xr/',             'Mehr über VR, AR und MR'],
+  viz:      ['/visualisierung/', 'Mehr über Visualisierung'],
+};
+const weiter = document.querySelector('.weiterlesen');
+
 function tuerWaehlen(welche) {
-  const xrAn = welche === 'xr';
+  const xrAn = welche === 'xr', swAn = welche === 'software';
   if (xrAn && xr.phase === 'aus') { ruhe = false; xr.starten(); }
   if (!xrAn && xr.phase !== 'aus') { xr.beenden(); ruhe = true; }
-  tuerKnopf('xr').setAttribute('aria-pressed', String(xrAn));
-  tuerKnopf('viz').setAttribute('aria-pressed', String(!xrAn));
+  if (swAn && !filter.aktiv) filter.starten();
+  if (!swAn && filter.aktiv) filter.beenden();
+  for (const t of Object.keys(WEGE))
+    tuerKnopf(t)?.setAttribute('aria-pressed', String(t === welche));
   tueren.classList.toggle('hoch', xrAn);
   hinweis.innerHTML = xrAn ? XRTEXT : RUHETEXT;
+
+  const [ziel, text] = WEGE[welche];
+  weiter.href = ziel;
+  weiter.querySelector('span').textContent = text;
+  // Nach dem Umschalten steht ein anderes Reglerfeld da.
+  leistenStapeln(xrAn ? 'xr' : swAn ? 'software' : null);
 }
 tueren.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tuer]');
   if (b && !b.disabled) tuerWaehlen(b.dataset.tuer);
 });
+/* Die Leisten stapeln sich: Reglerfeld unten, darueber die Tueren, darueber
+ * der Weg. Wie hoch das Reglerfeld ist, entscheidet sich erst zur Laufzeit —
+ * mit vier Reglern ist es fast doppelt so hoch wie mit zweien. Also messen
+ * statt schaetzen, und bei jeder Aenderung neu. */
+let welcheLeiste = null;
+function leistenStapeln(welche = welcheLeiste) {
+  welcheLeiste = welche;
+  const feld = welche === 'xr' ? document.querySelector('.xr-regler')
+             : welche === 'software' ? document.querySelector('.sw-regler') : null;
+  if (!feld) { document.body.style.removeProperty('--leiste-unten'); return 0; }
+  // offsetHeight gilt auch, solange das Feld noch durchsichtig einblendet —
+  // nach der Deckkraft zu fragen war zu frueh und ergab jedes Mal nichts.
+  const unten = parseFloat(getComputedStyle(feld).bottom) || 0;
+  const px = Math.round(unten + feld.offsetHeight + 14);   // 14 px Luft
+  document.body.style.setProperty('--leiste-unten', px + 'px');
+  return px;
+}
+// Kommt ein Regler dazu oder faellt weg, aendert sich die Hoehe.
+for (const e of document.querySelectorAll('.xr-regler, .sw-regler'))
+  new ResizeObserver(() => leistenStapeln()).observe(e);
+addEventListener('resize', () => leistenStapeln());
+
+// Einmal zum Start, damit der Weg nicht leer beschriftet dasteht.
+tuerWaehlen('viz');
 
 const AUFWAERMEN = 1.5;  // Sekunden, die nicht in die Messung zaehlen
 let seit = 0, bilder = 0, fenster = 0, zeit = 0;
@@ -305,6 +392,8 @@ renderer.setAnimationLoop(() => {
   // Hintergrund bekommt weniger Bilder, aber jedes einzelne kostet gleich viel.
   const tz = performance.now();
   renderer.render(scene, kamera);
+  // Der Ausschnitt des Tablets zeigt dieselbe Villa mit anderen Teilen.
+  xr.tabletDurchgang();
   zeit += performance.now() - tz;
 
   if (seit > AUFWAERMEN) {

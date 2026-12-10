@@ -79,6 +79,8 @@ export class XrSzene {
         <rect x="224" y="82" width="552" height="420" rx="26" fill="none"
               stroke="#454c54" stroke-width="2.5"/>
         <circle cx="500" cy="96" r="3.4" fill="#2b3138"/>
+        <rect class="xr-schirm" x="238" y="96" width="524" height="392"
+              rx="12" fill="none" stroke="none"/>
         <!-- Eine Hand, die das Tablet an der unteren Ecke haelt. Nur eine
              Silhouette: sie soll den Massstab geben, nicht auffallen. -->
         <path class="xr-hand" d="M232 470
@@ -97,11 +99,19 @@ export class XrSzene {
         <label><span>Fassade</span>
           <input type="range" min="0" max="100" value="0" data-was="fassade">
           <em class="xr-wert">Eiche</em></label>
+        <label><span>Jahreszeit</span>
+          <input type="range" min="0" max="100" value="0" data-was="schnee">
+          <em class="xr-wert">Sommer</em></label>
+        <label class="xr-nur-tablet"><span>Esstisch</span>
+          <input type="range" min="0" max="100" value="0" data-was="tisch">
+          <em class="xr-wert">Wie gebaut</em></label>
         <button class="xr-weiter" type="button">Mit dem Tablet ansehen</button>
       </div>`;
     this.wurzel.appendChild(h);
     this.schicht = h;
     this.hinweise = h.querySelector('.xr-hinweise');
+    this.schirm = h.querySelector('.xr-schirm');
+    this.tisch = 0;
 
     for (const r of h.querySelectorAll('input[type=range]')) {
       r.addEventListener('input', () => {
@@ -110,10 +120,19 @@ export class XrSzene {
           this.tag = v;
           wert.textContent = v > .72 ? 'Tag' : v > .35 ? 'Dämmerung' : 'Nacht';
           this.#lichtSetzen();
-        } else {
+        } else if (r.dataset.was === 'fassade') {
           this.fassade = v;
           wert.textContent = v < .5 ? 'Eiche' : 'Anthrazit';
           this.#fassadeSetzen();
+        } else if (r.dataset.was === 'schnee') {
+          this.winter = v;
+          wert.textContent = v < .12 ? 'Sommer' : v < .62 ? 'Erster Schnee' : 'Winter';
+          this.schneeSetzen?.(v);
+        } else {
+          // Dieser Regler wirkt nur hinter dem Schirm des Tablets.
+          this.tisch = v;
+          wert.textContent = v < .5 ? 'Wie gebaut' : 'Gartenplaner';
+          this.#tischSetzen();
         }
       });
     }
@@ -152,6 +171,69 @@ export class XrSzene {
       m.color.copy(m.userData.eiche).lerp(m.userData.anthrazit, t);
       m.roughness = 0.6 + 0.16 * t;
     }
+  }
+
+  /* ---------- Was nur im Tablet gilt ----------
+   *
+   * Das Tablet soll eine andere Fassung derselben Villa zeigen, nicht das
+   * Projekt umbauen. Darum wird die Szene zweimal gezeichnet: einmal ganz,
+   * wie sie gebaut ist, und danach ein zweites Mal, auf das Rechteck des
+   * Schirms beschnitten, mit den Austauschteilen an Stelle der echten.
+   * Der Blickwinkel bleibt dabei derselbe — geschnitten wird nur, wohin
+   * die Bildpunkte fallen duerfen, nicht wie projiziert wird.
+   */
+
+  tischModelle(wieGebaut, alternativ) {
+    this.tischAlt = wieGebaut;      // Liste von Objekten der Villa
+    this.tischNeu = alternativ;     // das Modell aus dem Gartenplaner
+    if (alternativ) { alternativ.visible = false; this.scene.add(alternativ); }
+    this.#tischSetzen();
+  }
+
+  #tischSetzen() {
+    // Sichtbar wird erst im zweiten Durchgang umgeschaltet; hier steht nur,
+    // welche Fassung dort gelten soll.
+    this.tischNeuZeigen = this.tisch >= .5;
+    const wert = this.schicht.querySelector('[data-was=tisch]')
+      ?.parentElement.querySelector('.xr-wert');
+    if (wert) wert.textContent = this.tischNeuZeigen ? 'Gartenplaner' : 'Wie gebaut';
+  }
+
+  /* Das Rechteck des Schirms in Bildpunkten des Zeichenbereichs, von unten
+   * gerechnet — so will es WebGL. */
+  #schirmRechteck() {
+    const a = this.schirm.getBoundingClientRect();
+    const b = this.renderer.domElement.getBoundingClientRect();
+    const v = this.renderer.getPixelRatio();
+    return {
+      x: Math.round((a.left - b.left) * v),
+      y: Math.round((b.bottom - a.bottom) * v),
+      w: Math.round(a.width * v),
+      h: Math.round(a.height * v),
+    };
+  }
+
+  /* Nach dem gewoehnlichen Bild aufrufen. Zeichnet den Ausschnitt neu. */
+  tabletDurchgang() {
+    if (this.phase !== 'tablet' || !this.tischNeu) return false;
+    const r = this.#schirmRechteck();
+    if (r.w < 4 || r.h < 4) return false;
+
+    const anAus = (liste, sicht) => liste.forEach(o => { o.visible = sicht; });
+    anAus(this.tischAlt, !this.tischNeuZeigen);
+    this.tischNeu.visible = this.tischNeuZeigen;
+
+    this.renderer.setScissorTest(true);
+    this.renderer.setScissor(r.x, r.y, r.w, r.h);
+    // render() loescht innerhalb der Schere, also ersetzt der zweite
+    // Durchgang den Ausschnitt vollstaendig.
+    this.renderer.render(this.scene, this.kamera);
+    this.renderer.setScissorTest(false);
+
+    // Fuer das naechste gewoehnliche Bild wieder herstellen.
+    anAus(this.tischAlt, true);
+    this.tischNeu.visible = false;
+    return true;
   }
 
   /* Welche Materialien gehoeren zur Fassade? Von aussen gesetzt, weil nur

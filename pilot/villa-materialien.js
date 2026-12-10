@@ -61,10 +61,24 @@ const GLSL_HILFE = `
 
 /* Haengt die Weltlage an einen Standard-Shader und ersetzt das Lesen der
  * Farb-, Rauheits- und Normalenkarte durch die drei Projektionen. */
+// Jeder uebersetzte Shader kommt hierher, damit sich der Schnee spaeter
+// an allen zugleich stellen laesst.
+const shaderListe = [];
+
+/* Schnee liegt dort, wo die Flaeche nach oben zeigt — auf Gelaende, Dach
+ * und Terrasse, nicht an der Wand. Die Weltnormale steht im Shader schon
+ * fuer die drei Projektionen bereit, also kostet das nichts extra. */
+export function schnee(wieviel) {
+  for (const sh of shaderListe) if (sh.uniforms.uSchnee) sh.uniforms.uSchnee.value = wieviel;
+  return shaderListe.length;
+}
+
 function dreiflachMachen(material, skala, normalStaerke) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSkala = { value: skala };
     shader.uniforms.uNormStaerke = { value: normalStaerke };
+    shader.uniforms.uSchnee = { value: 0 };
+    shaderListe.push(shader);
 
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
@@ -79,17 +93,33 @@ function dreiflachMachen(material, skala, normalStaerke) {
       .replace('#include <common>', `#include <common>
         uniform float uSkala;
         uniform float uNormStaerke;
+        uniform float uSchnee;
         ${GLSL_HILFE}`)
       .replace('#include <map_fragment>', `
         vec3 dreiGew = dreiGewicht(normalize(vWeltNormale));
         #ifdef USE_MAP
           diffuseColor *= dreiLesen(map, vWeltOrt, dreiGew, uSkala);
-        #endif`)
+        #endif
+        if (uSchnee > 0.001) {
+          vec3 wn = normalize(vWeltNormale);
+          // Nur nach oben gerichtete Flaechen, und steile Haenge halten
+          // weniger als flache — darum der weiche Uebergang statt einer Kante.
+          float liegt = smoothstep(0.32, 0.78, wn.y);
+          // Etwas Unruhe aus der Textur selbst, damit die Decke nicht
+          // wie Farbe aussieht.
+          float koernung = 0.86 + 0.14 * fract(sin(dot(vWeltOrt.xz, vec2(12.99, 78.23))) * 43758.5);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.97) * koernung,
+                                 uSchnee * liegt);
+        }`)
       .replace('#include <roughnessmap_fragment>', `
         float roughnessFactor = roughness;
         #ifdef USE_ROUGHNESSMAP
           roughnessFactor *= dreiLesen(roughnessMap, vWeltOrt, dreiGew, uSkala).g;
-        #endif`)
+        #endif
+        if (uSchnee > 0.001) {
+          float liegt = smoothstep(0.32, 0.78, normalize(vWeltNormale).y);
+          roughnessFactor = mix(roughnessFactor, 0.92, uSchnee * liegt);
+        }`)
       .replace('#include <normal_fragment_maps>', `
         #ifdef USE_NORMALMAP
           normal = dreiNormale(normalMap, vWeltOrt, normalize(vWeltNormale),
