@@ -118,6 +118,13 @@ export function material({ farbe, normale, rauheit, skala = 0.5,
 const G = '/tools/gartenplaner/tex';
 const E = '/tools/eicha-kuchl/assets/textures';
 
+// Die drei eigenen Vorlagen. Sie kamen als Fotos: mit Rand, mit Naht und
+// nicht quadratisch. werkzeug/nahtlos.py schneidet den Rand weg und zieht
+// die Naht zusammen; der Kantensprung sank dabei von 38 auf 15 (Stein),
+// von 12 auf 0,6 (Beton) und von 10 auf 2,4 (Holz).
+const T = '/pilot/texturen';
+
+
 /* Welches Material des Exports bekommt welchen Satz.
  * Der Massstab ist in 1/Meter: 0.5 = Wiederholung alle 2 m. */
 export const ZUORDNUNG = {
@@ -147,11 +154,10 @@ export const ZUORDNUNG = {
 
   // Holz: Fassadenlattung und Moebel.
   'Wood_Cladding': {
-    farbe: `${E}/wood/hinoki-planks.jpg`, skala: .9,
-    rau: .62, grundfarbe: 0xd7b98e },
+    farbe: `${T}/holz.jpg`, skala: .45, rau: .6, grundfarbe: 0xe3d3bb },
 
   'NK | Timber grain': {
-    farbe: `${G}/oak_deck.jpg`, skala: .7, rau: .5, grundfarbe: 0xc9a173 },
+    farbe: `${T}/holz.jpg`, skala: .8, rau: .52, grundfarbe: 0xdcc8ab },
 
   // Wiese und Waldboden.
   'Terrain_Alpine': {
@@ -185,11 +191,9 @@ export const NACH_MESH = {
 
 export const SAETZE = {
   beton: {
-    farbe: `${E}/stone/concrete-wall.jpg`, skala: .22,
-    normalStaerke: .5, rau: .9, grundfarbe: 0xdad8d4 },
-  // Bis die Natursteinvorlage als Datei vorliegt, bleibt hier der
-  // gelieferte Bake stehen — ein falscher Stein waere schlechter als keiner.
-  naturstein: null,
+    farbe: `${T}/beton.jpg`, skala: .14, rau: .88, grundfarbe: 0xe8e7e4 },
+  naturstein: {
+    farbe: `${T}/naturstein.jpg`, skala: .55, rau: .93, grundfarbe: 0xcfc9c0 },
 };
 
 /* Ersetzt im geladenen Modell jedes zugeordnete Material.
