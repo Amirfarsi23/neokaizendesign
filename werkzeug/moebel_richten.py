@@ -75,8 +75,18 @@ for p in sys.argv[1:]:
     geaendert = 0
     print(f"\n  {p.split('/')[-1]}")
     for name, q in DREHUNG.items():
-        if 'matrix' in k[name]:
-            continue          # Massenmodell: symmetrische Kiste, nichts zu drehen
+        n = k[name]
+        if 'matrix' in n:
+            # Das Massenmodell legt seine Knoten als Matrix ab. Spaltenweise:
+            # die Drehung um die Hochachse steht auf 0 und 10, die Verschiebung
+            # bleibt auf 12, 13, 14 unberuehrt. 180 Grad heisst -1 und -1.
+            m = n['matrix']
+            soll = -1.0 if q == [0.0, 1.0, 0.0, 0.0] else 1.0
+            if round(m[0], 6) != soll:
+                m[0], m[10] = soll, soll
+                geaendert += 1
+                print(f"    {name:<18} Matrix um {180 if soll < 0 else 0} Grad")
+            continue
         alt = k[name].get('rotation', [0, 0, 0, 1])
         if [round(x, 6) for x in alt] != q:
             k[name]['rotation'] = list(q); geaendert += 1

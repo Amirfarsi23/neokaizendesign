@@ -185,12 +185,8 @@ let massen = null, massenLicht = null, massenStoff = null;
 const massenModell = await massenLaeuft;
 if (massenModell) {
   // Ein Modell aus Karton, nicht aus Beton: matt, warmweiss, ohne Glanz.
-  // transparent von Anfang an: ein Material nachtraeglich darauf
-  // umzustellen laesst three.js den Shader neu uebersetzen, und das
-  // genau im Moment des Uebergangs waere ein Ruckler.
   const weiss = new THREE.MeshStandardMaterial(
-    { color: 0xe9e5de, roughness: 0.92, metalness: 0,
-      transparent: true, opacity: 1 });
+    { color: 0xe9e5de, roughness: 0.92, metalness: 0 });
   massenStoff = weiss;
   massen = massenModell.scene;
   // trimesh schreibt nur Positionen. Ohne Normale rechnet jedes
@@ -231,30 +227,16 @@ if (massenModell) {
 
 const gltf = await glbLaeuft;
 
-// Das Haus ist da. Das Modell geht nicht weg, es loest sich auf: 2,5
-// Sekunden, in denen die weissen Koerper durchsichtig werden und das
-// Haus darunter zum Vorschein kommt. Ein harter Wechsel waere ein
-// Sprung, und der Entwurf wird ja auch nicht in einem Bild fertig.
+// Das Haus ist da: das Modell hat seine Arbeit getan und geht.
 renderer.setAnimationLoop(null);
-const UEBERBLENDEN = 2500;
-let blendeSeit = null;
-function massenAusblenden() {
-  if (!massen || blendeSeit === null) return;
-  const t = Math.min(1, (performance.now() - blendeSeit) / UEBERBLENDEN);
-  // Weich hinein und hinaus, damit weder Anfang noch Ende eine Kante hat.
-  const w = t * t * (3 - 2 * t);
-  massenStoff.opacity = 1 - w;
-  befund.blende = +w.toFixed(3);
-  if (massenLicht) massenLicht.intensity = 2.2 * (1 - w);
-  if (t >= 1) {
-    scene.remove(massen);
-    massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
-    massenStoff.dispose();
-    massen = null;
-    if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
-    buehne.classList.remove('massenphase');
-  }
+if (massen) {
+  scene.remove(massen);
+  massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
+  massenStoff.dispose();
+  massen = null;
 }
+if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
+buehne.classList.remove('massenphase');
 befund.modell = modell;
 befund.glbMs = glbMs;
 scene.add(gltf.scene);
@@ -367,7 +349,6 @@ await renderer.compileAsync(scene, kamera);
 befund.shaderMs = Math.round(performance.now() - tc);
 buehne.classList.add('villa-laeuft');
 buehne.querySelector('.hero-laden')?.remove();
-blendeSeit = performance.now();
 
 // Die dritte Tuer. Sie fuehrt die Kamera selbst, darum muss der Ruhepfad
 // zurueckstehen, solange sie laeuft.
@@ -538,7 +519,6 @@ function bild() {
   const dt = uhr.getDelta();
   seit += dt;
 
-  massenAusblenden();
   wasserSchritt(seit);
   const xrFuehrt = xr.schritt(dt);
   if (fahrt && !xrFuehrt) {
