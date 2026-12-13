@@ -352,7 +352,8 @@ def build():
     # enough to look like the change never happened.
     stamp = int(max(
         (f.stat().st_mtime
-         for f in list(ASSETS.rglob("*.css")) + list(ASSETS.rglob("*.js"))
+         for f in (list(ASSETS.rglob("*.css")) + list(ASSETS.rglob("*.js"))
+                   + list(ASSETS.rglob("*.glb")) + list(ASSETS.rglob("*.exr")))
          if f != GEBAUT),
         default=0,
     ))

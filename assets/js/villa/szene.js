@@ -88,16 +88,16 @@ const melden = (teil) => (e) => {
 };
 let exrMs = 0, glbMs = 0;
 const exrLaeuft = new EXRLoader()
-  .loadAsync('/assets/villa/environment.exr', melden('exr'))
+  .loadAsync(mitVersion('/assets/villa/environment.exr'), melden('exr'))
   .then((w) => { exrMs = Math.round(performance.now() - t0); return w; });
 const glbLaeuft = new GLTFLoader().setDRACOLoader(draco)
-  .loadAsync('/assets/villa/' + modell, melden('glb'))
+  .loadAsync(mitVersion('/assets/villa/' + modell), melden('glb'))
   .then((g) => { glbMs = Math.round(performance.now() - t0); return g; });
 // Zwei kleine Dinge, die lange vor dem Haus da sind: die Kameradaten und
 // das Massenmodell. Beide gehen jetzt mit auf die Reise.
-const metaLaeuft = fetch('/assets/villa/villa_metadata.json').then(r => r.json());
+const metaLaeuft = fetch(mitVersion('/assets/villa/villa_metadata.json')).then(r => r.json());
 const massenLaeuft = new GLTFLoader()
-  .loadAsync('/assets/villa/villa_massen.glb')
+  .loadAsync(mitVersion('/assets/villa/villa_massen.glb'))
   .then((v) => { befund.massenMs = Math.round(performance.now() - t0); return v; })
   .catch(() => null);
 
@@ -181,12 +181,17 @@ const pfad = new THREE.CatmullRomCurve3(
   posen.slice(0, -1).map(p => new THREE.Vector3().fromArray(p.position)),
   true, 'catmullrom', 0.5);
 
-let massen = null, massenLicht = null;
+let massen = null, massenLicht = null, massenStoff = null;
 const massenModell = await massenLaeuft;
 if (massenModell) {
   // Ein Modell aus Karton, nicht aus Beton: matt, warmweiss, ohne Glanz.
+  // transparent von Anfang an: ein Material nachtraeglich darauf
+  // umzustellen laesst three.js den Shader neu uebersetzen, und das
+  // genau im Moment des Uebergangs waere ein Ruckler.
   const weiss = new THREE.MeshStandardMaterial(
-    { color: 0xe9e5de, roughness: 0.92, metalness: 0 });
+    { color: 0xe9e5de, roughness: 0.92, metalness: 0,
+      transparent: true, opacity: 1 });
+  massenStoff = weiss;
   massen = massenModell.scene;
   // trimesh schreibt nur Positionen. Ohne Normale rechnet jedes
   // Standardmaterial die Beleuchtung gegen null - das Modell waere
@@ -226,15 +231,30 @@ if (massenModell) {
 
 const gltf = await glbLaeuft;
 
-// Das Haus ist da: das Modell hat seine Arbeit getan.
+// Das Haus ist da. Das Modell geht nicht weg, es loest sich auf: 2,5
+// Sekunden, in denen die weissen Koerper durchsichtig werden und das
+// Haus darunter zum Vorschein kommt. Ein harter Wechsel waere ein
+// Sprung, und der Entwurf wird ja auch nicht in einem Bild fertig.
 renderer.setAnimationLoop(null);
-if (massen) {
-  scene.remove(massen);
-  massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
-  massen = null;
+const UEBERBLENDEN = 2500;
+let blendeSeit = null;
+function massenAusblenden() {
+  if (!massen || blendeSeit === null) return;
+  const t = Math.min(1, (performance.now() - blendeSeit) / UEBERBLENDEN);
+  // Weich hinein und hinaus, damit weder Anfang noch Ende eine Kante hat.
+  const w = t * t * (3 - 2 * t);
+  massenStoff.opacity = 1 - w;
+  befund.blende = +w.toFixed(3);
+  if (massenLicht) massenLicht.intensity = 2.2 * (1 - w);
+  if (t >= 1) {
+    scene.remove(massen);
+    massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
+    massenStoff.dispose();
+    massen = null;
+    if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
+    buehne.classList.remove('massenphase');
+  }
 }
-if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
-buehne.classList.remove('massenphase');
 befund.modell = modell;
 befund.glbMs = glbMs;
 scene.add(gltf.scene);
@@ -347,6 +367,7 @@ await renderer.compileAsync(scene, kamera);
 befund.shaderMs = Math.round(performance.now() - tc);
 buehne.classList.add('villa-laeuft');
 buehne.querySelector('.hero-laden')?.remove();
+blendeSeit = performance.now();
 
 // Die dritte Tuer. Sie fuehrt die Kamera selbst, darum muss der Ruhepfad
 // zurueckstehen, solange sie laeuft.
@@ -356,7 +377,7 @@ const xr = new XrSzene({ scene, kamera, renderer, himmel, steuerung, wurzel: bue
 // Netzes zu seiner Bauteilgruppe liegt im Export bereit — daraus wird der
 // Bauteilfilter, ohne etwas zu erfinden.
 const filter = new Bauteilfilter({
-  wurzel: buehne, scene, zuordnung: (await (await fetch('/assets/villa/villa_metadata.json')).json()).objectMapping });
+  wurzel: buehne, scene, zuordnung: meta.objectMapping });
 befund.bauteile = filter.bestand();
 
 // Dieselben Fassadenmaterialien, die auch der Regler in der Brille kennt.
@@ -517,6 +538,7 @@ function bild() {
   const dt = uhr.getDelta();
   seit += dt;
 
+  massenAusblenden();
   wasserSchritt(seit);
   const xrFuehrt = xr.schritt(dt);
   if (fahrt && !xrFuehrt) {
