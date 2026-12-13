@@ -544,6 +544,8 @@ function xrSpin() {
 
 /* ---------- Bild für Bild ---------- */
 const tmpV = new THREE.Vector3();
+const tmpQ = new THREE.Quaternion();
+const ACHSE_Y = new THREE.Vector3(0, 1, 0);
 const clock = new THREE.Clock();
 
 function fade(mesh, to, speed) {
@@ -608,9 +610,17 @@ function frame() {
     if (mesh === focused) {
       /* vor den Betrachter ziehen, in seine Blickrichtung */
       camera.getWorldDirection(tmpV);
-      tmpV.multiplyScalar(FOCUS_DIST).applyAxisAngle(new THREE.Vector3(0, 1, 0), -spinGroup.rotation.y);
+      tmpV.multiplyScalar(FOCUS_DIST).applyAxisAngle(ACHSE_Y, -spinGroup.rotation.y);
       mesh.position.lerp(tmpV, 0.14);
-      mesh.quaternion.slerp(camera.quaternion, 0.14);
+      /* Das Bild haengt im Raum, und der Raum dreht sich. Seine Drehung ist
+         also eine lokale, die Drehung der Kamera eine Weltdrehung - sie
+         einfach zu uebernehmen laesst das Bild um genau den Drehwinkel des
+         Raums verkantet stehen. Gemessen: bei 343 Grad Raumdrehung stand es
+         16,6 Grad schief, und je nachdem, wo der Raum gerade steht, bis zu
+         180. Die Lage wurde eine Zeile hoeher schon herausgerechnet, die
+         Drehung nicht. Jetzt beide. */
+      tmpQ.setFromAxisAngle(ACHSE_Y, -spinGroup.rotation.y).multiply(camera.quaternion);
+      mesh.quaternion.slerp(tmpQ, 0.14);
       mesh.scale.setScalar(mesh.scale.x + (1.35 - mesh.scale.x) * 0.12);
     } else {
       mesh.position.lerp(home, out ? 0.08 : 0.1);
