@@ -19,8 +19,8 @@ const { Bauteilfilter } = await import(mitVersion('/assets/js/villa/villa-softwa
 
 
 
-// Codex hat die Lichter nach glTF-Norm geschrieben und Blenders Watt mit den
-// ueblichen 683 lm/W in Lux und Candela umgerechnet. three.js nimmt dieselben
+// Der Export schreibt die Lichter nach glTF-Norm und rechnet Blenders Watt
+// mit den ueblichen 683 lm/W in Lux und Candela um. three.js nimmt dieselben
 // Zahlen aber als blosse Faktoren — die Sonne traf die Szene also 683-fach und
 // 99 % des Bildes brannte aus. Geteilt steht sie wieder auf Blenders 2,25, und
 // das Verhaeltnis aller 14 Lichter zueinander bleibt unangetastet.
