@@ -30,6 +30,26 @@ LAGE = {
     'Sofa_B_Cushions': [15.93, 0.035, 5.0],
 }
 
+# Das Massenmodell traegt dieselben Namen, aber seine Knoten stehen als
+# Matrix da, und seine Kisten sitzen auf eigener Hoehe (y 0,395 statt
+# 0,035), weil jede Kiste um ihre Mitte gebaut ist. x und z sind dagegen
+# dieselben Weltkoordinaten - geprueft, die Huellen stimmen auf den
+# Millimeter. Also wandern nur x und z mit, y bleibt, wie es ist.
+#
+# Die Stuehle brauchen hier nichts: ihre Kisten sind um die eigene Achse
+# symmetrisch (-0,22 bis +0,22 in x und z), eine Drehung um 180 Grad
+# aendert an ihnen kein Pixel. Nur das Sofa steht wirklich falsch.
+# Im Massenmodell liegt jede Kiste in ihrer eigenen Mitte, und die
+# Polsterkiste sass 7,5 cm neben der Basiskiste. Dieselbe Zahl fuer beide
+# zu schreiben wuerde diesen Versatz einebnen, darum steht hier fuer jeden
+# Knoten sein eigenes Ziel - ihr alter Wert plus dieselben 0,18 m und
+# 2,0 m, die auch das grosse Modell bekommen hat. Absolut, also auch hier
+# beliebig oft ausfuehrbar.
+MASSEN_XZ = {
+    'Sofa_B_Base':     (15.93,  5.0),    # war 15.75
+    'Sofa_B_Cushions': (15.855, 5.0),    # war 15.675
+}
+
 def lesen(p):
     with open(p, 'rb') as f:
         _, ver, _ = struct.unpack('<4sII', f.read(12))
@@ -55,14 +75,28 @@ for p in sys.argv[1:]:
     geaendert = 0
     print(f"\n  {p.split('/')[-1]}")
     for name, q in DREHUNG.items():
+        if 'matrix' in k[name]:
+            continue          # Massenmodell: symmetrische Kiste, nichts zu drehen
         alt = k[name].get('rotation', [0, 0, 0, 1])
         if [round(x, 6) for x in alt] != q:
             k[name]['rotation'] = list(q); geaendert += 1
             print(f"    {name:<18} Drehung gesetzt")
     for name, t in LAGE.items():
-        alt = k[name].get('translation', [0, 0, 0])
+        n = k[name]
+        if 'matrix' in n:
+            # Spaltenweise abgelegt: die Verschiebung steht auf 12, 13, 14.
+            m = n['matrix']
+            zx, zz = MASSEN_XZ[name]
+            if round(m[12], 5) != zx or round(m[14], 5) != zz:
+                vorher = [round(m[12], 3), round(m[13], 3), round(m[14], 3)]
+                m[12], m[14] = zx, zz
+                geaendert += 1
+                print(f"    {name:<18} Matrix x/z {vorher} -> "
+                      f"[{zx}, {round(m[13], 3)}, {zz}]")
+            continue
+        alt = n.get('translation', [0, 0, 0])
         if [round(x, 5) for x in alt] != t:
-            k[name]['translation'] = list(t); geaendert += 1
+            n['translation'] = list(t); geaendert += 1
             print(f"    {name:<18} Lage {alt} -> {t}")
     if geaendert:
         schreiben(p, ver, g, bin_)
