@@ -1834,6 +1834,14 @@ body:has(.hero-tueren button[aria-pressed=true]:not([data-tuer=viz])) .hero-wort
   .hero-balken i{transition:none}
 }
 
+/* Waehrend das Massenmodell steht, liegt ein weicher dunkler Verlauf
+   unter dem Schriftzug: das Modell ist hell, der Text ist hell, und
+   ohne ihn faellt der Kontrast dort auf 1.6:1. Er geht mit dem Modell.
+   Nur unten, nur so stark wie noetig, und ohne Kante. */
+.massenphase::after{content:'';position:absolute;inset:auto 0 0 0;height:46%;
+  z-index:2;pointer-events:none;
+  background:linear-gradient(to top,#0b0d10e0,#0b0d1099 42%,transparent);}
+
 /* --- villa.css --- */
 /* Die Schicht liegt ueber dem Bild, faengt aber keine Klicks ab — nur die
    Regler selbst tun das. */

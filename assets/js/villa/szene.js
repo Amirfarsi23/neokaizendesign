@@ -93,6 +93,13 @@ const exrLaeuft = new EXRLoader()
 const glbLaeuft = new GLTFLoader().setDRACOLoader(draco)
   .loadAsync('/assets/villa/' + modell, melden('glb'))
   .then((g) => { glbMs = Math.round(performance.now() - t0); return g; });
+// Zwei kleine Dinge, die lange vor dem Haus da sind: die Kameradaten und
+// das Massenmodell. Beide gehen jetzt mit auf die Reise.
+const metaLaeuft = fetch('/assets/villa/villa_metadata.json').then(r => r.json());
+const massenLaeuft = new GLTFLoader()
+  .loadAsync('/assets/villa/villa_massen.glb')
+  .then((v) => { befund.massenMs = Math.round(performance.now() - t0); return v; })
+  .catch(() => null);
 
 const umgebung = await exrLaeuft;
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -121,7 +128,113 @@ scene.add(himmel);
 umgebung.dispose(); pmrem.dispose();
 befund.exrMs = exrMs;
 
+// ---------------------------------------------------------------------
+// Die Wartezeit gehoert dem Entwurf, nicht einem Ladebalken.
+//
+// Gemessen sind von den Sekunden bis zum Haus fast alles Herunterladen:
+// das Entpacken des ganzen Modells dauert 405 ms. Also muss frueher etwas
+// ankommen, nicht schneller gerechnet werden. Das Massenmodell ist 103 KB
+// und in einer halben Sekunde da - 85 Koerper, keine Texturen, dieselbe
+// Villa als weisses Volumen, wie sie am Anfang jedes Entwurfs steht.
+// Die Huellen stimmen auf den Millimeter mit dem fertigen Haus ueberein,
+// darum springt beim Wechsel nichts.
+const meta = await metaLaeuft;
+
+// Der Himmel braucht seine Sonne, sonst rechnet sein Shader schwarz.
+// Sie steht in den Metadaten, also kann sie hier schon stehen - lange
+// bevor das Haus da ist. forward zeigt, wohin das Licht faellt; die
+// Sonne steht entgegengesetzt.
+const sonnenDaten = meta.lights.find((l) => l.name === 'NK_Sun');
+if (sonnenDaten) {
+  himmel.material.uniforms.sunPosition.value
+    .fromArray(sonnenDaten.forward).negate().normalize();
+}
+
+const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
+const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
+
+const kamera = new THREE.PerspectiveCamera(1, innerWidth/innerHeight, 0.5, 400);
+kamera.position.fromArray(held.position);
+
+// Blender gibt die Brennweite ueber die Sensorbreite an. Bei einem breiten
+// Fenster bleibt das waagerechte Blickfeld also fest und die Hoehe folgt;
+// bei einem hohen Fenster (Telefon) wuerde das den Blick zuschneiden, darum
+// wird dort stattdessen die Hoehe gehalten.
+function blickfeldSetzen() {
+  const seite = buehne.clientWidth / buehne.clientHeight;
+  const waagerecht = 2*Math.atan(held.sensorWidthMm/2/held.focalLengthMm);
+  const senkrecht  = 2*Math.atan(held.sensorHeightMm/2/held.focalLengthMm);
+  kamera.fov = seite >= 1
+    ? 2*Math.atan(Math.tan(waagerecht/2)/seite) * 180/Math.PI
+    : senkrecht * 180/Math.PI;
+  kamera.aspect = seite;
+  kamera.updateProjectionMatrix();
+}
+blickfeldSetzen();
+
+// Der Ruhepfad: neun Posen ueber zwoelf Sekunden, rund zwei Meter Weg, Ziel
+// fest. Die Posen laufen hin und wieder zurueck, der Kreis schliesst sich also
+// ohne Sprung. Catmull-Rom glaettet die Stuetzpunkte zu einer ruhigen Fahrt.
+const posen = meta.idleCamera.poses;
+const dauer = posen[posen.length-1].timeSeconds;
+const pfad = new THREE.CatmullRomCurve3(
+  posen.slice(0, -1).map(p => new THREE.Vector3().fromArray(p.position)),
+  true, 'catmullrom', 0.5);
+
+let massen = null, massenLicht = null;
+const massenModell = await massenLaeuft;
+if (massenModell) {
+  // Ein Modell aus Karton, nicht aus Beton: matt, warmweiss, ohne Glanz.
+  const weiss = new THREE.MeshStandardMaterial(
+    { color: 0xe9e5de, roughness: 0.92, metalness: 0 });
+  massen = massenModell.scene;
+  // trimesh schreibt nur Positionen. Ohne Normale rechnet jedes
+  // Standardmaterial die Beleuchtung gegen null - das Modell waere
+  // schwarz. Bei Kisten sind sie in Millisekunden gerechnet.
+  massen.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = weiss;
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+  });
+  scene.add(massen);
+
+  // Ohne Sonne haette das Modell keine Kanten: die steht erst im grossen
+  // Export. Hier eine aus denselben Metadaten, die spaeter wieder geht.
+  const sd = meta.lights.find((l) => l.name === 'NK_Sun');
+  massenLicht = new THREE.DirectionalLight(0xfff2e0, 2.2);
+  if (sd) massenLicht.position.fromArray(sd.position);
+  scene.add(massenLicht);
+
+  // Eine eigene kleine Schleife: dieselbe Ruhefahrt, sonst nichts. Die
+  // grosse kann noch nicht laufen, sie braucht Wasser und Brille.
+  const tv = performance.now();
+  renderer.setAnimationLoop(() => {
+    const s = (performance.now() - tv) / 1000;
+    kamera.position.copy(pfad.getPointAt((s % dauer) / dauer));
+    kamera.lookAt(ziel);
+    renderer.render(scene, kamera);
+  });
+  buehne.classList.add('villa-laeuft');
+  // Das weisse Modell ist hell, der Schriftzug darunter auch. Gemessen
+  // sinkt der Kontrast dort, wo eine helle Flaeche hinter den Text
+  // faellt, auf 1.6:1. Ein weicher Schleier nur fuer diese Phase haelt
+  // ihn lesbar, ohne das Modell dunkel zu faerben.
+  buehne.classList.add('massenphase');
+  if (ladenFeld) ladenFeld.firstChild.textContent = 'Volumen steht · Haus kommt ';
+  befund.massenGezeigt = true;
+}
+
 const gltf = await glbLaeuft;
+
+// Das Haus ist da: das Modell hat seine Arbeit getan.
+renderer.setAnimationLoop(null);
+if (massen) {
+  scene.remove(massen);
+  massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
+  massen = null;
+}
+if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
+buehne.classList.remove('massenphase');
 befund.modell = modell;
 befund.glbMs = glbMs;
 scene.add(gltf.scene);
@@ -150,14 +263,7 @@ if (sonne) {
   sonne.shadow.bias = -0.0008;
 }
 
-const meta = await (await fetch('/assets/villa/villa_metadata.json')).json();
 
-const sonnenDaten = meta.lights.find(l => l.name === 'NK_Sun');
-if (sonnenDaten) {
-  // forward zeigt, wohin das Licht faellt; die Sonne steht entgegengesetzt.
-  himmel.material.uniforms.sunPosition.value
-    .fromArray(sonnenDaten.forward).negate().normalize();
-}
 
 // Die Texturen des Exports sind ein Bake-Atlas des prozeduralen Blender-
 // Materials. Hier kommen stattdessen die kachelbaren Saetze aus den
@@ -191,36 +297,6 @@ if (klein) {
   });
   befund.glasVereinfacht = glas;
 }
-const held = meta.cameras.find(c => c.name === 'NK_Hero_Camera');
-const ziel = new THREE.Vector3().fromArray(meta.idleCamera.poses[0].target);
-
-const kamera = new THREE.PerspectiveCamera(1, innerWidth/innerHeight, 0.5, 400);
-kamera.position.fromArray(held.position);
-
-// Blender gibt die Brennweite ueber die Sensorbreite an. Bei einem breiten
-// Fenster bleibt das waagerechte Blickfeld also fest und die Hoehe folgt;
-// bei einem hohen Fenster (Telefon) wuerde das den Blick zuschneiden, darum
-// wird dort stattdessen die Hoehe gehalten.
-function blickfeldSetzen() {
-  const seite = buehne.clientWidth / buehne.clientHeight;
-  const waagerecht = 2*Math.atan(held.sensorWidthMm/2/held.focalLengthMm);
-  const senkrecht  = 2*Math.atan(held.sensorHeightMm/2/held.focalLengthMm);
-  kamera.fov = seite >= 1
-    ? 2*Math.atan(Math.tan(waagerecht/2)/seite) * 180/Math.PI
-    : senkrecht * 180/Math.PI;
-  kamera.aspect = seite;
-  kamera.updateProjectionMatrix();
-}
-blickfeldSetzen();
-
-// Der Ruhepfad: neun Posen ueber zwoelf Sekunden, rund zwei Meter Weg, Ziel
-// fest. Die Posen laufen hin und wieder zurueck, der Kreis schliesst sich also
-// ohne Sprung. Catmull-Rom glaettet die Stuetzpunkte zu einer ruhigen Fahrt.
-const posen = meta.idleCamera.poses;
-const dauer = posen[posen.length-1].timeSeconds;
-const pfad = new THREE.CatmullRomCurve3(
-  posen.slice(0, -1).map(p => new THREE.Vector3().fromArray(p.position)),
-  true, 'catmullrom', 0.5);
 
 const steuerung = new OrbitControls(kamera, renderer.domElement);
 steuerung.target.copy(ziel);
