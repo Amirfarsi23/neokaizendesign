@@ -507,8 +507,26 @@ const WEGE = {
 };
 const weiter = buehne.querySelector('.hero-weiter');
 
-function tuerWaehlen(welche) {
+// `gewaehlt` ist falsch, wenn diese Funktion beim Start nur die Beschriftung
+// setzt. Dann darf sie die Szene nicht anfassen: `bauteile` und `huelleMat`
+// stehen weiter unten und sind zu diesem Zeitpunkt noch nicht da - ein
+// Zugriff darauf wirft, und der Fehler nimmt das ganze Modul mit.
+function tuerWaehlen(welche, gewaehlt = true) {
   const xrAn = welche === 'xr', swAn = welche === 'software';
+
+  // Ein Beratungsschritt laesst alles ausser seinem Thema als Geisterhuelle
+  // stehen - 14 % deckend, ohne Tiefe. Wer danach eine Tuer oeffnete, stand
+  // in einem Haus aus Umrissen und sah durch die Waende; in der Brille sah
+  // das aus wie ein Drahtgitter. Eine Tuer zeigt wieder das ganze Haus.
+  // Nicht zuruecksetzen() aufrufen: das setzt auch `ruhe`, und darueber
+  // entscheidet diese Funktion hier gleich selbst.
+  if (gewaehlt) {
+    hervorheben(null);
+    tageszeit(1);
+    fahrt = null;
+    // Die Schrittknoepfe gehoeren schritte.js - es macht sie selbst zu.
+    buehne.dispatchEvent(new CustomEvent('villa-schritte-schliessen'));
+  }
   if (xrAn && xr.phase === 'aus') { ruhe = false; xr.starten(); }
   if (!xrAn && xr.phase !== 'aus') { xr.beenden(); ruhe = true; }
   if (swAn && !filter.aktiv) filter.starten();
@@ -550,8 +568,9 @@ for (const e of document.querySelectorAll('.xr-regler, .sw-regler'))
   new ResizeObserver(() => leistenStapeln()).observe(e);
 addEventListener('resize', () => leistenStapeln());
 
-// Einmal zum Start, damit der Weg nicht leer beschriftet dasteht.
-tuerWaehlen('viz');
+// Einmal zum Start, damit der Weg nicht leer beschriftet dasteht - aber
+// ohne an der Szene zu ruehren, die es hier noch gar nicht fertig gibt.
+tuerWaehlen('viz', false);
 
 const AUFWAERMEN = 1.5;  // Sekunden, die nicht in die Messung zaehlen
 let seit = 0, bilder = 0, fenster = 0, zeit = 0;

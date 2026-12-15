@@ -32,6 +32,11 @@ for (const b of knoepfe) {
   });
 }
 
+// Wer eine der drei Türen öffnet, bekommt das ganze Haus zurück — dann darf
+// hier kein Schritt mehr als offen dastehen.
+document.getElementById('villa-hero')
+  ?.addEventListener('villa-schritte-schliessen', zuklappen);
+
 // Am Zeiger genügt Darüberfahren; am Finger bleibt es beim Antippen.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const feld = document.querySelector('.hero-schritte');
