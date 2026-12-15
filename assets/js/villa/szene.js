@@ -227,18 +227,19 @@ if (massenModell) {
 
 const gltf = await glbLaeuft;
 
-// Das Haus ist da: das Modell hat seine Arbeit getan und geht.
-renderer.setAnimationLoop(null);
-if (massen) {
-  scene.remove(massen);
-  massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
-  massenStoff.dispose();
-  massen = null;
-}
-if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
-buehne.classList.remove('massenphase');
+// Die Datei ist da - das Haus ist es noch lange nicht. Sichtbar zu machen,
+// was die Grafikkarte noch nicht kennt, hiesse: 29 Texturen hochladen und
+// 15 Shader uebersetzen, alles in einem Zug. Gemessen hat der Hauptstrang
+// dabei 1,9 Sekunden stillgestanden, und in dieser Zeit reagiert kein Knopf
+// auf der Seite - nicht die Villa, nicht das Menue, nichts. Es gibt nur
+// einen Hauptstrang, und ein Klick ist Arbeit auf demselben.
+//
+// Darum kommt das Haus erst einmal unsichtbar dazu und wird haeppchenweise
+// vorbereitet, mit einem Bild Pause zwischen den Haeppchen. Das Massenmodell
+// laeuft so lange weiter, damit etwas zu sehen bleibt.
 befund.modell = modell;
 befund.glbMs = glbMs;
+gltf.scene.visible = false;
 scene.add(gltf.scene);
 
 let netze = 0, dreiecke = 0;
@@ -342,11 +343,83 @@ addEventListener('resize', () => {
   blickfeldSetzen();
 });
 
-// Alle Shader einmal uebersetzen, bevor gemessen wird. Sonst faellt genau das
-// in die ersten Sekunden und die Bildrate misst das Aufwaermen statt den Lauf.
+// Alles vorbereiten, bevor das Haus zu sehen ist - aber in Haeppchen, und
+// zwischen zwei Haeppchen gehoert der Strang wieder dem Browser. Gemessen
+// kostet jede 2048er Textur rund 50 ms und jeder Shader ein Vielfaches
+// davon; am Stueck ergibt das die Sekunden, in denen die Seite stand.
 const tc = performance.now();
-await renderer.compileAsync(scene, kamera);
+
+// Nicht ein Bild Pause je Haeppchen - das haengt die Villa an die Bildrate,
+// und bei 141 Haeppchen in einem gedrosselten Fenster dauert es ewig.
+// Stattdessen eine Frist: so lange am Stueck arbeiten, wie ein Bild dauern
+// darf, dann den Strang abgeben. Auf einem schnellen Rechner sind das
+// viele Haeppchen je Pause, auf einem langsamen wenige - und in beiden
+// Faellen steht die Seite nie laenger als diese Frist.
+const FRIST = 8;                      // Millisekunden am Stueck
+let zuletztAbgegeben = performance.now();
+const vielleichtAtmen = async () => {
+  if (performance.now() - zuletztAbgegeben < FRIST) return;
+  // setTimeout statt requestAnimationFrame: es feuert auch dann, wenn der
+  // Browser die Bilder drosselt, etwa in einem Fenster im Hintergrund.
+  await new Promise((w) => setTimeout(w, 0));
+  zuletztAbgegeben = performance.now();
+};
+
+// Erst die Bilder auf die Karte, eines nach dem anderen.
+const texturen = new Set();
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  for (const m of [].concat(o.material)) {
+    for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap',
+                     'aoMap', 'emissiveMap', 'alphaMap']) {
+      if (m && m[k]) texturen.add(m[k]);
+    }
+  }
+});
+let fertig = 0;
+for (const t of texturen) { renderer.initTexture(t); fertig++;
+  befund.vorbereitet = fertig; await vielleichtAtmen(); }
+befund.texturen = texturen.size;
+
+// Dann die Shader. Ein Shader gehoert zum Material, nicht zum Netz: alle
+// Netze mit demselben Material teilen sich ein Programm. 157 Netze einzeln
+// zu uebersetzen war also fast nur Leerlauf und dauerte 6,5 Sekunden - je
+// Material ein Stellvertreter genuegt. compileAsync nimmt auch ein
+// einzelnes Objekt; die Szene daneben liefert ihm Licht und Umgebung.
+const jeMaterial = new Map();
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const schluessel = [].concat(o.material).map((m) => m.uuid).join('+');
+  if (!jeMaterial.has(schluessel)) jeMaterial.set(schluessel, o);
+});
+const netzeZuBauen = [...jeMaterial.values()];
+befund.teuerste = [];
+for (const o of netzeZuBauen) {
+  const ta = performance.now();
+  await renderer.compileAsync(o, kamera, scene);
+  const kosten = Math.round(performance.now() - ta);
+  if (kosten > 40) befund.teuerste.push({ netz: o.name,
+    material: [].concat(o.material).map((m) => m.name || m.type).join('+'),
+    ms: kosten });
+  fertig++; befund.vorbereitet = fertig;
+  await vielleichtAtmen();
+}
+befund.programme = netzeZuBauen.length;
 befund.shaderMs = Math.round(performance.now() - tc);
+befund.haeppchen = texturen.size + netzeZuBauen.length;
+
+// Jetzt kennt die Karte alles: das Haus darf erscheinen, und das
+// Massenmodell hat seine Arbeit getan.
+gltf.scene.visible = true;
+renderer.setAnimationLoop(null);
+if (massen) {
+  scene.remove(massen);
+  massen.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
+  massenStoff.dispose();
+  massen = null;
+}
+if (massenLicht) { scene.remove(massenLicht); massenLicht = null; }
+buehne.classList.remove('massenphase');
 buehne.classList.add('villa-laeuft');
 buehne.querySelector('.hero-laden')?.remove();
 
