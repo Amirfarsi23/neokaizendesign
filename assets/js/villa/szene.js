@@ -673,11 +673,14 @@ function hervorheben(behalten) {
     if (bleibt) { if (o.userData.echt) { o.material = o.userData.echt; o.userData.echt = null; } }
     else if (!o.userData.echt) { o.userData.echt = o.material; o.material = huelleMat; }
   }
+  // Wie viele Teile stehen gerade als Huelle da? Null heisst: ganzes Haus.
+  befund.geister = bauteile.filter((o) => o.userData.echt).length;
 }
 const innenL = []; scene.traverse(o => { if (o.isPointLight) { o.userData.voll = o.intensity; innenL.push(o); } });
 const sonneL = scene.getObjectByName('NK_Sun');
 const sonneVollL = sonneL ? sonneL.intensity : 2.25;
 function tageszeit(t) {
+  befund.licht = t;
   if (sonneL) sonneL.intensity = sonneVollL * (0.02 + 0.98 * t);
   scene.environmentIntensity = 0.3 * (0.06 + 0.94 * t);
   for (const l of innenL) l.intensity = l.userData.voll * (1.25 - 0.95 * t);
